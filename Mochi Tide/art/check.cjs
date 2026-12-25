@@ -6,12 +6,13 @@ const decode = s => [...s.matchAll(/(..)(!|[0-9a-f]+\+)/g)].flatMap(m =>
   Array(m[2] === '!' ? 1 : parseInt(m[2], 16)).fill(parseInt(m[1], 16)))
 const data = [
   ['start', 'Title', 'title'],
-  ['mochi_isles', 'archipelago'],
+  ['mochi_isles', 'homechart','homechart','archipelago'],
   ['peachbell_pier', 'rescue', 'rescue', 'peach'],
   ['lantern_lagoon', 'ascent'],
   ['aurora_grotto', 'grotto'],
   ['sunbeam_cove', 'cove'],
-  ['festival', 'Festival', 'ending']
+  ['festival', 'Festival', 'ending'],
+  ['seal_cottage','playhouse']
 ]
 const file = name => 'project/scenes/' + name
 const scenes = data.map(([name]) => res(file(name) + '/scene'))
@@ -24,7 +25,7 @@ for (const [idx,[folder,bg,key=bg,prefix=key]] of data.entries()) {
   assert.equal(s.backgroundId,b.id)
   assert.equal(b.width,s.width)
   assert.equal(b.height,s.height)
-  assert.deepEqual(fs.readFileSync('assets/backgrounds/' + bg + '.png'),fs.readFileSync('art/' + key + '/manual.png'))
+  assert(fs.readFileSync('assets/backgrounds/' + bg + '.png').equals(fs.readFileSync('art/' + key + '/manual.png')), 'Asset mismatch: ' + key)
   assert.deepEqual(decode(b.tileColors),plan.map.flat())
   assert.equal(plan.map.flat().length,s.width*s.height)
   for (let i=0;i<7;i++) {
@@ -70,4 +71,6 @@ for (const i of [2,3,4,5]) {
   assert(edges.get(scenes[i].id).has(scenes[6].id))
 }
 assert(edges.get(scenes[6].id).has(scenes[1].id))
-console.log('All islands connect to the overworld and festival.')
+assert(edges.get(scenes[1].id).has(scenes[7].id))
+assert(edges.get(scenes[7].id).has(scenes[1].id))
+console.log('Four star routes and the free play cottage connect to the overworld.')

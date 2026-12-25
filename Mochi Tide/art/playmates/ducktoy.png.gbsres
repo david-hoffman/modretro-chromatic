@@ -1,0 +1,134 @@
+{
+  "_resourceType": "sprite",
+  "id": "d84bdf71-66a4-4e10-afa1-635e18a8a4ff",
+  "name": "ducktoy",
+  "symbol": "sprite_ducktoy",
+  "states": [
+    {
+      "id": "ebcf0499-a607-4695-a6a4-e07b40ba0824",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "112afb76-2d57-4d3f-a041-f5b542cab0e1",
+          "frames": [
+            {
+              "id": "1d3e1fbf-647a-4814-a137-3fe237dade59",
+              "tiles": [
+                {
+                  "id": "2d4450bc-3878-4b74-a24d-28cf155357ec",
+                  "x": 4,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "8994c14c-c626-49e4-ab5c-c8f0b3ffa553",
+              "tiles": [
+                {
+                  "id": "1381be85-26bd-451d-a906-5c2736e329cc",
+                  "x": 4,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "41745a23-f878-4817-adee-404289892c3a",
+          "frames": [
+            {
+              "id": "6fc837b7-f640-4f66-a35b-5a51e56c15f9",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "916fb0f0-35ed-4776-afd4-36c37efc0dc3",
+          "frames": [
+            {
+              "id": "59d8f038-db3f-4c30-a7e5-c2e412016157",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "6e91f817-5303-48ba-a526-493d7ca974eb",
+          "frames": [
+            {
+              "id": "c89f0a4d-c1d7-4b64-afb7-db4c5cb571b0",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "228468d0-c2fe-4455-abb6-0560578953e0",
+          "frames": [
+            {
+              "id": "3d2f03e7-2705-426d-ac08-c7240e902743",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "2294a5bf-e7e5-4570-a414-1a5711f9e3ea",
+          "frames": [
+            {
+              "id": "8ecd619c-1a4c-448e-a24d-54a966c302a5",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "992227c5-d9aa-425b-a9dd-6d8721193dca",
+          "frames": [
+            {
+              "id": "069a652c-7d0e-4240-a783-9d29884a4608",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "e21c9331-f8e4-4573-a2cc-5d3102295f43",
+          "frames": [
+            {
+              "id": "cef0b0f6-19e0-46f2-adc4-03f520d58551",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 2,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 8,
+  "canvasHeight": 16,
+  "boundsX": 4,
+  "boundsY": -6,
+  "boundsWidth": 8,
+  "boundsHeight": 14,
+  "animSpeed": 9,
+  "filename": "ducktoy.png",
+  "width": 16,
+  "height": 16,
+  "checksum": "8ea0585da8c7b0f14d26027ad589c38292dd1f70"
+}

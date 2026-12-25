@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "82e99e89-ccbf-4c19-afb6-e4fad6cb8758",
+  "name": "heartpin",
+  "symbol": "sprite_heartpin",
+  "states": [
+    {
+      "id": "681a5b6b-afb8-4b36-a57b-fb2d01393cca",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "b81a2267-6cc1-4e2e-ac7b-41173d4abed7",
+          "frames": [
+            {
+              "id": "a773b712-fe59-4a9d-a421-15f3c1e8498d",
+              "tiles": [
+                {
+                  "id": "3ff25875-8af9-49d3-aa25-19d2ca22172f",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "ab98a4f8-92ff-4e64-a2a7-ba1452ba720a",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "e97787ba-18d6-444a-a597-3c4fa5c5aa51",
+              "tiles": [
+                {
+                  "id": "f050ad13-6f37-47ee-ae56-1073067a8be4",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "c0f7e870-5484-4088-a903-e1ca09482158",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1fccc3f3-c804-4097-a7fc-e4bb537def61",
+          "frames": [
+            {
+              "id": "646b82d5-6c5f-4999-a60e-374c2f0eb829",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "f2068f79-61f1-499a-a9d3-3c38cc5c9c83",
+          "frames": [
+            {
+              "id": "bf933bc5-651c-4a08-acf6-fc06f66dc0e9",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8a3d2aab-5372-4620-a5f4-fc2943d27a08",
+          "frames": [
+            {
+              "id": "74f1b140-72dc-430a-a7dd-2d5049a3f29b",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "f85a3def-152a-4fee-a023-4d733876d447",
+          "frames": [
+            {
+              "id": "31e4a8e6-ce33-4804-a928-edeb94bdd772",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "13e531d0-892b-4fc0-ac38-46c992dad2db",
+          "frames": [
+            {
+              "id": "c978cbfe-11c3-4066-a1f9-2f32ca8d62a6",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "1b451da9-7842-4dd5-af9d-ef747b294b28",
+          "frames": [
+            {
+              "id": "a08a2625-3869-4a95-a91c-3542de55740c",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "99301148-d05d-4bc9-a8d5-d728249fa190",
+          "frames": [
+            {
+              "id": "c1511757-dd3e-4c2d-a78c-8513773d4a72",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 9,
+  "filename": "heartpin.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "a7f8dc7a128a7d45f04da2bf6eb1fb17a6ceb352"
+}

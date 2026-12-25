@@ -1,0 +1,75 @@
+{
+  "_resourceType": "trigger",
+  "id": "c6ead812-2b57-4f87-a384-cce05147347f",
+  "_index": 4,
+  "symbol": "trigger_map_cottage",
+  "prefabId": "",
+  "name": "Seal Cottage",
+  "x": 8,
+  "y": 1,
+  "width": 4,
+  "height": 4,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 1180,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "18ea51a6-3b84-4e95-ad71-808183592cb1"
+    },
+    {
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "6",
+        "trueText": "Seal playhouse",
+        "falseText": "Swim on"
+      },
+      "id": "731341fc-261b-469f-a275-c56a3cfe34af"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "6"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "c24da92e-0b0a-5813-8840-87ac715bed7a",
+              "x": {
+                "type": "number",
+                "value": 1
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "d9394724-0665-4fd0-a6c8-d703550f0405"
+          }
+        ],
+        "false": []
+      },
+      "id": "e7bafc5b-5e2a-4401-a66e-8100a9203827"
+    }
+  ],
+  "leaveScript": []
+}

@@ -4,7 +4,7 @@ process.chdir(__dirname+'/..');
 const read=p=>JSON.parse(fs.readFileSync(p+'.gbsres')), write=(p,v)=>fs.writeFileSync(p+'.gbsres',JSON.stringify(v,null,2)+'\n');
 const spr=k=>read('assets/sprites/'+k+'.png').id;
 const palette=(prefix,n=7)=>Array.from({length:n},(_,i)=>read('project/palettes/'+prefix+'_'+(i+1)).id);
-const obj=palette('seal',8), paths=['start','peachbell_pier','lantern_lagoon','festival','mochi_isles','aurora_grotto','sunbeam_cove'].map(s=>'project/scenes/'+s),sc=paths.map(s=>read(s+'/scene'));
+const obj=palette('seal',8), paths=['start','peachbell_pier','lantern_lagoon','festival','mochi_isles','aurora_grotto','sunbeam_cove','seal_cottage'].map(s=>'project/scenes/'+s),sc=paths.map(s=>read(s+'/scene'));
 function uid(key){return createHash('sha256').update('mt/'+key).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-a$4-$5')}
 function rle(arr){let ret='';for(let i=0;i<arr.length;){const value=arr[i],a=i;while(i<arr.length&&arr[i]===value)i++;ret+=value.toString(16).padStart(2,'0')+(i-a).toString(16)+'+'}return ret}
 const cfg=read('project/settings');
@@ -14,7 +14,7 @@ cfg.defaultFontId=uid('mochi font');
 write('assets/fonts/mochi.png',{...read('assets/fonts/bench-mono.png'),id:cfg.defaultFontId,name:'Mochi',symbol:'font_mochi',filename:'mochi.png'});
 fs.writeFileSync('assets/fonts/mochi.json',JSON.stringify({name:'Mochi',mapping:{}})+'\n');
 cfg.defaultPlayerSprites.ADVENTURE=cfg.defaultPlayerSprites.TOPDOWN=cfg.defaultPlayerSprites.PLATFORM=spr('mochi');cfg.defaultSpritePaletteIds=obj;cfg.startDirection='right';cfg.startAnimSpeed=7;cfg.colorCorrection='none';write('project/settings',cfg);
-let variables=['Fish purse','Treasure found','Wearing','Sakura unlocked','Crown unlocked','Spots unlocked','Menu choice','Capsule roll','Outfits found','Festival count','Help shown','Wardrobe choice','Pier star','Lagoon star','Grotto star','Cove star','Stars earned','Mission count','Spare','On map',...Array.from({length:9},(_,i)=>'Crystal '+(i+1)),'Cursor X','Cursor Y','Lit crystals','Puzzle round','Fish X','Swimming left','Cast held','Catch count','Last catch','Pull timer','Map visit'].map((name,i)=>({id:String(i),name,symbol:'var_'+name.toLowerCase().replaceAll(' ','_')}));
+let variables=['Fish purse','Treasure found','Wearing','Sakura unlocked','Crown unlocked','Spots unlocked','Menu choice','Capsule roll','Outfits found','Festival count','Help shown','Wardrobe choice','Pier star','Lagoon star','Grotto star','Cove star','Stars earned','Mission count','Spare','On map',...Array.from({length:9},(_,i)=>'Crystal '+(i+1)),'Cursor X','Cursor Y','Lit crystals','Puzzle round','Fish X','Swimming left','Cast held','Catch count','Last catch','Pull timer','Map visit','Hand X','Hand Y','Picked up','Room visited',...['Mint','Berry','Sora','Duck'].flatMap(k=>[k+' X',k+' Y',k+' style'])].map((name,i)=>({id:String(i),name,symbol:'var_'+name.toLowerCase().replaceAll(' ','_')}));
 write('project/variables',{...read('project/variables'),variables});
 const ev=(s,args={},children)=>({command:'EVENT_'+s,args,...(children?{children}:{})});
 const num=value=>({type:'number',value}), variable=i=>({type:'variable',value:String(i)});
@@ -27,7 +27,7 @@ const add=(v,value)=>ev('VARIABLE_MATH',{vectorX:String(v),other:'val',operation
 const say=(text,position='top')=>ev('TEXT',{text,position,speedIn:-3,speedOut:-3});
 const ping=(frequency=880,duration=.08)=>ev('SOUND_PLAY_EFFECT',{type:'tone',frequency,duration,wait:false,priority:'medium'});
 const equip=i=>ev('PLAYER_SET_SPRITE',{spriteSheetId:spr(['mochi','sakura','crown','spots'][i])});
-const spawns=[[9,9],[2,14],[2,44],[9,9],[9,9],[9,9],[4,8]];
+const spawns=[[9,9],[2,14],[2,44],[9,9],[9,9],[9,9],[4,8],[1,8]];
 const go=i=>ev('SWITCH_SCENE',{sceneId:sc[i].id,x:num(spawns[i][0]),y:num(spawns[i][1]),direction:'right',fadeSpeed:2});
 const on=(button,events)=>ev('SET_INPUT_SCRIPT',{input:[button],override:true},{true:events});
 const menu=(...options)=>ev('MENU',{variable:'6',items:options.length,cancelOnLastOption:true,cancelOnB:true,layout:'menu',...Object.fromEntries(options.map((s,i)=>['option'+(i+1),s]))});
@@ -83,13 +83,13 @@ const finish=(slot,reason)=>[
 ];
 const sky=(n,w,h=18)=>Array(w*h).fill(n);
 const writeScene=(index,events)=>{
- const s=sc[index];s.script=seq(['logo','peach','luna','ending','map','ice','bay'][index],events);write(paths[index]+'/scene',s)
+ const s=sc[index];s.script=seq(['logo','peach','luna','ending','map','ice','bay','house'][index],events);write(paths[index]+'/scene',s)
 };
 function zone(index,bg,prefix,type,coords){
  const s=sc[index],dir=paths[index],asset=read('assets/backgrounds/'+bg+'.png');
  Object.assign(s,{x:coords[0],y:coords[1],type,backgroundId:asset.id,width:asset.width,height:asset.height,paletteIds:[...palette(prefix),ui],spritePaletteIds:obj,playerSpriteSheetId:spr('mochi')});
  s.collisions=rle(sky(0,s.width,s.height));
- const slug=['title','peach','luna','ending','map','ice','bay'][index];
+ const slug=['title','peach','luna','ending','map','ice','bay','house'][index];
  let count=0,ntrig=0;
  const id=k=>uid('actor_'+slug+'_'+k);
  function actor(k,key,x,y,script=[],group='',label=k,extra={}){
@@ -119,7 +119,7 @@ writeScene(0,[waitKey('start','a'),ev('RNG_SEED'),ping(),go(4)]);
 writeScene(3,[waitKey('start'),ping(),go(4)]);
 // Four short pearl trails leave the open water at the center of the map.
 {
- const {s,actor,trigger,tools}=zone(4,'archipelago','archipelago','ADVENTURE',[-248,0]);
+ const {s,actor,trigger,tools}=zone(4,'homechart','archipelago','ADVENTURE',[-248,0]);
  const events=tools(true,[say('Stars: $16$ / 4\nStar badges mark\ncleared islands.')]);
  const border=sky(0,20);
  for(let y=0;y<18;y++)for(let x=0;x<20;x++)if(!x||!y||x===19||y===17)border[y*20+x]=15;
@@ -132,6 +132,7 @@ writeScene(3,[waitKey('start'),ping(),go(4)]);
      ping(950),prompt(6,prompts[i],'Swim on'),when(6,1,[set(32,0),go(dest)])
    ])
  }
+ trigger('cottage','Seal Cottage',8,1,4,4,[ping(1180),prompt(6,'Seal playhouse','Swim on'),when(6,1,[go(7)])]);
  events.push(when(39,0,[set(39,1),mapHelp]));
  writeScene(4,events)
 }
@@ -232,4 +233,49 @@ for(const i of [1,2]){
    position(target,num(11),num(10)),wait(12),position(target,num(11),num(7)),wait(16),vanish(target),
    add(0,i+1),add(36,1),say(['Blue minnow! +1\nNext: salmon.','Pink salmon! +2\nLast: gold!','Gold fish! +3\nA full basket!'][i])];
  writeScene(6,[quick,...savedLook,set(36,0),...fish.map(vanish),say('Reel with A when\na fish is under\nthe float. B map'),...fish.flatMap(round),...finish(3,'A feast for the\nwhole island!')])
+}
+// Seal Cottage is free play. Positions and hats are kept for the whole
+// session. A carried friend has a temporary position until it is dropped.
+{
+ const {s,actor}=zone(7,'playhouse','playhouse','TOPDOWN',[-496,0]);
+ s.playerSpriteSheetId=spr('heartpin');
+ const px=(actorId,x,y)=>ev('ACTOR_SET_POSITION',{actorId,x,y,units:'pixels'});
+ const copy=(dest,src)=>ev('SET_VALUE',{variable:String(dest),value:variable(src)});
+ const at=(x,y,t)=>ev('IF',{condition:comparison('and',comparison('eq',variable(x),variable(40)),comparison('eq',variable(y),variable(41)))},{true:t,false:[]});
+ const cast=[['Mint','pal_mint',12,88],['Berry','pal_berry',52,120],['Sora','pal_sora',92,88],['Ducky','ducktoy',132,120]]
+  .map(([name,key,x,y],i)=>({
+    id:actor(key,key,Math.floor(x/8),y/8,[],'',name,{animate:false,animSpeed:255}),
+    slot:i+1,x:44+i*3,y:45+i*3,hat:46+i*3,start:[x,y]
+  }));
+ const frame=(p)=>ev('ACTOR_SET_FRAME',{actorId:p.id,frame:variable(p.hat)});
+ const dress=p=>[inc(p.hat,1),when(p.hat,3,[set(p.hat,0)]),frame(p),ping(1300)];
+ const help=[say('A pick up / drop\nArrows to move\nB back to sea'),
+   say('Drop by fridge,\ntub, hats or bed!\nSelect: new hat')];
+ const place=(p,react=false)=>{
+   const rest=[px(p.id,variable(p.x),variable(p.y))];
+   if(p.slot===4)return [...rest,setFrame(p.id,0)];
+   return [...rest,frame(p),when(p.y,56,[
+       when(p.x,12,[setFrame(p.id,5)]),
+       when(p.x,52,[setFrame(p.id,4)]),
+       ...(react?[when(p.x,92,dress(p))]:[]),
+       when(p.x,132,[setFrame(p.id,3)])])]
+ };
+ const grab=cast.map(p=>at(p.x,p.y,[set(42,p.slot),ping(720),setFrame('player',1),frame(p)]));
+ const drop=cast.map(p=>when(42,p.slot,[
+   ...cast.filter(o=>o!==p).map(o=>at(o.x,o.y,[copy(o.x,p.x),copy(o.y,p.y),...place(o)])),
+   copy(p.x,40),copy(p.y,41),ping(920),...place(p,true),set(42,0),setFrame('player',0)
+ ]));
+ const move=(key,v,d,bound)=>one(key,[when(v,bound,[inc(v,d)],[],'ne')]);
+ const showHand=()=>px('player',variable(40),comparison('sub',variable(41),num(26)));
+ const refresh=[showHand(),...cast.map(p=>when(42,p.slot,[px(p.id,variable(40),comparison('sub',variable(41),num(4)))]))];
+ const select=cast.slice(0,3).map(p=>when(42,p.slot,dress(p),[when(42,0,[at(p.x,p.y,dress(p))])]));
+ writeScene(7,[quick,set(42,0),set(40,12),set(41,88),setFrame('player',0),showHand(),
+   when(43,0,cast.flatMap(p=>[set(p.x,p.start[0]),set(p.y,p.start[1]),set(p.hat,0)])),
+   ...cast.flatMap(p=>[noCollision(p.id),...place(p)]),
+   when(43,0,[set(43,1),...help]),
+   loop([waitKey('up','down','left','right','a','b','select','start'),
+     one('b',[go(4)]),one('start',help),
+     move('left',40,-40,12),move('right',40,40,132),move('up',41,-32,56),move('down',41,32,120),
+     one('a',[when(42,0,grab,drop)]),one('select',select),...refresh,wait(1)])
+ ]);
 }

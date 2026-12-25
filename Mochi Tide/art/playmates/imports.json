@@ -1,0 +1,57 @@
+[
+  {
+    "assetPath": "assets/sprites/pal_mint.png",
+    "sourcePath": "art/playmates/pal_mint.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/playmates/pal_mint.png.gbsres",
+      "sourceSha256": "310d0cfca258b5d1bd2c6c5d70e18fd1c315869b56f09c7e817a8b4aa26edd78",
+      "metadataSha256": "7616f0e369614a46c91e9674dc72c9c93b949b6ed1ba75140fef3c14ad50133f"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/pal_sora.png",
+    "sourcePath": "art/playmates/pal_sora.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/playmates/pal_sora.png.gbsres",
+      "sourceSha256": "3b6a0cbb68ec1461ce5aeccea4619ac7f02ac927171d7a5ddd68994b2e7766c6",
+      "metadataSha256": "8bb3aaee5d8c50efeab388443ec41eac457cde149d1d4c3a1602b68100fef3f7"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/pal_berry.png",
+    "sourcePath": "art/playmates/pal_berry.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/playmates/pal_berry.png.gbsres",
+      "sourceSha256": "0b165942344623702a2f13a26bcf86964f4533aa29b3dd7d244731d471a5276b",
+      "metadataSha256": "8c108988a3e45b98529492163cef544f47f376d77561899c634cde2a0cf76d8d"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/heartpin.png",
+    "sourcePath": "art/playmates/heartpin.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/playmates/heartpin.png.gbsres",
+      "sourceSha256": "76580cc6b1434976b2cec6ca827441ef769445663453fbf19684829ce19f4038",
+      "metadataSha256": "61b8f55df7af5b2f5c6948ec4797638a8ca9b56dec2ec42d944233a4930d2fc1"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/ducktoy.png",
+    "sourcePath": "art/playmates/ducktoy.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/playmates/ducktoy.png.gbsres",
+      "sourceSha256": "5efd13f79e7087e8c931de1853615b9afc086a0eae902a05cf0b484b7d55e9ed",
+      "metadataSha256": "be49014dc8940efa90826ec81cf2abc0b46d96fb71debab9c59c4e13cc3b384d"
+    }
+  }
+]

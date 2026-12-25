@@ -200,6 +200,86 @@
       "id": "39",
       "name": "Map visit",
       "symbol": "var_map_visit"
+    },
+    {
+      "id": "40",
+      "name": "Hand X",
+      "symbol": "var_hand_x"
+    },
+    {
+      "id": "41",
+      "name": "Hand Y",
+      "symbol": "var_hand_y"
+    },
+    {
+      "id": "42",
+      "name": "Picked up",
+      "symbol": "var_picked_up"
+    },
+    {
+      "id": "43",
+      "name": "Room visited",
+      "symbol": "var_room_visited"
+    },
+    {
+      "id": "44",
+      "name": "Mint X",
+      "symbol": "var_mint_x"
+    },
+    {
+      "id": "45",
+      "name": "Mint Y",
+      "symbol": "var_mint_y"
+    },
+    {
+      "id": "46",
+      "name": "Mint style",
+      "symbol": "var_mint_style"
+    },
+    {
+      "id": "47",
+      "name": "Berry X",
+      "symbol": "var_berry_x"
+    },
+    {
+      "id": "48",
+      "name": "Berry Y",
+      "symbol": "var_berry_y"
+    },
+    {
+      "id": "49",
+      "name": "Berry style",
+      "symbol": "var_berry_style"
+    },
+    {
+      "id": "50",
+      "name": "Sora X",
+      "symbol": "var_sora_x"
+    },
+    {
+      "id": "51",
+      "name": "Sora Y",
+      "symbol": "var_sora_y"
+    },
+    {
+      "id": "52",
+      "name": "Sora style",
+      "symbol": "var_sora_style"
+    },
+    {
+      "id": "53",
+      "name": "Duck X",
+      "symbol": "var_duck_x"
+    },
+    {
+      "id": "54",
+      "name": "Duck Y",
+      "symbol": "var_duck_y"
+    },
+    {
+      "id": "55",
+      "name": "Duck style",
+      "symbol": "var_duck_style"
     }
   ],
   "constants": []

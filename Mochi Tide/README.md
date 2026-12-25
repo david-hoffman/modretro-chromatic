@@ -1,39 +1,40 @@
 # Mochi Tide
 
-Play as Mochi, a little white seal who delivers two lost treasures before the lantern festival. This is a two-level Game Boy Color prototype. Open `project.gbsproj` in GB Studio to edit it. The playable cartridge is `build/Mochi Tide.gbc`.
+Mochi can swim to five islands in any order. The four corner islands each award a festival star. The cottage at the top of the map is a place to play with seals, with no score or timer.
 
-![Mochi Tide](playtest/title.png) ![Mochi and Mint](playtest/pier.png) ![Lantern Lagoon](playtest/lagoon.png)
+Open [project.gbsproj](project.gbsproj) in GB Studio to edit the game. The [Islands cartridge](build/Mochi%20Tide%20Islands.gbc) is the new Game Boy Color build. [Mochi Tide.gbc](build/Mochi%20Tide.gbc) preserves the original two-stage game.
+
+![The overworld](playtest/isles.png) ![The cottage](playtest/cottage.png) ![The grotto](playtest/grotto.png)
 
 ## Controls
 
-| Game button | ModRetro preview | Action |
+| Button | Preview key | Action |
 | --- | --- | --- |
-| Left / Right | Arrow keys | Move |
-| A | Z | Jump, talk, confirm, or advance text. Hold for a higher jump. |
-| B | X | Run while moving, or back out of a menu |
-| Start | Enter | Begin, open the pouch and outfit menu, or replay from the festival |
-| Select | P | Try the capsule machine or open the completed wardrobe |
+| Direction pad | Arrows | Swim, walk, or move the cursor |
+| A | Z | Enter, jump, talk, confirm or interact |
+| B | X | Cancel or run. Leave the cottage, grotto or cove |
+| Start | Enter | Begin, open your bag, reset a puzzle or read cottage controls |
+| Select | P | Roll a capsule on the map or in a platform level. Change a hat in the cottage |
 
-## Two errands
+Swim toward an island to see its entrance prompt. Swim away and approach again to reopen a dismissed prompt. On either platform course, use Start → Isles to return to the map. Start → Task gives a clue. Your fish, outfits, badges and cottage setup stay with you between visits. Exiting an unfinished course restarts its task. Resetting the cartridge clears the session.
 
-- **Peachbell Pier** — Mint points you toward Berry’s Pearl Bell. Jump through the floating ice near the carp windsocks. Touch the chest above the middle of the pier. Bring the bell to Berry at the far right to catch the ferry.
-- **Lantern Lagoon** — Pudding has a tip for the big jumps. Follow the high ice steps after the second shrine gate. Grab the Star Lamp from the chest above the last arrow. Land beside Sora at the right end for the fireworks.
+## Where to go
 
-Both routes have a safe floor. Backtrack if you miss a chest. The speech balloon marks a friend you can talk to with A. The heart marks a friend waiting for your delivery. Start → Task repeats the current clue.
+- **Top center · Seal Cottage** — Pick up Mint, Berry, Sora or the duck with A. Use the arrows and press A to drop. Drop one friend onto another to trade places. Bring a seal to the fridge for a snack, the tub for bubbles, the wardrobe for a new hat, or the bed for a nap. Use Select over a friend to change their hat. Press Start for help.
+- **Upper left · Peachbell Pier** — Pop the two bubbles to free the pups and find the Pearl Bell in the chest. Ride the mint lifts to the upper path. Meet Berry on the far right.
+- **Upper right · Lantern Lagoon** — Climb the floating ice to the moon. Touch the three pink lamps to light them gold and reach Sora at the top. The high chest is optional. Hold A for high jumps and get a running start for wide gaps.
+- **Lower left · Aurora Grotto** — Turn both crystal boards gold. A toggles the selected gem and its neighbors above, below, left and right. Start resets the current board.
+- **Lower right · Sunbeam Cove** — Tap A as each fish swims under the float. Catch the minnow, salmon and gold fish. Each swims a little faster. Misses cost nothing.
 
-## Fish and costumes
+The first clear of a corner island awards one star and three bonus fish. All four stars unlock the fireworks. Press Start at the ending to return to the map. Choose Start → Finale to watch again.
 
-Blue minnows add 1 fish, pink salmon add 2 and gold star fish add 3. Check Start → Pouch for the total. The pier has 12 pickups worth 20 fish. The lagoon has 13 worth 24. The treasure chests are separate from the fish.
+## Costumes
 
-A capsule costs 3 fish. Confirm the roll with A. Each roll gives a new look and equips it. The collection includes a sakura flower, a honey crown and lilac spots. Three rolls cost 9 fish in total. Change back to plain Mochi or a favorite unlock under Start → Outfit. No real money or duplicate rewards.
+Minnows are worth 1 fish, salmon 2 and gold fish 3. Three fish buy one random, unowned costume. The sakura bloom, honey crown and lilac spots cost 9 fish altogether. Start → Outfit lets you equip an unlocked costume. Cottage dress-up is free.
 
-Start at the ending returns to the pier with your remaining fish and outfits. Powering off or resetting starts over. The game has no cartridge save feature.
+## Editing and testing
 
-## Project layout
-
-- `project/` contains native scenes, events, actors, triggers, collision data, palettes and settings. Edit these through GB Studio.
-- `assets/` contains the registered backgrounds, sprite sheets, frame, cursor and font. Manual-color background sources appear green until the scene palettes are applied.
-- `art/` holds the original drawings, level plans, palette maps and authoring scripts. GB Studio runs without the scripts. Running `art/game.cjs` regenerates the original scene scripts, actors, variables and settings and will overwrite later editor changes. Use it only in a copy.
-- `node art/check.cjs --final` checks the initial maps, palette assignments and collisions against their art plans.
-- `playtest/` holds 160 × 144 screenshots captured from the finished cartridge with PyBoy.
-- `build/festival-web/` is the final official GB Studio web export. The earlier `build/web/` export is retained for the first play session. Preview save states belong to their particular build.
+- Native scenes, scripts, collisions, and variables live in `project/`. Artwork and metadata live in `assets/`. The green source images use scene palettes.
+- `art/` contains hand-authored pixel sources and game generation scripts. The game runs without these scripts. Test `art/game.cjs` in a separate copy because it rewrites native resources.
+- Run `make check-mochi-tide` from the repository root to verify artwork, palettes, collisions, and island connections. Test actual gameplay in a fresh cartridge build.
+- `playtest/` contains native 160 × 144 emulator screenshots. Original release screenshots remain alongside the Islands screens.

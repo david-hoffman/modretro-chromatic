@@ -5,3 +5,6 @@
 .DS_Store
 *.gbsproj.bak
 *.gbsres.bak
+
+# Keep the tested Islands build alongside the original release.
+!/build/Mochi Tide Islands.gbc
