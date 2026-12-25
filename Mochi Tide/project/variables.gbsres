@@ -60,6 +60,146 @@
       "id": "11",
       "name": "Wardrobe choice",
       "symbol": "var_wardrobe_choice"
+    },
+    {
+      "id": "12",
+      "name": "Pier star",
+      "symbol": "var_pier_star"
+    },
+    {
+      "id": "13",
+      "name": "Lagoon star",
+      "symbol": "var_lagoon_star"
+    },
+    {
+      "id": "14",
+      "name": "Grotto star",
+      "symbol": "var_grotto_star"
+    },
+    {
+      "id": "15",
+      "name": "Cove star",
+      "symbol": "var_cove_star"
+    },
+    {
+      "id": "16",
+      "name": "Stars earned",
+      "symbol": "var_stars_earned"
+    },
+    {
+      "id": "17",
+      "name": "Mission count",
+      "symbol": "var_mission_count"
+    },
+    {
+      "id": "18",
+      "name": "Spare",
+      "symbol": "var_spare"
+    },
+    {
+      "id": "19",
+      "name": "On map",
+      "symbol": "var_on_map"
+    },
+    {
+      "id": "20",
+      "name": "Crystal 1",
+      "symbol": "var_crystal_1"
+    },
+    {
+      "id": "21",
+      "name": "Crystal 2",
+      "symbol": "var_crystal_2"
+    },
+    {
+      "id": "22",
+      "name": "Crystal 3",
+      "symbol": "var_crystal_3"
+    },
+    {
+      "id": "23",
+      "name": "Crystal 4",
+      "symbol": "var_crystal_4"
+    },
+    {
+      "id": "24",
+      "name": "Crystal 5",
+      "symbol": "var_crystal_5"
+    },
+    {
+      "id": "25",
+      "name": "Crystal 6",
+      "symbol": "var_crystal_6"
+    },
+    {
+      "id": "26",
+      "name": "Crystal 7",
+      "symbol": "var_crystal_7"
+    },
+    {
+      "id": "27",
+      "name": "Crystal 8",
+      "symbol": "var_crystal_8"
+    },
+    {
+      "id": "28",
+      "name": "Crystal 9",
+      "symbol": "var_crystal_9"
+    },
+    {
+      "id": "29",
+      "name": "Cursor X",
+      "symbol": "var_cursor_x"
+    },
+    {
+      "id": "30",
+      "name": "Cursor Y",
+      "symbol": "var_cursor_y"
+    },
+    {
+      "id": "31",
+      "name": "Lit crystals",
+      "symbol": "var_lit_crystals"
+    },
+    {
+      "id": "32",
+      "name": "Puzzle round",
+      "symbol": "var_puzzle_round"
+    },
+    {
+      "id": "33",
+      "name": "Fish X",
+      "symbol": "var_fish_x"
+    },
+    {
+      "id": "34",
+      "name": "Swimming left",
+      "symbol": "var_swimming_left"
+    },
+    {
+      "id": "35",
+      "name": "Cast held",
+      "symbol": "var_cast_held"
+    },
+    {
+      "id": "36",
+      "name": "Catch count",
+      "symbol": "var_catch_count"
+    },
+    {
+      "id": "37",
+      "name": "Last catch",
+      "symbol": "var_last_catch"
+    },
+    {
+      "id": "38",
+      "name": "Pull timer",
+      "symbol": "var_pull_timer"
+    },
+    {
+      "id": "39",
+      "name": "Map visit",
+      "symbol": "var_map_visit"
     }
   ],
   "constants": []

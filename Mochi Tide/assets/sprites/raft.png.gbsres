@@ -1,0 +1,142 @@
+{
+  "_resourceType": "sprite",
+  "id": "f5c151bc-732f-50c8-951a-db5646e6c398",
+  "name": "raft",
+  "symbol": "sprite_raft",
+  "filename": "raft.png",
+  "width": 24,
+  "height": 16,
+  "checksum": "27dcbac8f5c07fe5b395faa656eeb23cd66b5030",
+  "numTiles": 3,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 24,
+  "canvasHeight": 16,
+  "boundsX": -4,
+  "boundsY": -1,
+  "boundsWidth": 24,
+  "boundsHeight": 7,
+  "animSpeed": 9,
+  "states": [
+    {
+      "id": "d0457b8d-eb70-5e7c-b950-4ebc883c5ce5",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "e56d24eb-2bcf-52d7-a6fd-f34493d23d9d",
+          "frames": [
+            {
+              "id": "ab6ab7e7-50c0-5e96-911a-3ca9a7677d8b",
+              "tiles": [
+                {
+                  "id": "c11068ca-6f3b-5f80-9a7d-3dd55d1584c0",
+                  "x": -4,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 1,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "c0175ac5-4057-5012-aca4-1afa5279b831",
+                  "x": 4,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 1,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "998829e1-0e3d-516b-826f-e69a40351774",
+                  "x": 12,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 1,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dbb41d70-3f96-5f65-b7c6-9c5a8638564f",
+          "frames": [
+            {
+              "id": "a9e24d5e-1c76-597a-9bd6-a950d16e7977",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "945da393-d6c6-51cc-b05b-cd4b4652f80b",
+          "frames": [
+            {
+              "id": "29290a40-d8fe-5824-b6d5-a2a9810b1071",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "eee83449-c7d4-58ac-bb48-09548560db3d",
+          "frames": [
+            {
+              "id": "f7758169-04ce-58ec-9376-e3051e9ebabc",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "591bf9fe-02b1-57ec-bf32-4c3e9bfb6f26",
+          "frames": [
+            {
+              "id": "80b7b21e-43ff-507a-8a55-63a23ba10d1e",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "794b3ae4-8265-513d-bc80-9258e60e8700",
+          "frames": [
+            {
+              "id": "1f45da8a-070a-50f7-8710-44c2ace8c7b0",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "d1914f9c-fdac-5619-a9be-bd6cac18e909",
+          "frames": [
+            {
+              "id": "9b8ee09f-1f01-519e-a1f1-8045617c064c",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "b7068182-1700-5e10-89c5-187ce00f9793",
+          "frames": [
+            {
+              "id": "90b27e03-aaa3-5b30-809c-ea93e056dc0e",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

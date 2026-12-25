@@ -1,0 +1,92 @@
+{
+  "_resourceType": "actor",
+  "id": "f82317e2-33fc-4330-a541-3a6e4be474fd",
+  "_index": 19,
+  "symbol": "actor_peach_pup_lift",
+  "prefabId": "",
+  "name": "Mint ice lift",
+  "coordinateType": "tiles",
+  "x": 59,
+  "y": 13,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "f5c151bc-732f-50c8-951a-db5646e6c398",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 0.5,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [
+    "platform"
+  ],
+  "prefabScriptOverrides": {},
+  "script": [],
+  "startScript": [],
+  "updateScript": [
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 18
+        }
+      },
+      "id": "f38d4152-3332-4ede-a1b5-32f37049269a"
+    },
+    {
+      "command": "EVENT_ACTOR_MOVE_TO",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 59
+        },
+        "y": {
+          "type": "number",
+          "value": 6
+        },
+        "units": "tiles",
+        "moveType": "horizontal",
+        "collideWith": [],
+        "lockDirection": []
+      },
+      "id": "f27c1cc0-4487-43f4-ae0e-b1cb1da2abd3"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 18
+        }
+      },
+      "id": "a62d0cac-8d4c-4821-a3e4-0c00b4f69e62"
+    },
+    {
+      "command": "EVENT_ACTOR_MOVE_TO",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 59
+        },
+        "y": {
+          "type": "number",
+          "value": 13
+        },
+        "units": "tiles",
+        "moveType": "horizontal",
+        "collideWith": [],
+        "lockDirection": []
+      },
+      "id": "41f1dff6-6f4a-4aee-a917-391ec1eadd9f"
+    }
+  ],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

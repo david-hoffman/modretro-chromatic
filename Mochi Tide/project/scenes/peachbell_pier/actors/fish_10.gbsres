@@ -4,13 +4,13 @@
   "_index": 11,
   "symbol": "actor_peach_fish_10",
   "prefabId": "",
-  "name": "starfish +3",
+  "name": "salmon +2",
   "coordinateType": "tiles",
   "x": 68,
-  "y": 9,
+  "y": 11,
   "frame": 0,
   "animate": true,
-  "spriteSheetId": "8e382351-3195-5d80-b8b9-21ba9ffde3c6",
+  "spriteSheetId": "e69dddff-9e1b-5b25-8124-c36846046c83",
   "paletteId": "",
   "direction": "right",
   "moveSpeed": 1,
@@ -41,7 +41,7 @@
         "vectorX": "0",
         "other": "val",
         "operation": "add",
-        "value": 3,
+        "value": 2,
         "clamp": true
       },
       "id": "d0f35a07-4a65-4138-aa73-333686360792"
@@ -50,7 +50,7 @@
       "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
         "type": "tone",
-        "frequency": 1540,
+        "frequency": 1240,
         "duration": 0.08,
         "wait": false,
         "priority": "medium"

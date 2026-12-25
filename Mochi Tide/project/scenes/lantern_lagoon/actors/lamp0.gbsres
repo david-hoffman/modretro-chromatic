@@ -1,0 +1,80 @@
+{
+  "_resourceType": "actor",
+  "id": "5ef51cb4-9f64-4a3e-a335-ef5f6aa4b4fa",
+  "_index": 16,
+  "symbol": "actor_luna_lamp0",
+  "prefabId": "",
+  "name": "Sky lantern 1",
+  "coordinateType": "tiles",
+  "x": 19,
+  "y": 36,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "05255a1c-9e3a-5271-b235-6eed828025e0",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 255,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "9ceca32e-110e-4931-a010-db37451cb8bf"
+    },
+    {
+      "command": "EVENT_ACTOR_SET_FRAME",
+      "args": {
+        "actorId": "$self$",
+        "frame": {
+          "type": "number",
+          "value": 1
+        }
+      },
+      "id": "e68511fb-30e1-444e-af7c-0714f028e9c2"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "17",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "b3f19f1c-58be-4808-ad5b-2616131a834f"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 1240,
+        "duration": 0.15,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "7aceed82-62ca-497e-ad9f-66d1f12675fa"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Light!  $17$ of 3\nKeep climbing!",
+        "position": "bottom",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "b6ec6c39-1406-46fc-a7cb-d2bb1b5e1d4d"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

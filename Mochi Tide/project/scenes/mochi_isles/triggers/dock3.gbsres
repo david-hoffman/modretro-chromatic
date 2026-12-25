@@ -1,0 +1,86 @@
+{
+  "_resourceType": "trigger",
+  "id": "fadc1f2b-b2c9-4bc6-ac64-9417801bb36b",
+  "_index": 3,
+  "symbol": "trigger_map_dock3",
+  "prefabId": "",
+  "name": "Reef fishing",
+  "x": 13,
+  "y": 12,
+  "width": 6,
+  "height": 5,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 950,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "182420b3-ec70-4d04-a5d3-dc2e2f837466"
+    },
+    {
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "6",
+        "trueText": "Reef fishing",
+        "falseText": "Swim on"
+      },
+      "id": "da97b466-db8b-48c3-a656-2cbcde595d27"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "6"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "32",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            },
+            "id": "d59436b2-0546-4f18-a8ba-6bbc58e486fe"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "9dbb68bb-d985-5408-bc65-286ba8adca23",
+              "x": {
+                "type": "number",
+                "value": 4
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "0e474dc4-f2b1-450f-a457-4a26867cb11c"
+          }
+        ],
+        "false": []
+      },
+      "id": "2020d362-789c-4492-a35c-63b40ae21a85"
+    }
+  ],
+  "leaveScript": []
+}

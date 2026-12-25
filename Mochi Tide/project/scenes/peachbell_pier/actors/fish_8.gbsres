@@ -4,13 +4,13 @@
   "_index": 9,
   "symbol": "actor_peach_fish_8",
   "prefabId": "",
-  "name": "minnow +1",
+  "name": "starfish +3",
   "coordinateType": "tiles",
-  "x": 59,
-  "y": 14,
+  "x": 54,
+  "y": 5,
   "frame": 0,
   "animate": true,
-  "spriteSheetId": "d1d1eeaa-c222-5bf6-bdfe-c70d649bc96e",
+  "spriteSheetId": "8e382351-3195-5d80-b8b9-21ba9ffde3c6",
   "paletteId": "",
   "direction": "right",
   "moveSpeed": 1,
@@ -41,7 +41,7 @@
         "vectorX": "0",
         "other": "val",
         "operation": "add",
-        "value": 1,
+        "value": 3,
         "clamp": true
       },
       "id": "f82a85c2-1381-4efa-a994-ae2bab282c41"
@@ -50,7 +50,7 @@
       "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
         "type": "tone",
-        "frequency": 940,
+        "frequency": 1540,
         "duration": 0.08,
         "wait": false,
         "priority": "medium"

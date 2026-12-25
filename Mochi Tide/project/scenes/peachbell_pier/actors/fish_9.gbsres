@@ -4,13 +4,13 @@
   "_index": 10,
   "symbol": "actor_peach_fish_9",
   "prefabId": "",
-  "name": "salmon +2",
+  "name": "minnow +1",
   "coordinateType": "tiles",
-  "x": 63,
-  "y": 11,
+  "x": 61,
+  "y": 14,
   "frame": 0,
   "animate": true,
-  "spriteSheetId": "e69dddff-9e1b-5b25-8124-c36846046c83",
+  "spriteSheetId": "d1d1eeaa-c222-5bf6-bdfe-c70d649bc96e",
   "paletteId": "",
   "direction": "right",
   "moveSpeed": 1,
@@ -41,7 +41,7 @@
         "vectorX": "0",
         "other": "val",
         "operation": "add",
-        "value": 2,
+        "value": 1,
         "clamp": true
       },
       "id": "ee1af586-2f45-4688-a578-81f36edf8971"
@@ -50,7 +50,7 @@
       "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
         "type": "tone",
-        "frequency": 1240,
+        "frequency": 940,
         "duration": 0.08,
         "wait": false,
         "priority": "medium"

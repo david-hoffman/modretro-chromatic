@@ -1,0 +1,80 @@
+{
+  "_resourceType": "actor",
+  "id": "17238a74-1481-4a94-a69d-ed03182ea9aa",
+  "_index": 18,
+  "symbol": "actor_luna_lamp2",
+  "prefabId": "",
+  "name": "Sky lantern 3",
+  "coordinateType": "tiles",
+  "x": 4,
+  "y": 12,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "05255a1c-9e3a-5271-b235-6eed828025e0",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 255,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "063ce384-bd43-4728-ad75-12587a40806e"
+    },
+    {
+      "command": "EVENT_ACTOR_SET_FRAME",
+      "args": {
+        "actorId": "$self$",
+        "frame": {
+          "type": "number",
+          "value": 1
+        }
+      },
+      "id": "a62a710e-5934-409c-a66f-616cabb5cb6e"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "17",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "f295e756-825a-4fdc-a884-e131438149fb"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 1240,
+        "duration": 0.15,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "c033cf01-3ef1-45b5-aa14-9db994025026"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Light!  $17$ of 3\nSora is above!",
+        "position": "bottom",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "f0cd4c7a-6366-4b3c-acfe-75fc16701216"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

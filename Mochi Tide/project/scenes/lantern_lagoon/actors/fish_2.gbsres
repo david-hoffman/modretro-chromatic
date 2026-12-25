@@ -4,13 +4,13 @@
   "_index": 3,
   "symbol": "actor_luna_fish_2",
   "prefabId": "",
-  "name": "starfish +3",
+  "name": "minnow +1",
   "coordinateType": "tiles",
-  "x": 18,
-  "y": 9,
+  "x": 11,
+  "y": 40,
   "frame": 0,
   "animate": true,
-  "spriteSheetId": "8e382351-3195-5d80-b8b9-21ba9ffde3c6",
+  "spriteSheetId": "d1d1eeaa-c222-5bf6-bdfe-c70d649bc96e",
   "paletteId": "",
   "direction": "right",
   "moveSpeed": 1,
@@ -41,7 +41,7 @@
         "vectorX": "0",
         "other": "val",
         "operation": "add",
-        "value": 3,
+        "value": 1,
         "clamp": true
       },
       "id": "e473544a-47c5-4f10-a5bf-978a2f770c4d"
@@ -50,7 +50,7 @@
       "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
         "type": "tone",
-        "frequency": 1540,
+        "frequency": 940,
         "duration": 0.08,
         "wait": false,
         "priority": "medium"

@@ -1,0 +1,86 @@
+{
+  "_resourceType": "trigger",
+  "id": "363ef860-fa99-4383-adb8-45c19ae2a97c",
+  "_index": 1,
+  "symbol": "trigger_map_dock1",
+  "prefabId": "",
+  "name": "Lantern climb",
+  "x": 13,
+  "y": 1,
+  "width": 6,
+  "height": 5,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 950,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "7ca860d7-e46c-4695-acf0-804368fca235"
+    },
+    {
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "6",
+        "trueText": "Lantern climb",
+        "falseText": "Swim on"
+      },
+      "id": "9da94a76-7409-4404-a664-9acb999df6b8"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "6"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "32",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            },
+            "id": "fc9c5b8b-9a0a-4245-ae6b-64a8d1da10c2"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
+              "x": {
+                "type": "number",
+                "value": 2
+              },
+              "y": {
+                "type": "number",
+                "value": 44
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "43b82bec-a7f4-4031-a91c-ad81b50e0624"
+          }
+        ],
+        "false": []
+      },
+      "id": "ac69ce7e-a72a-40db-a5e8-dd286a9e43e5"
+    }
+  ],
+  "leaveScript": []
+}

@@ -115,7 +115,7 @@ for(let y=0;y<43;y++)for(let x=0;x<24;x++){
  if(i===56||i===73||i===71)glint(px-1,py-1)
 }
 // Scalloped clouds of snow. Every playable surface starts on a tile boundary.
-const ledges=[[8,41,6],[16,37,6],[9,33,6],[1,29,6],[8,25,6],[17,21,6],[10,17,5],[2,13,6],[10,9,6],[17,6,7]]
+const ledges=[[8,41,6],[16,37,6],[9,33,6],[1,29,6],[8,25,6],[17,21,6],[10,17,5],[2,13,6],[10,9,6],[15,6,9]]
 function floe(tx,ty,width){
  let x=tx*8,y=ty*8
  rect(x,y,width*8,16,sky(y));rect(x,y,width*8,8,'d')

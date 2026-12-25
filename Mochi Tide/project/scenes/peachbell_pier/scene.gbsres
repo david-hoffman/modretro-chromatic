@@ -9,7 +9,7 @@
   "y": 0,
   "width": 80,
   "height": 18,
-  "backgroundId": "8ac49ac5-d2cc-50f1-a08f-cdcb0f2882fe",
+  "backgroundId": "041782ef-43b4-527b-9d46-4f83c66ee2c5",
   "tilesetId": "",
   "colorModeOverride": "none",
   "paletteIds": [
@@ -45,22 +45,22 @@
       "id": "a1bfb774-7d4f-4b4c-ae87-3ae66434154d"
     },
     {
-      "command": "EVENT_ACTOR_HIDE",
-      "args": {
-        "actorId": "875adc9e-e909-48af-ad6f-d3943bbc9120"
-      },
-      "id": "d8743b96-ca4a-4959-ac27-7f3354bb67d4"
-    },
-    {
       "command": "EVENT_SET_VALUE",
       "args": {
-        "variable": "1",
+        "variable": "19",
         "value": {
           "type": "number",
           "value": 0
         }
       },
-      "id": "0f5a39d8-e383-4e0f-ad0f-3ba4553ed32c"
+      "id": "96517ffb-0fa1-4d8f-ab18-94d64ea4fd1f"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "875adc9e-e909-48af-ad6f-d3943bbc9120"
+      },
+      "id": "f98660ee-df6c-45bc-aeac-99ab200bd380"
     },
     {
       "command": "EVENT_IF",
@@ -238,6 +238,37 @@
                         "id": "6425ceae-a5ad-42fe-a531-b4c4d2b57bfe"
                       },
                       {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "19"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_ACTOR_SET_STATE",
+                              "args": {
+                                "actorId": "player",
+                                "spriteStateId": "Swim",
+                                "loopAnim": true
+                              },
+                              "id": "8eaa460c-3800-4c61-a651-3e84920c0498"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "a208f2bd-507d-424a-abc4-cdb9c9386e2f"
+                      },
+                      {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
                           "type": "tone",
@@ -246,7 +277,7 @@
                           "wait": false,
                           "priority": "medium"
                         },
-                        "id": "5e73f827-e55e-4fc4-a3ff-444ba6a832c6"
+                        "id": "03bb0228-9630-4cd4-a4a0-cbdeb036eaad"
                       }
                     ],
                     "false": []
@@ -306,6 +337,37 @@
                               "id": "6f801513-7936-4308-aaac-9875e2621d79"
                             },
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "642d8d6f-3515-4c44-a3aa-4243c4086741"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "7f0c4237-b0b8-4317-ae8f-e21e01ae5990"
+                            },
+                            {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
                                 "type": "tone",
@@ -314,7 +376,7 @@
                                 "wait": false,
                                 "priority": "medium"
                               },
-                              "id": "e37bb2b8-a165-4a79-aeb6-832db006dbe0"
+                              "id": "cb4c3e8d-8856-4e6b-ab3f-b05cbefc13b4"
                             }
                           ],
                           "false": [
@@ -390,6 +452,37 @@
                               "id": "93166cd7-0a66-4641-a646-b1234dae684d"
                             },
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "c31966fb-2ce0-41aa-a432-ccc78872c5b9"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "c42e8ff5-5d60-4cb9-aa0f-2646bef24ea3"
+                            },
+                            {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
                                 "type": "tone",
@@ -398,7 +491,7 @@
                                 "wait": false,
                                 "priority": "medium"
                               },
-                              "id": "a4d49e05-6eac-4918-adca-4b28b492d3a9"
+                              "id": "a850e4a9-cebb-4db5-a1ab-0da89171373c"
                             }
                           ],
                           "false": [
@@ -474,6 +567,37 @@
                               "id": "92d5ebe4-8fd0-4e6f-a891-57b01b180c13"
                             },
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "0c5a470c-f04f-4ce5-ae7c-3554d94550ec"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "fede5288-962c-4bec-a32a-57ff9e4e2871"
+                            },
+                            {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
                                 "type": "tone",
@@ -482,7 +606,7 @@
                                 "wait": false,
                                 "priority": "medium"
                               },
-                              "id": "5e0377f1-493b-446a-a7e0-36bba7c49ff5"
+                              "id": "a2b889cd-f6a9-46e7-a67a-a699135a31bf"
                             }
                           ],
                           "false": [
@@ -793,6 +917,37 @@
                                           "id": "c9848e1c-f6b8-4767-add4-f701da59b381"
                                         },
                                         {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "19"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_ACTOR_SET_STATE",
+                                                "args": {
+                                                  "actorId": "player",
+                                                  "spriteStateId": "Swim",
+                                                  "loopAnim": true
+                                                },
+                                                "id": "63636be4-fe86-49dd-a657-4a6f82d59077"
+                                              }
+                                            ],
+                                            "false": []
+                                          },
+                                          "id": "5d965202-ba8d-4d2a-a39c-2423e7c3bbfb"
+                                        },
+                                        {
                                           "command": "EVENT_SOUND_PLAY_EFFECT",
                                           "args": {
                                             "type": "tone",
@@ -801,7 +956,7 @@
                                             "wait": false,
                                             "priority": "medium"
                                           },
-                                          "id": "64c81bc0-6535-422f-adf9-028e4233001a"
+                                          "id": "32c1e789-f800-4d2c-a00a-213b56724b00"
                                         },
                                         {
                                           "command": "EVENT_TEXT",
@@ -811,7 +966,7 @@
                                             "speedIn": -3,
                                             "speedOut": -3
                                           },
-                                          "id": "a9816aca-c272-4504-a268-cd6e84a30bcd"
+                                          "id": "b84e1bbe-e4df-4119-aa95-03e92a7d04ab"
                                         }
                                       ],
                                       "false": [
@@ -873,6 +1028,37 @@
                                                 "id": "bf5e7c0c-44e4-4d7e-a3f6-458f8a4fd1e2"
                                               },
                                               {
+                                                "command": "EVENT_IF",
+                                                "args": {
+                                                  "condition": {
+                                                    "type": "eq",
+                                                    "valueA": {
+                                                      "type": "variable",
+                                                      "value": "19"
+                                                    },
+                                                    "valueB": {
+                                                      "type": "number",
+                                                      "value": 1
+                                                    }
+                                                  }
+                                                },
+                                                "children": {
+                                                  "true": [
+                                                    {
+                                                      "command": "EVENT_ACTOR_SET_STATE",
+                                                      "args": {
+                                                        "actorId": "player",
+                                                        "spriteStateId": "Swim",
+                                                        "loopAnim": true
+                                                      },
+                                                      "id": "a9153a42-8dca-40e5-aa8b-7f71e830b865"
+                                                    }
+                                                  ],
+                                                  "false": []
+                                                },
+                                                "id": "b3c5d09b-2b92-49d3-ac53-17af4bb8451d"
+                                              },
+                                              {
                                                 "command": "EVENT_SOUND_PLAY_EFFECT",
                                                 "args": {
                                                   "type": "tone",
@@ -881,7 +1067,7 @@
                                                   "wait": false,
                                                   "priority": "medium"
                                                 },
-                                                "id": "7488d0d3-3cad-4054-a9ba-53b5fd7a8806"
+                                                "id": "cef23068-310e-4273-a18f-b304e0ed574f"
                                               },
                                               {
                                                 "command": "EVENT_TEXT",
@@ -891,7 +1077,7 @@
                                                   "speedIn": -3,
                                                   "speedOut": -3
                                                 },
-                                                "id": "37b56a6b-2211-4f4d-a9a2-0cc4dbd8bc96"
+                                                "id": "2d018732-ec7e-490b-a8ae-9722b8677fbc"
                                               }
                                             ],
                                             "false": [
@@ -936,6 +1122,37 @@
                                                 "id": "404f369e-5541-4b31-a535-59e20ce88067"
                                               },
                                               {
+                                                "command": "EVENT_IF",
+                                                "args": {
+                                                  "condition": {
+                                                    "type": "eq",
+                                                    "valueA": {
+                                                      "type": "variable",
+                                                      "value": "19"
+                                                    },
+                                                    "valueB": {
+                                                      "type": "number",
+                                                      "value": 1
+                                                    }
+                                                  }
+                                                },
+                                                "children": {
+                                                  "true": [
+                                                    {
+                                                      "command": "EVENT_ACTOR_SET_STATE",
+                                                      "args": {
+                                                        "actorId": "player",
+                                                        "spriteStateId": "Swim",
+                                                        "loopAnim": true
+                                                      },
+                                                      "id": "a126a872-0549-4a34-a49c-71b19c9dc035"
+                                                    }
+                                                  ],
+                                                  "false": []
+                                                },
+                                                "id": "cac57cba-aab6-45a8-a4bc-cd8e05e942cb"
+                                              },
+                                              {
                                                 "command": "EVENT_SOUND_PLAY_EFFECT",
                                                 "args": {
                                                   "type": "tone",
@@ -944,7 +1161,7 @@
                                                   "wait": false,
                                                   "priority": "medium"
                                                 },
-                                                "id": "85f8fe00-a533-43d0-abc7-ec2012aae219"
+                                                "id": "fdf36387-cf37-47d8-afcc-1a2962a912c2"
                                               },
                                               {
                                                 "command": "EVENT_TEXT",
@@ -954,7 +1171,7 @@
                                                   "speedIn": -3,
                                                   "speedOut": -3
                                                 },
-                                                "id": "f505269d-2a78-4883-a26b-357284f52a08"
+                                                "id": "4a7037b4-0a25-4fd4-ac40-4e51d59ca52b"
                                               }
                                             ]
                                           },
@@ -1041,6 +1258,37 @@
                                                 "id": "8191d494-ac1a-48a0-ac97-1ef31dd7c020"
                                               },
                                               {
+                                                "command": "EVENT_IF",
+                                                "args": {
+                                                  "condition": {
+                                                    "type": "eq",
+                                                    "valueA": {
+                                                      "type": "variable",
+                                                      "value": "19"
+                                                    },
+                                                    "valueB": {
+                                                      "type": "number",
+                                                      "value": 1
+                                                    }
+                                                  }
+                                                },
+                                                "children": {
+                                                  "true": [
+                                                    {
+                                                      "command": "EVENT_ACTOR_SET_STATE",
+                                                      "args": {
+                                                        "actorId": "player",
+                                                        "spriteStateId": "Swim",
+                                                        "loopAnim": true
+                                                      },
+                                                      "id": "96d7e5d9-1393-4e08-ad54-a23801b67724"
+                                                    }
+                                                  ],
+                                                  "false": []
+                                                },
+                                                "id": "429c661b-7413-4915-a46a-41347cc0861c"
+                                              },
+                                              {
                                                 "command": "EVENT_SOUND_PLAY_EFFECT",
                                                 "args": {
                                                   "type": "tone",
@@ -1049,7 +1297,7 @@
                                                   "wait": false,
                                                   "priority": "medium"
                                                 },
-                                                "id": "1e544f2b-ca46-4dbb-a912-2587c0fa57b8"
+                                                "id": "2a4658ac-15fb-43f6-a108-6e65f947db4a"
                                               },
                                               {
                                                 "command": "EVENT_TEXT",
@@ -1059,7 +1307,7 @@
                                                   "speedIn": -3,
                                                   "speedOut": -3
                                                 },
-                                                "id": "ef13053d-c701-42b0-a4c4-e7a2d5aeb5f4"
+                                                "id": "bad4dfad-7e00-40be-a4ea-ca33221d084d"
                                               }
                                             ],
                                             "false": [
@@ -1121,6 +1369,37 @@
                                                       "id": "36f7f691-6e01-40f8-a400-600c5c1cb16d"
                                                     },
                                                     {
+                                                      "command": "EVENT_IF",
+                                                      "args": {
+                                                        "condition": {
+                                                          "type": "eq",
+                                                          "valueA": {
+                                                            "type": "variable",
+                                                            "value": "19"
+                                                          },
+                                                          "valueB": {
+                                                            "type": "number",
+                                                            "value": 1
+                                                          }
+                                                        }
+                                                      },
+                                                      "children": {
+                                                        "true": [
+                                                          {
+                                                            "command": "EVENT_ACTOR_SET_STATE",
+                                                            "args": {
+                                                              "actorId": "player",
+                                                              "spriteStateId": "Swim",
+                                                              "loopAnim": true
+                                                            },
+                                                            "id": "56250740-4f1e-4094-a684-680234342465"
+                                                          }
+                                                        ],
+                                                        "false": []
+                                                      },
+                                                      "id": "bc1fe006-21be-4e2a-abb9-79ad4bc454cb"
+                                                    },
+                                                    {
                                                       "command": "EVENT_SOUND_PLAY_EFFECT",
                                                       "args": {
                                                         "type": "tone",
@@ -1129,7 +1408,7 @@
                                                         "wait": false,
                                                         "priority": "medium"
                                                       },
-                                                      "id": "8d2280e2-ddac-4ada-a578-aea74e712029"
+                                                      "id": "f12dc23f-bcf7-4a6f-a76a-adc2bca50299"
                                                     },
                                                     {
                                                       "command": "EVENT_TEXT",
@@ -1139,7 +1418,7 @@
                                                         "speedIn": -3,
                                                         "speedOut": -3
                                                       },
-                                                      "id": "50aaf788-a0ce-4eb3-a9b5-6745c629cb8c"
+                                                      "id": "b85c1e91-7749-434c-a666-7f82203c76a9"
                                                     }
                                                   ],
                                                   "false": [
@@ -1184,6 +1463,37 @@
                                                       "id": "5a417304-4040-4a70-aea2-fe95e56c341a"
                                                     },
                                                     {
+                                                      "command": "EVENT_IF",
+                                                      "args": {
+                                                        "condition": {
+                                                          "type": "eq",
+                                                          "valueA": {
+                                                            "type": "variable",
+                                                            "value": "19"
+                                                          },
+                                                          "valueB": {
+                                                            "type": "number",
+                                                            "value": 1
+                                                          }
+                                                        }
+                                                      },
+                                                      "children": {
+                                                        "true": [
+                                                          {
+                                                            "command": "EVENT_ACTOR_SET_STATE",
+                                                            "args": {
+                                                              "actorId": "player",
+                                                              "spriteStateId": "Swim",
+                                                              "loopAnim": true
+                                                            },
+                                                            "id": "49c392cf-bdf2-4f87-a07d-9173e2201d9a"
+                                                          }
+                                                        ],
+                                                        "false": []
+                                                      },
+                                                      "id": "05199ff8-cf90-44d0-a906-9acad28bbf92"
+                                                    },
+                                                    {
                                                       "command": "EVENT_SOUND_PLAY_EFFECT",
                                                       "args": {
                                                         "type": "tone",
@@ -1192,7 +1502,7 @@
                                                         "wait": false,
                                                         "priority": "medium"
                                                       },
-                                                      "id": "f76b8da2-7675-4f64-a061-e0091e21f9eb"
+                                                      "id": "728e37dc-e7b0-4825-a323-b4ef4c5d75a9"
                                                     },
                                                     {
                                                       "command": "EVENT_TEXT",
@@ -1202,7 +1512,7 @@
                                                         "speedIn": -3,
                                                         "speedOut": -3
                                                       },
-                                                      "id": "855aecdd-d456-4d67-ac2c-a2f8ca763e46"
+                                                      "id": "e2db499a-d60f-4113-a7da-279726a3d3dd"
                                                     }
                                                   ]
                                                 },
@@ -1272,6 +1582,37 @@
                                                 "id": "e5f9dcf1-772c-4723-a500-90b1e0466450"
                                               },
                                               {
+                                                "command": "EVENT_IF",
+                                                "args": {
+                                                  "condition": {
+                                                    "type": "eq",
+                                                    "valueA": {
+                                                      "type": "variable",
+                                                      "value": "19"
+                                                    },
+                                                    "valueB": {
+                                                      "type": "number",
+                                                      "value": 1
+                                                    }
+                                                  }
+                                                },
+                                                "children": {
+                                                  "true": [
+                                                    {
+                                                      "command": "EVENT_ACTOR_SET_STATE",
+                                                      "args": {
+                                                        "actorId": "player",
+                                                        "spriteStateId": "Swim",
+                                                        "loopAnim": true
+                                                      },
+                                                      "id": "7e8e2dbe-2751-4f56-a13c-d611a1cd3b62"
+                                                    }
+                                                  ],
+                                                  "false": []
+                                                },
+                                                "id": "6076bcf8-1edc-4fbf-a2cc-eef9d0b8605d"
+                                              },
+                                              {
                                                 "command": "EVENT_SOUND_PLAY_EFFECT",
                                                 "args": {
                                                   "type": "tone",
@@ -1280,7 +1621,7 @@
                                                   "wait": false,
                                                   "priority": "medium"
                                                 },
-                                                "id": "d5510289-0ae4-40a1-a720-99dc1782ee9e"
+                                                "id": "b35dc80c-0672-4a23-a942-89a6e3d523f9"
                                               },
                                               {
                                                 "command": "EVENT_TEXT",
@@ -1290,7 +1631,7 @@
                                                   "speedIn": -3,
                                                   "speedOut": -3
                                                 },
-                                                "id": "160fcb0d-a92b-4679-ac4f-2df7af462991"
+                                                "id": "ac7ad7f9-87ce-4ad1-ab3c-8ede8089f4cb"
                                               }
                                             ],
                                             "false": [
@@ -1352,6 +1693,37 @@
                                                       "id": "c6de6634-015e-4a27-ae85-0409ccb62de6"
                                                     },
                                                     {
+                                                      "command": "EVENT_IF",
+                                                      "args": {
+                                                        "condition": {
+                                                          "type": "eq",
+                                                          "valueA": {
+                                                            "type": "variable",
+                                                            "value": "19"
+                                                          },
+                                                          "valueB": {
+                                                            "type": "number",
+                                                            "value": 1
+                                                          }
+                                                        }
+                                                      },
+                                                      "children": {
+                                                        "true": [
+                                                          {
+                                                            "command": "EVENT_ACTOR_SET_STATE",
+                                                            "args": {
+                                                              "actorId": "player",
+                                                              "spriteStateId": "Swim",
+                                                              "loopAnim": true
+                                                            },
+                                                            "id": "8525d32d-943d-4530-ac9f-f93faef39bb6"
+                                                          }
+                                                        ],
+                                                        "false": []
+                                                      },
+                                                      "id": "35890aa9-1422-4540-a906-75fabfa59461"
+                                                    },
+                                                    {
                                                       "command": "EVENT_SOUND_PLAY_EFFECT",
                                                       "args": {
                                                         "type": "tone",
@@ -1360,7 +1732,7 @@
                                                         "wait": false,
                                                         "priority": "medium"
                                                       },
-                                                      "id": "69d94b03-a71a-4cfe-a2ab-dafe7134b128"
+                                                      "id": "79345153-a6ec-44e9-aecf-314b63a2da94"
                                                     },
                                                     {
                                                       "command": "EVENT_TEXT",
@@ -1370,7 +1742,7 @@
                                                         "speedIn": -3,
                                                         "speedOut": -3
                                                       },
-                                                      "id": "dd5854bd-7338-4b79-af3e-518ef7429a02"
+                                                      "id": "5b5b25e4-987b-43de-af28-43985660d0e9"
                                                     }
                                                   ],
                                                   "false": [
@@ -1415,6 +1787,37 @@
                                                       "id": "a3bec8ef-240f-4708-a4e8-13d73920c3c9"
                                                     },
                                                     {
+                                                      "command": "EVENT_IF",
+                                                      "args": {
+                                                        "condition": {
+                                                          "type": "eq",
+                                                          "valueA": {
+                                                            "type": "variable",
+                                                            "value": "19"
+                                                          },
+                                                          "valueB": {
+                                                            "type": "number",
+                                                            "value": 1
+                                                          }
+                                                        }
+                                                      },
+                                                      "children": {
+                                                        "true": [
+                                                          {
+                                                            "command": "EVENT_ACTOR_SET_STATE",
+                                                            "args": {
+                                                              "actorId": "player",
+                                                              "spriteStateId": "Swim",
+                                                              "loopAnim": true
+                                                            },
+                                                            "id": "2ea1dc16-81e2-4516-af3a-f5fb7c91c095"
+                                                          }
+                                                        ],
+                                                        "false": []
+                                                      },
+                                                      "id": "faa1b895-71cd-4116-a2a3-b5bde67f4d1c"
+                                                    },
+                                                    {
                                                       "command": "EVENT_SOUND_PLAY_EFFECT",
                                                       "args": {
                                                         "type": "tone",
@@ -1423,7 +1826,7 @@
                                                         "wait": false,
                                                         "priority": "medium"
                                                       },
-                                                      "id": "c0315957-445d-4140-ad64-667e51cbf417"
+                                                      "id": "4ef12980-0e44-4dc6-acc5-12588e2c37c5"
                                                     },
                                                     {
                                                       "command": "EVENT_TEXT",
@@ -1433,7 +1836,7 @@
                                                         "speedIn": -3,
                                                         "speedOut": -3
                                                       },
-                                                      "id": "8f80ccf1-ebb7-4d5c-a53d-debfdcc1fd1f"
+                                                      "id": "88277daf-e391-4d75-a090-b67e6fd726be"
                                                     }
                                                   ]
                                                 },
@@ -1494,7 +1897,7 @@
             "command": "EVENT_MENU",
             "args": {
               "variable": "6",
-              "items": 5,
+              "items": 6,
               "cancelOnLastOption": true,
               "cancelOnB": true,
               "layout": "menu",
@@ -1502,7 +1905,8 @@
               "option2": "Outfit",
               "option3": "Task",
               "option4": "Help",
-              "option5": "Back"
+              "option5": "Isles",
+              "option6": "Back"
             },
             "id": "ac4302a6-fbec-4dec-a21c-c77bef3be56a"
           },
@@ -1617,6 +2021,37 @@
                         "id": "3d7d1703-cc7a-41cb-a7c1-c16812c09a94"
                       },
                       {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "19"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_ACTOR_SET_STATE",
+                              "args": {
+                                "actorId": "player",
+                                "spriteStateId": "Swim",
+                                "loopAnim": true
+                              },
+                              "id": "d1559354-0831-4bcf-a4d7-50572028d9d5"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "cbb9f297-682d-47e1-a370-97ba24bae9ce"
+                      },
+                      {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
                           "type": "tone",
@@ -1625,7 +2060,7 @@
                           "wait": false,
                           "priority": "medium"
                         },
-                        "id": "73a4db1a-ee7b-4b20-ac34-2ff270ad4332"
+                        "id": "66b2ecaf-3dc7-4845-a09a-7eb2009b5e16"
                       }
                     ],
                     "false": []
@@ -1685,6 +2120,37 @@
                               "id": "4fbb3adf-0525-48cc-abc7-9dd7083d7207"
                             },
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "527eaf27-252f-4ac5-a297-71249e3a4025"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "11686fbb-319e-404e-a32c-5c0e5036c1a5"
+                            },
+                            {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
                                 "type": "tone",
@@ -1693,7 +2159,7 @@
                                 "wait": false,
                                 "priority": "medium"
                               },
-                              "id": "fb8f3860-c64f-4e3a-a4fb-89cbb7da0318"
+                              "id": "391e023a-5142-4089-af30-d9634a0ea9f8"
                             }
                           ],
                           "false": [
@@ -1769,6 +2235,37 @@
                               "id": "a49f7fda-bcd6-4bf0-a88f-745138383fd2"
                             },
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "7f08ac8f-6a36-4124-ab20-621e127b5e27"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "62eef644-bb50-4dfe-aad8-5b69fb1758b0"
+                            },
+                            {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
                                 "type": "tone",
@@ -1777,7 +2274,7 @@
                                 "wait": false,
                                 "priority": "medium"
                               },
-                              "id": "3cad8833-a76d-488b-adb7-1ca46f2876ab"
+                              "id": "fc56cadd-850c-4acb-ad30-158b74dcd797"
                             }
                           ],
                           "false": [
@@ -1853,6 +2350,37 @@
                               "id": "aa4638f7-5b52-4b8e-aca2-592666266d96"
                             },
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "1b12498d-9f07-4a66-a582-eb755e0a3bda"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "f2787b93-28a9-44cf-a10c-f8521e69b422"
+                            },
+                            {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
                                 "type": "tone",
@@ -1861,7 +2389,7 @@
                                 "wait": false,
                                 "priority": "medium"
                               },
-                              "id": "29adc712-b8d2-4bf9-ad71-fa964ec305ec"
+                              "id": "f7c6f594-1cec-42f7-abba-8f40820da595"
                             }
                           ],
                           "false": [
@@ -1907,47 +2435,14 @@
             "children": {
               "true": [
                 {
-                  "command": "EVENT_IF",
+                  "command": "EVENT_TEXT",
                   "args": {
-                    "condition": {
-                      "type": "eq",
-                      "valueA": {
-                        "type": "variable",
-                        "value": "1"
-                      },
-                      "valueB": {
-                        "type": "number",
-                        "value": 0
-                      }
-                    }
+                    "text": "Pups: $17$ / 2\nPearl Bell: $01$/1\nFind Berry!",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
                   },
-                  "children": {
-                    "true": [
-                      {
-                        "command": "EVENT_TEXT",
-                        "args": {
-                          "text": "Find the bell\nin the chest\nabove the pier.",
-                          "position": "top",
-                          "speedIn": -3,
-                          "speedOut": -3
-                        },
-                        "id": "e94fefed-b742-45a2-a4a1-0cddd1160b0b"
-                      }
-                    ],
-                    "false": [
-                      {
-                        "command": "EVENT_TEXT",
-                        "args": {
-                          "text": "Take the\nPearl Bell to\nBerry on right!",
-                          "position": "top",
-                          "speedIn": -3,
-                          "speedOut": -3
-                        },
-                        "id": "952eb416-7f1a-49ab-a18c-1cef46cc4aa4"
-                      }
-                    ]
-                  },
-                  "id": "c9c05a71-3ad4-4c0f-a2df-c56930dd078d"
+                  "id": "b7ce8823-fd70-4808-ad90-fadd4114bc71"
                 }
               ],
               "false": []
@@ -1985,10 +2480,112 @@
               "false": []
             },
             "id": "9ae8ac71-d379-46a5-a1e3-5f8cf613e28f"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 5
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_CHOICE",
+                  "args": {
+                    "variable": "6",
+                    "trueText": "Exit to isles",
+                    "falseText": "Keep playing"
+                  },
+                  "id": "d93f5fe9-7595-4661-a4fd-d015583814ac"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "6"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
+                          "x": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "direction": "right",
+                          "fadeSpeed": 2
+                        },
+                        "id": "e9cec267-90b3-4c5f-aa44-699693ba5fbd"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "8d32af47-2891-4e45-af2b-1ba68002c6a8"
+                }
+              ],
+              "false": []
+            },
+            "id": "34519bd5-ba33-4d98-af91-cfdd45ac7a17"
           }
         ]
       },
       "id": "cb689a60-ab52-43a1-aab4-0fbc5b8ccdbc"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "17",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "c5093581-57b4-4aab-afe5-ef944e258d43"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "1",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "f754dbc2-c1df-4092-ae95-29db55516c88"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Peachbell Pier\nRescue 2 pups +\nfind the bell!",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "40b1130c-fb14-41e8-accc-d42aad160dc1"
     },
     {
       "command": "EVENT_IF",
@@ -2016,17 +2613,7 @@
                 "value": 1
               }
             },
-            "id": "f68ffbca-5665-474d-ac25-92bd81937658"
-          },
-          {
-            "command": "EVENT_TEXT",
-            "args": {
-              "text": "Peachbell Pier\nFind the bell\nfor Berry!   [A]",
-              "position": "top",
-              "speedIn": -3,
-              "speedOut": -3
-            },
-            "id": "b8e1517f-6428-46b9-ae3b-7304b5a0976b"
+            "id": "826d503d-7623-46a4-a905-b6b5667e9854"
           },
           {
             "command": "EVENT_TEXT",
@@ -2036,16 +2623,17 @@
               "speedIn": -3,
               "speedOut": -3
             },
-            "id": "74e53cc8-84ff-42a2-ac10-896d4214f2d4"
+            "id": "e09998b9-0ec7-4d07-abf8-260a89640af3"
           }
         ],
         "false": []
       },
-      "id": "b90cddea-6688-43be-a678-8cf63779066b"
+      "id": "804e87ff-b8da-42af-abf6-47745f484600"
     }
   ],
   "playerHit1Script": [],
   "playerHit2Script": [],
   "playerHit3Script": [],
-  "collisions": "002f7+016+003a+015+0015+015+00d+014+0065+014+0010+015+0018+015+0021+0fa+0015+0f8+00e+0f8+0013+0fa+0015+0f8+00e+0ff8+"
+  "collisions": "001cd+016+0043+014+0076+015+0012+016+003d+014+0012+014+00c6+015+005+0f7+004+015+001e+015+001+0f8+0014+0f7+0015+0f8+0010+0f8+0014+0f7+0015+0f8+0010+0ff8+",
+  "playerSpriteSheetId": "f7970886-a0dd-53b8-a149-69efee9c0127"
 }

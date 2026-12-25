@@ -1,0 +1,109 @@
+{
+  "_resourceType": "actor",
+  "id": "822e399e-32f1-436c-af38-0cd004259a55",
+  "_index": 16,
+  "symbol": "actor_peach_pup0",
+  "prefabId": "",
+  "name": "Bubble pup 1",
+  "coordinateType": "tiles",
+  "x": 17,
+  "y": 7,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "edbb5426-fde3-5ba5-8a6e-4b0af1d18435",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "1baf4dfb-4af8-47ea-afb4-f954d2b83eec"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "fd5daf2c-917a-4fa4-a574-7ca4facd06b0"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "17",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "4f65437a-3b8f-4fbc-ad37-4fcc39d1da1d"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 1320,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "e7edb52a-3c62-40e6-a1bc-8368e33c5dd7"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "17"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Pop! One free!\nOne pup to go.",
+              "position": "bottom",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "b1aef6a5-9655-4e17-af42-790998d83c7d"
+          }
+        ],
+        "false": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Both pups safe!\nBack to Berry!",
+              "position": "bottom",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "93024c54-4e3f-4c0c-ad60-0ee64188a625"
+          }
+        ]
+      },
+      "id": "e5ba249e-6f7b-4b4c-a4a3-c2a4dcddc8ef"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

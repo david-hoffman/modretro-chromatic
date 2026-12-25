@@ -1,0 +1,86 @@
+{
+  "_resourceType": "trigger",
+  "id": "a2afdaa1-4f78-4131-aba7-d59dc97ff114",
+  "_index": 2,
+  "symbol": "trigger_map_dock2",
+  "prefabId": "",
+  "name": "Crystal puzzle",
+  "x": 1,
+  "y": 12,
+  "width": 6,
+  "height": 5,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 950,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "ad43df25-ad57-4000-a8f4-51acb45f52d1"
+    },
+    {
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "6",
+        "trueText": "Crystal puzzle",
+        "falseText": "Swim on"
+      },
+      "id": "88400e16-6751-41ee-ae39-b608cce66594"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "6"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "32",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            },
+            "id": "e7047774-90a5-4d2c-a546-d10bed922fb5"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "d3bc2c2d-2b53-59b6-aee2-f1eaf7f3eca6",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 9
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "99852f7f-7363-476d-a0cf-a844ab023799"
+          }
+        ],
+        "false": []
+      },
+      "id": "ac6bcb17-c195-4bac-ab55-2da9a30b09de"
+    }
+  ],
+  "leaveScript": []
+}

@@ -6,7 +6,7 @@
   "prefabId": "",
   "name": "Mint",
   "coordinateType": "tiles",
-  "x": 6,
+  "x": 5,
   "y": 14,
   "frame": 0,
   "animate": true,
@@ -24,7 +24,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Hi, I am Mint!\nBerry lost her\nPearl Bell.",
+        "text": "Mint: Ride the\ngreen lifts to\nreach the pups!",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3
@@ -34,7 +34,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Find the bell\nin the chest\nabove the pier.",
+        "text": "Free both pups\nfrom bubbles.\nFind the bell!",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3

@@ -48,14 +48,14 @@
     {
       "command": "EVENT_SWITCH_SCENE",
       "args": {
-        "sceneId": "c6f3a3fd-9b43-5cdf-8849-36edbb9fa4a1",
+        "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
         "x": {
           "type": "number",
-          "value": 2
+          "value": 9
         },
         "y": {
           "type": "number",
-          "value": 14
+          "value": 9
         },
         "direction": "right",
         "fadeSpeed": 2

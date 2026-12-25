@@ -1,0 +1,86 @@
+{
+  "_resourceType": "trigger",
+  "id": "911f527a-360f-4c86-a7e8-a3fbb1301a26",
+  "_index": 0,
+  "symbol": "trigger_map_dock0",
+  "prefabId": "",
+  "name": "Pier rescue",
+  "x": 1,
+  "y": 1,
+  "width": 6,
+  "height": 5,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 950,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "882bde80-37c8-4784-ae90-2103cf8d0825"
+    },
+    {
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "6",
+        "trueText": "Pier rescue",
+        "falseText": "Swim on"
+      },
+      "id": "ee7188ab-9ad6-4429-a4a4-0d6a5b92f439"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "6"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "32",
+              "value": {
+                "type": "number",
+                "value": 0
+              }
+            },
+            "id": "ff86eff6-91bc-41aa-ae39-399c937cd724"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "c6f3a3fd-9b43-5cdf-8849-36edbb9fa4a1",
+              "x": {
+                "type": "number",
+                "value": 2
+              },
+              "y": {
+                "type": "number",
+                "value": 14
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "807b0095-761b-4437-ab75-c537ffb735b8"
+          }
+        ],
+        "false": []
+      },
+      "id": "2a731dfa-8d33-4af5-adf1-364697f821a2"
+    }
+  ],
+  "leaveScript": []
+}

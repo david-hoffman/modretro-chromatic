@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "febe210b-3f9f-53d1-97e3-976e0752abbf",
+  "name": "Sunbeam Cove",
+  "symbol": "bg_sunbeam_cove",
+  "tileColors": "006+014+00a+024+002+014+00a+025+00!014+00a+025+00!014+007+024+012+00a+034+023+013+009+02!035+022+013+009+02!035+022+05d+047+0514+048+05d+04!054+04!05e+04!054+04!0521+0664+",
+  "filename": "cove.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

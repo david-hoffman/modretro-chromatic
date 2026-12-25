@@ -1,20 +1,20 @@
 {
   "_resourceType": "actor",
   "id": "0e963922-6298-4fd5-aa45-5e11b49c3117",
-  "_index": 14,
+  "_index": 13,
   "symbol": "actor_luna_chest",
   "prefabId": "",
-  "name": "Star Lamp",
+  "name": "Star cache",
   "coordinateType": "tiles",
-  "x": 72,
-  "y": 5,
+  "x": 11,
+  "y": 8,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "77913076-57b0-5879-81fa-d2905cd133ed",
   "paletteId": "",
   "direction": "right",
   "moveSpeed": 1,
-  "animSpeed": 11,
+  "animSpeed": 15,
   "isPinned": false,
   "persistent": false,
   "collisionGroup": "1",
@@ -51,21 +51,32 @@
       "args": {
         "type": "tone",
         "frequency": 1450,
-        "duration": 0.19,
+        "duration": 0.18,
         "wait": false,
         "priority": "medium"
       },
       "id": "38ead56e-6922-46ed-aaf0-1a13d2fe0768"
     },
     {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "0",
+        "other": "val",
+        "operation": "add",
+        "value": 5,
+        "clamp": true
+      },
+      "id": "6cfa73d3-792a-4c69-aaef-ce505d241676"
+    },
+    {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Star Lamp!\nGo right to\nSora!",
+        "text": "Star cache!\n5 bonus fish!",
         "position": "bottom",
         "speedIn": -3,
         "speedOut": -3
       },
-      "id": "a42facaa-dd2b-478c-a451-9406b72a1e33"
+      "id": "ee4f0341-0882-4f19-a815-6e49f9acfbfa"
     }
   ],
   "startScript": [],

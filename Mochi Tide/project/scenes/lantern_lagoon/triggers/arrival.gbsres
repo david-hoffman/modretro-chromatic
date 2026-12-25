@@ -4,9 +4,9 @@
   "_index": 0,
   "symbol": "trigger_luna_arrival",
   "prefabId": "",
-  "name": "Meet Sora",
-  "x": 83,
-  "y": 10,
+  "name": "Find Sora",
+  "x": 19,
+  "y": 5,
   "width": 5,
   "height": 1,
   "prefabScriptOverrides": {},
@@ -18,11 +18,11 @@
           "type": "eq",
           "valueA": {
             "type": "variable",
-            "value": "1"
+            "value": "17"
           },
           "valueB": {
             "type": "number",
-            "value": 1
+            "value": 3
           }
         }
       },
@@ -32,8 +32,8 @@
             "command": "EVENT_SOUND_PLAY_EFFECT",
             "args": {
               "type": "tone",
-              "frequency": 1100,
-              "duration": 0.2,
+              "frequency": 1420,
+              "duration": 0.16,
               "wait": false,
               "priority": "medium"
             },
@@ -42,7 +42,7 @@
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "Sora: My lamp!\nLook up, Mochi!\nMake a wish!",
+              "text": "Sora: The sky\nis glowing! Make\na wish, Mochi.",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3
@@ -50,54 +50,181 @@
             "id": "663352b4-53a6-48d8-a461-9a7071f130bc"
           },
           {
-            "command": "EVENT_VARIABLE_MATH",
+            "command": "EVENT_IF",
             "args": {
-              "vectorX": "9",
-              "other": "val",
-              "operation": "add",
-              "value": 1,
-              "clamp": true
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "13"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 0
+                }
+              }
             },
-            "id": "359a4b04-a794-455d-ad33-b9941ebd6174"
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "13",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  },
+                  "id": "bdc86039-c6ae-4564-a783-b6876ffd08e8"
+                },
+                {
+                  "command": "EVENT_VARIABLE_MATH",
+                  "args": {
+                    "vectorX": "16",
+                    "other": "val",
+                    "operation": "add",
+                    "value": 1,
+                    "clamp": true
+                  },
+                  "id": "d9e6f4d4-5623-4d8a-aca5-35fb30b276ea"
+                },
+                {
+                  "command": "EVENT_VARIABLE_MATH",
+                  "args": {
+                    "vectorX": "0",
+                    "other": "val",
+                    "operation": "add",
+                    "value": 3,
+                    "clamp": true
+                  },
+                  "id": "1d728075-376a-4e2d-a118-9ad0252af5a8"
+                },
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Island star!\nStars: $16$ / 4\nBonus: 3 fish",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "533424d9-281e-43b1-a2b3-b8af67335c78"
+                }
+              ],
+              "false": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Welcome back!\nStars: $16$ / 4",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "6187e840-d4c2-41b5-a141-b85db5d34eb9"
+                }
+              ]
+            },
+            "id": "c99c1ba0-75c5-475c-a440-010802b80e40"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "16"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 4
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "9"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "9",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "7e03ee2e-be4e-4a97-aa1d-9fca9ba48eb2"
+                      },
+                      {
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "fbfcbf68-495e-59ad-a328-5fca2b10e983",
+                          "x": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "direction": "right",
+                          "fadeSpeed": 2
+                        },
+                        "id": "c6ab8f72-c160-44c6-ad26-58cb738c6c64"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "e0462aec-4723-4fc4-ac29-fb20162a8664"
+                }
+              ],
+              "false": []
+            },
+            "id": "b0d51ea3-57c5-4269-a924-3fcfcf5374c7"
           },
           {
             "command": "EVENT_SWITCH_SCENE",
             "args": {
-              "sceneId": "fbfcbf68-495e-59ad-a328-5fca2b10e983",
+              "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
               "x": {
                 "type": "number",
-                "value": 2
+                "value": 9
               },
               "y": {
                 "type": "number",
-                "value": 14
+                "value": 9
               },
               "direction": "right",
               "fadeSpeed": 2
             },
-            "id": "534418b9-2d65-489d-a5d8-2df1df79e240"
+            "id": "f599a3f4-70ab-4a87-a625-4ba29a74d598"
           }
         ],
         "false": [
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "I am Sora!\nPlease find my\nStar Lamp.",
+              "text": "Sora: $17$ of 3!\nLight the pink\nlamps below me.",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3
             },
             "id": "dab796ce-f0c4-4ff1-a164-cd37a7190cdc"
-          },
-          {
-            "command": "EVENT_TEXT",
-            "args": {
-              "text": "Climb the last\nice steps for\nthe Star Lamp.",
-              "position": "top",
-              "speedIn": -3,
-              "speedOut": -3
-            },
-            "id": "5bd3c4f9-8287-44ee-a396-bd195157aecf"
           }
         ]
       },

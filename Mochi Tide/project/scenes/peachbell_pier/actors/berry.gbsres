@@ -7,7 +7,7 @@
   "name": "Berry",
   "coordinateType": "tiles",
   "x": 76,
-  "y": 12,
+  "y": 11,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "a3976569-0ef5-5e17-8ab0-19bfcce11350",
@@ -28,70 +28,241 @@
           "type": "eq",
           "valueA": {
             "type": "variable",
-            "value": "1"
+            "value": "17"
           },
           "valueB": {
             "type": "number",
-            "value": 1
+            "value": 2
           }
         }
       },
       "children": {
         "true": [
           {
-            "command": "EVENT_SOUND_PLAY_EFFECT",
+            "command": "EVENT_IF",
             "args": {
-              "type": "tone",
-              "frequency": 1100,
-              "duration": 0.2,
-              "wait": false,
-              "priority": "medium"
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
             },
-            "id": "4a2f4c6f-5198-40aa-a7f8-28064d33d44e"
-          },
-          {
-            "command": "EVENT_TEXT",
-            "args": {
-              "text": "Berry: My bell!\nDing, ding!\nLast ferry!",
-              "position": "top",
-              "speedIn": -3,
-              "speedOut": -3
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SOUND_PLAY_EFFECT",
+                  "args": {
+                    "type": "tone",
+                    "frequency": 1420,
+                    "duration": 0.16,
+                    "wait": false,
+                    "priority": "medium"
+                  },
+                  "id": "0aeca15f-02e2-4b5c-a81f-469835be666b"
+                },
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Berry: My pups!\nAnd my bell!\nDing, ding!",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "f5bbe88c-ef6c-4722-aa06-348cd112570a"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "12"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "12",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "e8500bfb-34c4-4f98-ac44-49f2d5221565"
+                      },
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "16",
+                          "other": "val",
+                          "operation": "add",
+                          "value": 1,
+                          "clamp": true
+                        },
+                        "id": "d0a81a7d-7908-44f1-a8e5-00e83b474b86"
+                      },
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "0",
+                          "other": "val",
+                          "operation": "add",
+                          "value": 3,
+                          "clamp": true
+                        },
+                        "id": "bc9a1e0a-c031-4b5a-a767-1ab324b55759"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Island star!\nStars: $16$ / 4\nBonus: 3 fish",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "5110b32e-2f55-4955-adad-b02a436cac21"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Welcome back!\nStars: $16$ / 4",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "cf80779a-8327-4bbc-a46c-5b46c274c796"
+                      }
+                    ]
+                  },
+                  "id": "ba90ed17-b259-4aa8-a32c-f26188b8f8cb"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "16"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 4
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "9"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 0
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "9",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "7d187735-fed6-4a6f-adbf-08cfcf54a56c"
+                            },
+                            {
+                              "command": "EVENT_SWITCH_SCENE",
+                              "args": {
+                                "sceneId": "fbfcbf68-495e-59ad-a328-5fca2b10e983",
+                                "x": {
+                                  "type": "number",
+                                  "value": 9
+                                },
+                                "y": {
+                                  "type": "number",
+                                  "value": 9
+                                },
+                                "direction": "right",
+                                "fadeSpeed": 2
+                              },
+                              "id": "0c756a83-5812-4eb1-a405-e7cfeb892f34"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "5b404fb1-32af-44f8-afaf-4db42dd9b0f5"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "53d04043-45af-44a1-aeab-e36eba33ae48"
+                },
+                {
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
+                    "x": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 9
+                    },
+                    "direction": "right",
+                    "fadeSpeed": 2
+                  },
+                  "id": "b4b75d49-7564-4aa9-a094-fefe6d8a8cbf"
+                }
+              ],
+              "false": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Berry: My bell!\nTry the chest\nby the kites.",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "9426af13-3c65-4463-ac37-6bda8667d069"
+                }
+              ]
             },
-            "id": "88fc0943-61fa-42b5-ac65-4059d92ef318"
-          },
-          {
-            "command": "EVENT_TEXT",
-            "args": {
-              "text": "Hop aboard for\nthe lantern\nfestival!",
-              "position": "top",
-              "speedIn": -3,
-              "speedOut": -3
-            },
-            "id": "40f279bb-7f90-484e-a9d6-1f3a880fcfd2"
-          },
-          {
-            "command": "EVENT_SWITCH_SCENE",
-            "args": {
-              "sceneId": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
-              "x": {
-                "type": "number",
-                "value": 2
-              },
-              "y": {
-                "type": "number",
-                "value": 14
-              },
-              "direction": "right",
-              "fadeSpeed": 2
-            },
-            "id": "fb12ba74-d5cd-4fe7-ac6d-b19533a241a4"
+            "id": "36fc939d-1c78-486f-a60f-047c3e821cfe"
           }
         ],
         "false": [
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "I am Berry!\nPlease find my\nPearl Bell.",
+              "text": "Berry: Missing\na pup? Look up\nby the lifts!",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3
@@ -101,7 +272,7 @@
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "Find the bell\nin the chest\nabove the pier.",
+              "text": "Pups: $17$ / 2\nPearl Bell: $01$/1\nFind Berry!",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3

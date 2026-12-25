@@ -1,13 +1,13 @@
 {
   "_resourceType": "actor",
   "id": "99d3fad0-6321-4350-ae1a-efb46e433424",
-  "_index": 15,
+  "_index": 14,
   "symbol": "actor_luna_pudding",
   "prefabId": "",
   "name": "Pudding",
   "coordinateType": "tiles",
-  "x": 5,
-  "y": 14,
+  "x": 6,
+  "y": 44,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "5822892e-925f-50c0-bfe4-5434f07acc51",
@@ -24,7 +24,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Pudding here!\nHold A to hop\nhigher.",
+        "text": "Pudding: Hold A\nfor a high jump!\nGold means lit.",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3
@@ -34,7 +34,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Climb the last\nice steps for\nthe Star Lamp.",
+        "text": "Light 3 pink\nlamps. Then see\nSora at the top.",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3

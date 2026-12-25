@@ -1,65 +1,91 @@
 {
   "_resourceType": "actor",
   "id": "891be0f1-d8a1-429f-a308-2ac36b4404df",
-  "_index": 13,
+  "_index": 19,
   "symbol": "actor_luna_fish_12",
   "prefabId": "",
-  "name": "starfish +3",
+  "name": "Mint ice lift",
   "coordinateType": "tiles",
-  "x": 78,
-  "y": 8,
+  "x": 2,
+  "y": 42,
   "frame": 0,
-  "animate": true,
-  "spriteSheetId": "8e382351-3195-5d80-b8b9-21ba9ffde3c6",
+  "animate": false,
+  "spriteSheetId": "f5c151bc-732f-50c8-951a-db5646e6c398",
   "paletteId": "",
   "direction": "right",
-  "moveSpeed": 1,
+  "moveSpeed": 0.5,
   "animSpeed": 15,
   "isPinned": false,
   "persistent": false,
-  "collisionGroup": "1",
-  "collisionExtraFlags": [],
+  "collisionGroup": "",
+  "collisionExtraFlags": [
+    "platform"
+  ],
   "prefabScriptOverrides": {},
-  "script": [
+  "script": [],
+  "startScript": [],
+  "updateScript": [
     {
-      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "command": "EVENT_WAIT",
       "args": {
-        "actorId": "$self$"
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 18
+        }
       },
-      "id": "4792a054-327d-4e35-a3d2-5f17efcb35fe"
+      "id": "154e1b46-8cd1-408e-a707-86fea5e688a1"
     },
     {
-      "command": "EVENT_ACTOR_HIDE",
+      "command": "EVENT_ACTOR_MOVE_TO",
       "args": {
-        "actorId": "$self$"
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 34
+        },
+        "units": "tiles",
+        "moveType": "horizontal",
+        "collideWith": [],
+        "lockDirection": []
       },
-      "id": "7112d587-f32e-41e3-aa16-d58e0aa05c2e"
+      "id": "1b89d0a5-4623-4914-a541-2f363e1fab27"
     },
     {
-      "command": "EVENT_VARIABLE_MATH",
+      "command": "EVENT_WAIT",
       "args": {
-        "vectorX": "0",
-        "other": "val",
-        "operation": "add",
-        "value": 3,
-        "clamp": true
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 18
+        }
       },
-      "id": "8aed191d-6084-4ead-a77c-9133a6f6a820"
+      "id": "60a1d966-dc08-437e-a15a-3a91e48d9a3a"
     },
     {
-      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "command": "EVENT_ACTOR_MOVE_TO",
       "args": {
-        "type": "tone",
-        "frequency": 1540,
-        "duration": 0.08,
-        "wait": false,
-        "priority": "medium"
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 42
+        },
+        "units": "tiles",
+        "moveType": "horizontal",
+        "collideWith": [],
+        "lockDirection": []
       },
-      "id": "00096468-dbec-457b-a49d-a3682cbb0997"
+      "id": "37012e99-054e-413f-aa3a-2370fd3d4485"
     }
   ],
-  "startScript": [],
-  "updateScript": [],
   "hit1Script": [],
   "hit2Script": [],
   "hit3Script": []
