@@ -1,7 +1,7 @@
 """Headless audio smoke test. Uses the ModRetro PyBoy environment (includes NumPy).
 
 py="$HOME/Library/Application Support/modretro-chromatic/toolchain/.local/pyboy-venv/bin/python"
-"$py" art/audio-test.py "build/Mochi Tide v2.3.gbc" --route --sample
+"$py" art/audio-test.py "build/Mochi Tide v2.4.gbc" --route --sample
 """
 import argparse
 import io
@@ -13,7 +13,7 @@ import numpy as np
 from pyboy import PyBoy
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTE = ROOT / "playtest/islands-v2.2.json"
+ROUTE = ROOT / "playtest/islands-v2.4.json"
 RATE = 24000
 
 

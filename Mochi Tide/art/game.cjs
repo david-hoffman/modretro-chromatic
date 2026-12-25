@@ -36,7 +36,8 @@ const equip=i=>ev('PLAYER_SET_SPRITE',{spriteSheetId:spr(['mochi','sakura','crow
 const spawns=[[9,9],[4,14],[4,44],[9,9],[9,9],[9,9],[4,8],[1,8]];
 const go=i=>ev('SWITCH_SCENE',{sceneId:sc[i].id,x:num(spawns[i][0]),y:num(spawns[i][1]),direction:'right',fadeSpeed:2});
 const on=(button,events)=>ev('SET_INPUT_SCRIPT',{input:[button],override:true},{true:events});
-const menu=(...options)=>ev('MENU',{variable:'6',items:options.length,cancelOnLastOption:true,cancelOnB:true,layout:'menu',...Object.fromEntries(options.map((s,i)=>['option'+(i+1),s]))});
+// Full-width windows mask map badges and moving actors underneath the labels.
+const menu=(...options)=>ev('MENU',{variable:'6',items:options.length,cancelOnLastOption:true,cancelOnB:true,layout:'dialogue',...Object.fromEntries(options.map((s,i)=>['option'+(i+1),s]))});
 const labels=['Mochi','Sakura','Crown','Spots'];
 const swim=ev('ACTOR_SET_STATE',{actorId:'player',spriteStateId:'Swim',loopAnim:true});
 const wear=i=>[set(2,i),equip(i),when(19,1,[swim]),sound('hat')];
@@ -65,17 +66,21 @@ const setFrame=(actorId,i)=>ev('ACTOR_SET_FRAME',{actorId,frame:num(i)});
 const noCollision=actorId=>ev('ACTOR_COLLISIONS_DISABLE',{actorId});
 const vanish=actorId=>ev('ACTOR_HIDE',{actorId});
 const quick=ev('TEXT_SET_ANIMATION_SPEED',{speedIn:0,speedOut:0,speed:1,allowFastForward:true});
+const instant=ev('TEXT_SET_ANIMATION_SPEED',{speedIn:-3,speedOut:-3,speed:0,allowFastForward:true});
+const panel=events=>[{...instant,audioKey:'openMenu'},...events,{...quick,audioKey:'closeMenu'}];
 const savedLook=[1,2,3].map(j=>when(2,j,[equip(j)]));
 const controls=say('Hold A to jump\nB run   A chat\nStart for help');
 const mapHelp=say('Swim to an isle!\nA enter  B pass\n4 stars = show!');
 const basics=say('Start for help\nSelect to roll\nMap autosaves!');
-const pouch=[say('Blue $00$  Pink $56$\nGold $57$\nOutfits $08$/3'),say('Select to roll.\nPick your fish,\nthen see odds.')];
-const rollHelp=[say('One roll wins\na new outfit.\nNo repeats!'),
+const inventory=say('Blue $00$\nPink $56$\nGold $57$');
+const pouch=[inventory,when(8,3,[say('All 3 outfits!\nStart > Outfit\nto change.')],
+  [say('Outfits $08$/3\nSelect to roll.\nNo repeats!')])];
+const rollHelp=[say('Press Select to\ntrade fish for\na new outfit.'),
   say('3 blue > Sakura\n2 pink > Crown\n1 gold > Spots'),
   say('Your pick has a\n75% chance if\nstill locked.'),
-  say('If owned, split\nodds equally.\nLast look wins!')];
+  say('No repeats! The\nlast outfit is\nguaranteed.')];
 const saveHelp=[say('Autosave on the\nmap. Return to\nkeep new finds.'),
-  say('Keep your fish,\nlooks, stars\nand playhouse.'),say('Tasks restart.\nPress Start and\npick Continue.')];
+  say('Keep your fish,\nlooks, stars\nand playhouse.'),say('On the map try\nStart > Save.\nTasks restart.'),say('Next time press\nStart and pick\nContinue.')];
 const guide=(map,task)=>[
   ev('MENU',{...menu(map?'Explore':'Moves','Rolls','Saving','Back').args,layout:'dialogue',variable:'64'}),
   when(64,1,map?[mapHelp,say('Top left   Pier\nTop right  Lamps\nMiddle     Home'),
@@ -138,7 +143,8 @@ function zone(index,bg,prefix,type,coords){
      when(6,5,isMap?[when(16,4,[go(3)],[say('Earn 4 stars\nfor fireworks!\nStars: $16$ / 4')])]:
      [prompt(6,'Exit and save','Keep playing'),when(6,1,[go(4)])]),
      ...(isMap?[when(6,6,[save,say('Game saved!\nPress Start and\npick Continue.')])]:[])];
-   return [quick,set(19,isMap?1:0),vanish(box),...savedLook,...(isMap?[swim]:[]),on('select',shop({ev,when,set,add,say,menu,prompt,sound,wear,closet,wait,num,save,actorId:box,isMap})),on('start',bag)]
+   const offers=shop({ev,when,set,add,say,menu,prompt,sound,wear,closet,wait,num,variable,comparison,save,actorId:box,isMap,inventory});
+   return [quick,set(19,isMap?1:0),vanish(box),...savedLook,...(isMap?[swim]:[]),on('select',panel(offers)),on('start',panel(bag))]
  }
  return {s,dir,actor,trigger,id,tools}
 }

@@ -1,11 +1,12 @@
 """Cold-boot a cartridge twice and check its battery-backed RAM in memory.
 
-python art/save-test.py ROM "- 160, .start 180, .a 100" "- 160, .start 180" --output build/save-test
+python art/save-test.py ROM --route playtest/islands-v2.4.json
 
 Inputs follow art/audio-test.py. Inspect before.png and after.png to confirm
 the game actually restores the expected progress after the second boot.
 """
 import argparse
+import json
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -69,11 +70,22 @@ def boot(rom, steps, battery=None):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("rom", type=Path)
-    cli.add_argument("before", type=inputs)
-    cli.add_argument("after", type=inputs)
+    cli.add_argument("before", nargs="?", type=inputs)
+    cli.add_argument("after", nargs="?", type=inputs)
+    cli.add_argument("--route", type=Path, help="Replay a full route and compare the final screens")
     cli.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "build/save-test")
     args = cli.parse_args()
     rom = args.rom.read_bytes()
+    if args.route:
+        if args.before or args.after:
+            cli.error("Choose a route or two custom input sequences")
+        route = json.loads(args.route.read_text())
+        if sha256(rom).hexdigest() != route["sha256"]:
+            cli.error("Cartridge differs from the route's tested build")
+        args.before = inputs(", ".join([route["boot"], *route["route"].values()]))
+        args.after = inputs(route["coldBoot"])
+    elif not args.before or not args.after:
+        cli.error("Supply --route or both input sequences")
     print(f"ROM SHA-256 {sha256(rom).hexdigest()}")
     battery, before = boot(rom, args.before)
     if not battery or not any(battery) or battery == b"\xff" * len(battery):
@@ -88,6 +100,10 @@ def main():
             raise SystemExit(f"Refusing to overwrite a linked file: {path}")
         path.write_bytes(image)
         print(f"{path} SHA-256 {sha256(image).hexdigest()}")
+    if args.route:
+        if before != after:
+            raise SystemExit("The final game screen changed across the cold boot")
+        print("Identical final screens before and after Continue")
 
 
 if __name__ == "__main__":

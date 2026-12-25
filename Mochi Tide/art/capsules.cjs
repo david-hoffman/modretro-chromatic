@@ -16,7 +16,7 @@ function tickets(owned, favorite) {
   })
 }
 
-function shop({ev,when,set,add,say,menu,prompt,sound,wear,closet,wait,num,save,actorId,isMap}) {
+function shop({ev,when,set,add,say,menu,prompt,sound,wear,closet,wait,num,variable,comparison,save,actorId,isMap,inventory}) {
   const pose=i=>ev('ACTOR_SET_FRAME',{actorId,frame:num(i)})
   const pop=[ev('ACTOR_SHOW',{actorId}),pose(0),sound('roll'),wait(7),pose(1),wait(6),
     pose(0),wait(5),pose(1),wait(5),pose(2),sound('prize'),wait(19),ev('ACTOR_HIDE',{actorId})]
@@ -41,14 +41,17 @@ function shop({ev,when,set,add,say,menu,prompt,sound,wear,closet,wait,num,save,a
       when(61,1,[add(id,-cost),set(62,1)])
     ],[say('Need '+cost+' '+name+'.\nYou have $'+String(id).padStart(2,'0')+'$.\nTry the cove!')],'gte')
   ]))
-  const below=(limit,yes,no)=>ev('IF',{condition:{type:'lt',valueA:{type:'variable',value:'7'},
-    valueB:{type:'variable',value:String(limit)}}},{true:yes,false:no})
+  const below=(limit,yes,no)=>ev('IF',{condition:comparison('lt',variable(7),variable(limit))},{true:yes,false:no})
   const menuArgs=menu(...options,'Back').args
+  // Compare offers without replaying the introduction or spending a fish.
+  const browse=ev('LOOP_WHILE',{condition:comparison('ne',variable(58),num(0))},{true:[
+    ev('MENU',{...menuArgs,layout:'dialogue',variable:'58'}),...choices,
+    when(62,1,[set(58,0)])
+  ]})
   return [when(8,3,[say('All 3 are yours!\nPick a look.'),...closet,...(isMap?[save]:[])],[
     when(63,0,[set(63,1),say('Trade fish for\na new outfit.\nNo repeats!'),
       say('Pick a fish to\nsee prize odds.\nB backs out.')]),
-    say('Blue $00$  Pink $56$\nGold $57$\nLooks $08$/3'),
-    set(62,0),ev('MENU',{...menuArgs,layout:'dialogue',variable:'58'}),...choices,
+    inventory,set(62,0),set(58,1),browse,
     when(62,1,[
       ev('VARIABLE_MATH',{vectorX:'7',operation:'set',other:'rnd',minValue:0,maxValue:7}),
       ...pop,below(59,award(1),[below(60,award(2),award(3))]),...(isMap?[save]:[])

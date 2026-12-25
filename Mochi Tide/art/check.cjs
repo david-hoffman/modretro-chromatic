@@ -116,3 +116,23 @@ console.log('Four star routes and the free play cottage connect to the overworld
 assert.equal(new Set(scenes.map(s=>s.script[0].args.musicId)).size,7)
 assert.equal(heard.size,22)
 console.log('Seven tracks and 22 sound effects are connected.')
+
+require('./check-rolls.cjs')
+const map = scenes[1]
+assert.equal(map.script.at(-1).command,'EVENT_SAVE_DATA','Map entry should save after setup')
+const saves = [], loads = []
+function collect(events) {
+  for (const event of events) {
+    if (event.command==='EVENT_SAVE_DATA') saves.push(event)
+    if (event.command==='EVENT_LOAD_DATA') loads.push(event)
+    for (const branch of Object.values(event.children || {})) collect(branch)
+  }
+}
+for (const scene of scenes) collect(scene.script)
+assert.equal(loads.length,1)
+assert.equal(loads[0].args.saveSlot,0)
+for (const save of saves) {
+  assert.equal(save.args.saveSlot,0)
+  assert.equal(save.children.load[0].args.sceneId,map.id,'Continue must return to the islands')
+}
+console.log('Map saves and Continue use one cartridge slot.')
