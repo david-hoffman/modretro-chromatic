@@ -6,7 +6,7 @@
   "prefabId": "",
   "name": "Mint",
   "coordinateType": "tiles",
-  "x": 5,
+  "x": 1,
   "y": 14,
   "frame": 0,
   "animate": true,
@@ -24,7 +24,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Mint: Ride the\ngreen lifts to\nreach the pups!",
+        "text": "Mint: Jump from\nthe sides! Ride\nthe green lifts.",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3

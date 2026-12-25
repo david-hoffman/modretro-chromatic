@@ -35,19 +35,34 @@ for (const [idx,[folder,bg,key=bg,prefix=key]] of data.entries()) {
   }
   const walls = decode(s.collisions)
   assert.equal(walls.length,s.width*s.height)
-  if (bg==='rescue') assert.deepEqual(walls,require('./rescue/peach.json').walls)
+  if (bg==='rescue') {
+    const pier = require('./rescue/peach.json')
+    assert.deepEqual(walls,pier.walls)
+    for (const [x,y,n] of pier.floes) for(let i=x;i<x+n;i++){
+      // The player's 18 px body needs three free tile rows below the shelf.
+      for (let j=0;j<5;j++) assert.equal(walls[(y+j)*s.width+i],j<2?15:0, 'Pier at '+i+','+(y+j))
+    }
+  }
   if (bg==='ascent') {
-    const match = fs.readFileSync('art/ascent/ascent.cjs','utf8').match(/const ledges=(\[.*\])/)
+    const ledges = require("./ascent/ledges.json")
     const expected = Array(24*48).fill(0)
     expected.fill(15,45*24)
-    for (const [x,y,n] of JSON.parse(match[1])) expected.fill(1,y*24+x,y*24+x+n)
+    for (const [x,y,n] of ledges) expected.fill(15,y*24+x,y*24+x+n)
+    for(let n=2;n<ledges.length;n++){
+      const [x,y,w]=ledges[n], [px,py,pw]=ledges[n-2]
+      if(x<px+pw && px<x+w)assert(py-y>=9,'Need headroom for the intervening jump')
+    }
     assert.deepEqual(walls,expected)
   }
+  if (s.type==='PLATFORM') assert(walls.every(v=>v===0 || v===15), 'One-way wall in '+folder)
   const entities = fs.readdirSync(file(folder),{recursive:true})
     .filter(p=>p.endsWith('.gbsres') && p!=='scene.gbsres')
     .map(p=>res(file(folder)+'/'+p.slice(0,-7)))
   const actors = entities.filter(r=>r._resourceType==='actor')
   assert(actors.length<=20)
+  for(const a of actors.filter(a=>a.name==='Mint ice lift')) {
+    assert.deepEqual(a.collisionExtraFlags,['solid'], 'Pass-through lift in '+folder)
+  }
   const links = new Set()
   function scan(event) {
     if (!event || typeof event!=='object') return

@@ -27,7 +27,7 @@ const add=(v,value)=>ev('VARIABLE_MATH',{vectorX:String(v),other:'val',operation
 const say=(text,position='top')=>ev('TEXT',{text,position,speedIn:-3,speedOut:-3});
 const ping=(frequency=880,duration=.08)=>ev('SOUND_PLAY_EFFECT',{type:'tone',frequency,duration,wait:false,priority:'medium'});
 const equip=i=>ev('PLAYER_SET_SPRITE',{spriteSheetId:spr(['mochi','sakura','crown','spots'][i])});
-const spawns=[[9,9],[2,14],[2,44],[9,9],[9,9],[9,9],[4,8],[1,8]];
+const spawns=[[9,9],[4,14],[4,44],[9,9],[9,9],[9,9],[4,8],[1,8]];
 const go=i=>ev('SWITCH_SCENE',{sceneId:sc[i].id,x:num(spawns[i][0]),y:num(spawns[i][1]),direction:'right',fadeSpeed:2});
 const on=(button,events)=>ev('SET_INPUT_SCRIPT',{input:[button],override:true},{true:events});
 const menu=(...options)=>ev('MENU',{variable:'6',items:options.length,cancelOnLastOption:true,cancelOnB:true,layout:'menu',...Object.fromEntries(options.map((s,i)=>['option'+(i+1),s]))});
@@ -136,13 +136,29 @@ writeScene(3,[waitKey('start'),ping(),go(4)]);
  events.push(when(39,0,[set(39,1),mapHelp]));
  writeScene(4,events)
 }
-// The ascent has open space under every ledge so missed jumps can be retried.
-const ledges=[[8,41,6],[16,37,6],[9,33,6],[1,29,6],[8,25,6],[17,21,6],[10,17,5],[2,13,6],[10,9,6],[15,6,9]];
-const tower={walls:sky(0,24,48),friends:[[6,44,'pudding'],[20,5,'sora']],chest:[11,8],
- fish:[[10,44,1],[18,44,2],[11,40,1],[15,38,2],[11,32,1],[7,30,2],[9,24,1],[17,23,2],[19,20,1],[12,16,3],[8,14,1],[9,10,2]]};
+// Use the same ice geometry for the painted ledges and the collision grid.
+const ledges=require("./ascent/ledges.json");
+const tower={walls:sky(0,24,48),friends:[[1,44,'pudding'],[20,4,'sora']],chest:[12,4],
+ fish:[[10,44,1],[18,44,2],[11,40,1],[15,38,2],[11,31,1],[7,29,2],[9,22,1],[16,21,2],[19,18,1],[12,13,3],[8,11,1],[10,4,2]]};
 tower.walls.fill(15,45*24);
-for(const [x,y,w] of ledges)tower.walls.fill(1,y*24+x,y*24+x+w);
+for(const [x,y,w] of ledges)tower.walls.fill(15,y*24+x,y*24+x+w);
 const day=require('./rescue/peach.json');
+// Keep explicit tile palettes on the decorative layers. Never assign one
+// full rectangular palette behind a foreground shape.
+for(const [name,prefix] of [['rescue','peach'],['ascent','ascent']]){
+ const plan=require('./'+name+'/palette.json');
+ const asset='assets/backgrounds/'+name+'.png';
+ const bg=read(asset);
+ if(plan.map.flat().length!==bg.width*bg.height)throw Error(name+' dimensions');
+ const colors=rle(plan.map.flat());
+ write(asset,{...bg,tileColors:colors});
+ fs.copyFileSync('art/'+name+'/manual.png',asset);
+ for(const [i,colors] of plan.palettes.entries()){
+  const file='project/palettes/'+prefix+'_'+(i+1),pal=read(file);
+  const next=colors.map(c=>c.toUpperCase());
+  if(next.join()!==pal.colors.join())write(file,{...pal,colors:next});
+ }
+}
 for(const i of [1,2]){
  const night=i===2,L=night?tower:day;
  const {s,actor,id,trigger,tools}=zone(i,night?'ascent':'rescue',night?'ascent':'peach','PLATFORM',night?[240,264]:[240,0]);
@@ -157,7 +173,7 @@ for(const i of [1,2]){
  }
  actor('chest','chest',...L.chest,[...hide,set(1,1),ping(1450,.18),...(night?[add(0,5),say('Star cache!\n5 bonus fish!','bottom')]:[say('Pearl Bell!\nPups free: $17$/2','bottom')])],'1',night?'Star cache':'Pearl Bell');
  const [a,b]=L.friends;
- actor(a[2],a[2],a[0],a[1],[say(night?'Pudding: Hold A\nfor a high jump!\nGold means lit.':'Mint: Ride the\ngreen lifts to\nreach the pups!'),say(tip)],'',night?'Pudding':'Mint');
+ actor(a[2],a[2],a[0],a[1],[say(night?'Pudding: Jump up\naround the ice!\nHold A to soar!':'Mint: Jump from\nthe sides! Ride\nthe green lifts.'),say(tip)],'',night?'Pudding':'Mint');
  const hint=night?[say('Sora: $17$ of 3!\nLight the pink\nlamps below me.')]:[say('Berry: Missing\na pup? Look up\nby the lifts!'),...task];
  const clear=night?finish(1,'Sora: The sky\nis glowing! Make\na wish, Mochi.'):finish(0,'Berry: My pups!\nAnd my bell!\nDing, ding!');
  const ending=[when(17,night?3:2,night?clear:[when(1,1,clear,[say('Berry: My bell!\nTry the chest\nby the kites.')])],hint)];
@@ -165,16 +181,16 @@ for(const i of [1,2]){
  trigger('arrival',night?'Find Sora':'Reunite the family',b[0]-1,b[1],s.width-b[0]+1,1,ending);
  function lift(k,x,y,x2,y2){
    const move=(x,y)=>ev('ACTOR_MOVE_TO',{actorId:'$self$',x:num(x),y:num(y),units:'tiles',moveType:'horizontal',collideWith:[],lockDirection:[]});
-   actor(k,'raft',x,y,[],'','Mint ice lift',{collisionExtraFlags:['platform'],animate:false,moveSpeed:.5,updateScript:seq(k,[wait(18),move(x2,y2),wait(18),move(x,y)])})
+   actor(k,'raft',x,y,[],'','Mint ice lift',{collisionExtraFlags:['solid'],animate:false,moveSpeed:.5,updateScript:seq(k,[wait(18),move(x2,y2),wait(18),move(x,y)])})
  }
  if(night){
-  for(const [n,[x,y]] of [[19,36],[3,28],[4,12]].entries()){
+  for(const [n,[x,y]] of [[19,36],[3,27],[4,9]].entries()){
     actor('lamp'+n,'beacon',x,y,[noCollision('$self$'),setFrame('$self$',1),add(17,1),ping(1240,.15),say('Light!  $17$ of 3\n'+(n===2?'Sora is above!':'Keep climbing!'),'bottom')],'1','Sky lantern '+(n+1),{animate:false,animSpeed:255})
   }
-  lift('fish_12',2,42,2,34)
+  lift('fish_12',1,41,1,34)
  }else{
   for(const [n,[x,y]] of [[17,7],[63,4]].entries())actor('pup'+n,'pup',x,y,[...hide,add(17,1),ping(1320),when(17,1,[say('Pop! One free!\nOne pup to go.','bottom')],[say('Both pups safe!\nBack to Berry!','bottom')])],'1','Bubble pup '+(n+1));
-  lift('ferry',24,6,34,6);lift('pup_lift',59,13,59,6)
+  lift('ferry',23,4,34,4);lift('pup_lift',59,11,59,7)
  }
  writeScene(i,events)
 }

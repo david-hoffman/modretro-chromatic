@@ -7,7 +7,7 @@
   "name": "Sora",
   "coordinateType": "tiles",
   "x": 20,
-  "y": 5,
+  "y": 4,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "a6c9e9b6-0cb0-53bb-837d-85367de79767",

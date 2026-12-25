@@ -56,25 +56,31 @@ for(let y=0;y<80;y++)for(let x=0;x<80;x++){
 }
 for(let [x,y] of [[50,39],[28,81],[15,10],[65,52],[104,59],[178,76],[117,113],[29,100]])star(x,y,'g')
 stamp(12,44,'d.....d/.d...d./..ddd../......./..pppp./..pppp.');glint(41,28);glint(58,47);glint(58,30)
-cloud(40,80,'l','b','d');cloud(-8,112,'l','b','d')
+cloud(40,80,'l','b','d');cloud(-32,112,'l','b','d')
 cloud(152,64,'l','b','d')
-for(let [x,y] of [[0,144],[32,152],[144,128],[168,136],[80,168],[-16,192],[160,184],[120,208],[24,232],[-8,224],[152,248]])cloud(x,y,'s','l','b')
-for(let [x,y] of [[-8,264],[32,272],[144,280],[168,272],[64,296],[88,256],[144,312],[16,328]])cloud(x,y,'s','b','l')
+for(let [x,y] of [[-8,176],[80,176],[144,192],[64,240],[152,240]])cloud(x,y,'s','l','b')
+for(let [x,y] of [[-8,288],[168,296]])cloud(x,y,'s','b','l')
 // Distant paper lanterns on looping strings
 function lantern(x,y){
  stamp(x-4,y,'.rrrrr../..rrr.../.rrrrr../rrrgrrr./rrgggrr./rrgwgrr./rrgwgrr./rrgggrr./rrrgrrr./.rrrrr../..rrr.../.rrrrr../...g..../...r..../...r....')
 }
+const cables=canvas()
 function string(x,y,n){
  const heights=[0,3,6,8,10,12,13,14,14,14,13,12,10,8,6,3]
  const ink=y<224?'l':'b'
- for(let i=0;i<64*n;i++)dot(x+i,y+heights[(i>>2)%16],ink)
+ for(let i=0;i<64*n;i++){
+  const a=heights[(i>>2)%16],b=heights[((i>>2)+1)%16]
+  const u=x+i,v=y+Math.round(a+(b-a)*(i%4)/4)
+  if(u>=0 && u<W){dot(u,v,ink); cables[v][u]=ink}
+ }
  for(let i=0;i<n;i++){
   for(let [dx,dy] of [[12,8],[36,14],[52,8]]){
    let px=x+64*i+dx
-   if(y===256&&px>=72&&px<120)continue
-   if(y===312&&px>=64&&px<140)continue
+   if(y===136&&px>=128)continue
+   if(y===256&&px>=64&&px<120)continue
+   if(y===312&&px>=32&&px<140)continue
    if(y===208&&px>=8&&px<56)continue
-   rect(px-1,y+dy,1,6,ink)
+   rect(px-1,y+dy-1,1,7,'g')
    lantern(px,y+dy+5)
   }
  }
@@ -101,8 +107,8 @@ const gate=layer(()=>{
  rect(48,298,88,1,'r');rect(88,304,9,12,'d');rect(90,305,5,8,'r')
 })
 paint(gate,'d',0,1);paint(gate)
-for(let x of [51,133]){
- rect(x-1,302,1,17,'d')
+for(let x of [52,132]){
+ rect(x-1,302,1,17,'d');rect(x-1,312,1,7,'g')
  lantern(x,318)
 }
 // Repeated star tiles keep room in character memory for the scenery.
@@ -112,32 +118,22 @@ for(let y=0;y<43;y++)for(let x=0;x<24;x++){
  if(i<7)dot(px,py,'w')
  if(i>84&&i<91)dot(px-2,py-1,py<128?'p':'s')
  if(i===10||i===46)star(px-1,py-1,py<136?'g':'p')
- if(i===56||i===73||i===71)glint(px-1,py-1)
+ if(i===56||i===73)glint(px-1,py-1)
 }
 // Scalloped clouds of snow. Every playable surface starts on a tile boundary.
-const ledges=[[8,41,6],[16,37,6],[9,33,6],[1,29,6],[8,25,6],[17,21,6],[10,17,5],[2,13,6],[10,9,6],[15,6,9]]
+const ledges=require("./ledges.json")
+// One tile of ice, with a continuous snowy top and a bevel on both ends.
 function floe(tx,ty,width){
- let x=tx*8,y=ty*8
- rect(x,y,width*8,16,sky(y));rect(x,y,width*8,8,'d')
- for(let j=0;j<width;j++){
-  const p=x+j*8
-  stamp(p,y,'dddddddd/wwwwwwww/wwwwwwww/wwwwwwww/cwwwwwwc/ccwwwwcc/cccccccc/aaccccaa/aaaccaac/daaaaacd/.daaacd./..daadd./...ddd..')
+ const x=tx*8,y=ty*8
+ for(let i=0;i<width;i++){
+  stamp(x+8*i,y,'dddddddd/wwwwwwww/wwwwwwww/cwwwwwwc/ccwwwwcc/cccccccc/aaacccaa/dddddddd')
  }
- stamp(x,y,'d..d..../dd..w.../dcw...../dcw...../dac...../dac...../dda...../ddda..../.....d../......d./.......d/........')
- stamp(x+width*8-8,y,'d..d..../dd..w.../dcw...../dcw...../dac...../dac...../dda...../ddda..../.....d../......d./.......d/........',1,true)
+ for(const flip of [false,true]){
+  stamp(x+(flip?width-1:0)*8,y,'dd....../dcw...../dcw...../dac...../dac...../dda...../ddda..../dddd....',1,flip)
+ }
 }
 for(let ledge of ledges)floe(...ledge)
-for(let [x,y,n] of ledges){
- for(let t of [0,1]){
-   let px=t?8*(x+n)-1:8*x, dy=y*8
-   for(let j=8;j<15;j++)for(let k=0;k<7;k++){
-      let z=px+(t?-k:k)
-      if(j-k>=8)dot(z,dy+j,sky(dy))
-      if(j-k===7)dot(z,dy+j,'d')
-   }
- }
-}
-for(let [x,y] of [[15,202],[81,181],[123,188],[163,160],[96,236],[144,303],[152,238],[15,98],[8,26],[67,59],[80,7],[143,8],[12,128],[37,300]])star(x,y,'w')
+for(let [x,y] of [[15,202],[81,191],[123,188],[163,160],[96,236],[144,303],[152,238],[15,98],[8,26],[67,59],[80,7],[143,8],[12,128],[37,300]])star(x,y,'w')
 for(let tx=0;tx<24;tx++){
  const x=tx*8
  rect(x,360,8,24,'a')
@@ -158,6 +154,9 @@ for(let ty=0;ty<H;ty+=8){
   let best=scores.indexOf(Math.min(...scores));row.push(best)
   pixels.forEach((c,i)=>{
    let x=tx+i%8,y=ty+(i>>3),k=lookup[best][c]
+   // Preserve the thread where a lantern's palette has only one sky shade.
+   if(cables[y][x]===c && (best===3||best===4))k='g'
+   if((x===51||x===131)&&y>=305&&y<318)k=best===2?'p':best===3||best===4?'g':'d'
    out[y][x]=color[k];mono[y][x]=manual[palettes[best].indexOf(k)]
   })
  }

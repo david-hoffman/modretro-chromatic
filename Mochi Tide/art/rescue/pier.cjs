@@ -11,14 +11,43 @@ const levels=[
  'FFFBEF FFD06B F68776 83DEF6', // sun
  'FFFAE5 49CEDE ED916B 60375B', // wood
  ],ground:[[0,15],[20,12],[27,15],[48,13],[56,15],[72,12]],
- floes:[[10,12,5],[16,8,5],[26,9,4],[31,12,5],[39,8,6],[48,9,4],[54,6,4],[61,5,6],[66,12,5]],
- fish:[[9,14,1],[11,11,2],[23,11,1],[27,8,3],[30,14,2],[33,11,1],[46,14,1],[50,8,2],[54,5,3],[61,14,1],[68,11,2],[73,11,1]],
- chest:[41,7],friends:[[5,14,'mint'],[76,11,'berry']]}];
+ floes:[[9,10,5],[16,8,4],[27,9,4],[32,10,5],[39,8,6],[48,8,4],[54,6,4],[61,5,6],[67,10,4]],
+ fish:[[9,14,1],[11,9,2],[23,11,1],[27,8,3],[30,14,2],[33,9,1],[46,14,1],[50,7,2],[54,5,3],[61,14,1],[68,9,2],[73,11,1]],
+ chest:[41,7],friends:[[1,14,'mint'],[76,11,'berry']]}];
 for(const [night,L] of levels.entries()){
  const {W,name}=L,w=W*8,h=144, px=new Uint8Array(w*h).fill(2), slots=new Uint8Array(W*18), walls=new Uint8Array(W*18);
  const pal=L.palettes.map(a=>a.split(' '));
+ // For transparent art, re-map the backing pixels to the chosen tile palette
+ // only on the first painted pixel of a tile. A whole empty tile is untouched.
+ let overlay = null;
+ const rgb = c => c.match(/../g).map(byte=>parseInt(byte,16));
+ function error(a,b){const u=rgb(a),v=rgb(b);return u.reduce((n,c,j)=>n+(c-v[j])**2,0)}
+ const remap=pal.map(src=>pal.map(dest=>src.map(c=>{
+   const e=dest.map(d=>error(c,d));return e.indexOf(Math.min(...e));
+ })));
+ // Keep the contour of the lighter and darker wave bands on foreground tiles.
+ for(const s of [4,6])remap[2][s]=[0,0,1,1];
+ function transparent(slot,draw){
+   overlay=slot;draw();overlay=null;
+ }
  function zone(x,y,width,height,s){for(let j=y;j<y+height;j++)for(let i=x;i<x+width;i++)if(i>=0&&i<W&&j>=0&&j<18)slots[j*W+i]=s}
- function p(x,y,c){if(x>=0&&x<w&&y>=0&&y<h)px[y*w+x]=c}
+ function p(x,y,c){
+   if(x<0||x>=w||y<0||y>=h)return;
+   if(overlay!==null){
+     const tx=x>>3,ty=y>>3,ti=ty*W+tx,prior=slots[ti];
+     if(prior===1&&overlay===4&&ty===10&&(tx===20||tx===21||tx===78||tx===79)){
+       px[y*w+x]=[0,3,1,2][c];return;
+     }
+     if(prior!==overlay){
+       const map=remap[prior][overlay];
+       for(let v=ty*8;v<ty*8+8;v++)for(let u=tx*8;u<tx*8+8;u++){
+         const i=v*w+u;px[i]=map[px[i]];
+       }
+       slots[ti]=overlay;
+     }
+   }
+   px[y*w+x]=c;
+ }
  function r(x,y,a,b,c){for(let j=0;j<b;j++)for(let i=0;i<a;i++)p(x+i,y+j,c)}
  function oval(x,y,a,b,c){for(let j=-b;j<=b;j++)for(let i=-a;i<=a;i++)if(i*i*b*b+j*j*a*a<=a*a*b*b)p(x+i,y+j,c)}
  function glyph(x,y,rows){rows.forEach((s,j)=>[...s].forEach((v,i)=>{if(v!=='.')p(x+i,y+j,+v)}))}
@@ -31,8 +60,8 @@ for(const [night,L] of levels.entries()){
    }
  }
  for(let x=0;x<w;x+=192){
-   if(!night){cloud(x+3,29); cloud(x+112,17);cloud(x+59,55);
-      r(x+17,37,15,2,1); r(x+111,24,32,1,1);r(x+101,24,7,1,1);
+   if(!night){cloud(x+(x===576?32:3),29); cloud(x+112,17);cloud(x+(x===192?103:59),55);
+      r(x+(x===576?46:17),37,15,2,1); r(x+111,24,32,1,1);r(x+101,24,7,1,1);
       for(const a of [0,9])glyph(x+59+a,18-(a?4:0),['33...33','..3.3..','...3...']);
    }else{
      cloud(x+35,47);cloud(x+145,46);
@@ -79,6 +108,19 @@ for(const [night,L] of levels.entries()){
       glyph(x+a+1,9,['.....2222.....','....000000....','...22222222...','..3111111113..','.310011211123.','.310011211123.','31001112111223','31001112111223','31101112111223','.311111211123.','.311111211123.','..3222222223..','...33333333...','.....0000.....','......11......','.....1111.....','.....1221.....','.....1..1.....']);
     }
  }
+ // A pair of cherry trees overhang the ice on the way to the pups.
+ for(const tx of [0,43]){
+   const u=tx*8;
+   transparent(1,()=>{
+   for(let j=0;j<38;j++){const t=u+26+Math.floor(Math.sin(j/7)*3);r(t,35+j,7,1,2);r(t+2,35+j,2,1,1)}
+   oval(u+30,80,23,7,1);r(u+14,72,32,2,0);r(u+20,70,20,2,0);
+   for(let j=0;j<14;j++){r(u+15+j,38+j,5,1,2);r(u+42-j,36+j,4,1,2)}
+   for(const [dx,dy,a,b] of [[15,35,14,8],[45,34,14,9],[30,32,16,12],[19,26,13,9],[39,23,13,9],[29,18,11,8]]){
+     oval(u+dx,dy+2,a,b,2);oval(u+dx,dy-1,a,b,1);
+     glyph(u+dx-6,dy-5,['.0.','020','.0.']);r(u+dx+4,dy-2,2,2,0)
+   }
+   })
+ }
  // Ice shelf. The top row has a chocolate edge, a white cap and a scalloped underside.
  function shelf(x,y,count,float){
    zone(x,y,count,float?2:18-y,3);
@@ -94,7 +136,7 @@ for(const [night,L] of levels.entries()){
          if(seed===3)glyph(u,j*8,['........','........','...11...','...11...','......1.','........','........','........']);
        }
      }else{
-       walls[y*W+x+i]=1;r(u,v,8,16,3);r(u,v+6,8,8,2);glyph(u,v+9,["...11..1","..110.11",".110.112","110.1122","12212222","33333333","33333333"])
+       walls[y*W+x+i]=walls[(y+1)*W+x+i]=15;r(u,v,8,16,3);r(u,v+6,8,8,2);glyph(u,v+9,["...11..1","..110.11",".110.112","110.1122","12212222","33333333","33333333"])
      }
      glyph(u,v,['33333333','00000000','00000000','00110000','00000000','10000001','31000013','.311113.','..3333..']);
    }
@@ -108,16 +150,18 @@ for(const [night,L] of levels.entries()){
  L.floes.forEach(a=>shelf(...a,true));
  // Pairs of coral blossoms growing through the shore.
  function flower(x,y){
-   zone(x,y,2,2,night?6:4);r(x*8,y*8,16,16,1);
-   glyph(x*8,y*8,['1122111111111111','1200211111111111','1200211111111111','2000021111221111','2000021112002111','1223211120000211','1113111120000211','1113111112322111','3113111111311111','2313131111311131','1231321131311321','1123311123313211','1113213112332111','3113132111321113','2313321111311132','3233333333333323'])
+   transparent(4,()=>{
+   glyph(x*8,y*8,['1122111111111111','1200211111111111','1200211111111111','2000021111221111','2000021112002111','1223211120000211','1113111120000211','1113111112322111','3113111111311111','2313131111311131','1231321131311321','1123311123313211','1113213112332111','3113132111321113','2313321111311132','3233333333333323'].map(row=>row.replaceAll('1','.')))
+   })
  }
  // Friendly arrow posts.
  function sign(x,y){
-   zone(x,y,3,3,6);r(x*8,y*8,24,24,1);
+   transparent(6,()=>{
    const u=x*8,v=y*8;
    r(u+9,v,5,24,3);r(u+10,v+1,3,23,2);r(u+1,v+3,16,14,3);r(u+2,v+4,15,11,0);r(u+3,v+14,11,1,2);
    for(let j=0;j<7;j++){r(u+16,v+3+j,j+1,14-2*j,3);if(j<6)r(u+15,v+4+j,j+1,11-j*2,0)}
    glyph(u+5,v+6,['......22....','......222...','2222222222..','22222222222.','2222222222..','......222...','......22....'])
+   })
  }
  for(const [x,y] of (night?[[0,15],[20,13],[33,15],[47,11],[63,15],[86,11]]:[[0,15],[20,12],[27,15],[45,15],[55,13],[70,15],[78,12]]))flower(x,y-2)
  for(const [x,y] of (night?[[37,13],[67,15]]:[[16,15],[36,15],[63,15]]))sign(x,y-3)
@@ -128,7 +172,7 @@ for(const [night,L] of levels.entries()){
    }
    for(const t of [30,69]){
      const u=t*8;
-     zone(t,1,8,6,5);r(u,8,64,48,3);
+     transparent(5,()=>{
      r(u+5,12,2,44,0);r(u+7,12,1,44,2);oval(u+6,12,3,3,0);oval(u+6,12,2,2,1);
      for(let k=0;k<2;k++){
        const y=15+19*k,c=k?1:2,d=3-c;
@@ -144,6 +188,7 @@ for(const [night,L] of levels.entries()){
        oval(u+18,y+8,4,4,0);oval(u+17,y+8,2,2,3);p(u+16,y+7,0);
        r(u+12,y+2,2,12,0);r(u+23,y+11,7,2,d);r(u+24,y+13,6,1,d)
      }
+     })
    }
  }else{
    for(const tx of [22,55,78]){
@@ -160,22 +205,10 @@ for(const [night,L] of levels.entries()){
  // Speech balloons indicate a conversation or a friend waiting for a delivery.
  for(const [idx,[x,y]] of L.friends.entries()){
    const u=x*8,v=(y-5)*8;
-   zone(x,y-5,2,2,3);
-   r(u,v,16,16,night?2:1);
+   transparent(idx===0?4:3,()=>{
    glyph(u,v,['...3333333333...','.33000000000033.','.30000000000003.','3000000000000003','3000000000000003','3000000000000003','3000000000000003','3000000000000003','3000000000000003','3000000000000003','.30000000000003.','.33000000000033.','...3333003333...','......3003......','.......33.......']);
    glyph(u+4,v+2,idx===0?['..3333..','.33..33.','.33..33.','.333333.','.33..33.','.33..33.','.33..33.']:['.33..33.','33333333','33333333','.333333.','..3333..','...33...'])
- }
- // A pair of cherry trees overhang the ice on the way to the pups.
- for(const tx of [0,43]){
-   const u=tx*8;
-   zone(tx,1,8,7,1);r(u,8,64,56,3);
-   for(let j=0;j<38;j++){const t=u+26+Math.floor(Math.sin(j/7)*3);r(t,35+j,7,1,2);r(t+2,35+j,2,1,1)}
-   oval(u+30,80,23,8,1);r(u+14,72,32,2,0);r(u+20,70,20,2,0);
-   for(let j=0;j<14;j++){r(u+15+j,38+j,5,1,2);r(u+42-j,36+j,4,1,2)}
-   for(const [dx,dy,a,b] of [[15,35,14,8],[45,34,14,9],[30,32,16,12],[19,26,13,9],[39,23,13,9],[29,18,11,8]]){
-     oval(u+dx,dy+2,a,b,2);oval(u+dx,dy-1,a,b,1);
-     glyph(u+dx-6,dy-5,['.0.','020','.0.']);r(u+dx+4,dy-2,2,2,0)
-   }
+   })
  }
  let tiles=new Set();
  for(let y=0;y<18;y++)for(let x=0;x<W;x++)tiles.add(Array.from({length:8},(_,j)=>px.slice((8*y+j)*w+8*x,(8*y+j)*w+8*x+8).join('')).join(''))

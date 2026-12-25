@@ -6,8 +6,8 @@
   "prefabId": "",
   "name": "Mint ice lift",
   "coordinateType": "tiles",
-  "x": 2,
-  "y": 42,
+  "x": 1,
+  "y": 41,
   "frame": 0,
   "animate": false,
   "spriteSheetId": "f5c151bc-732f-50c8-951a-db5646e6c398",
@@ -19,7 +19,7 @@
   "persistent": false,
   "collisionGroup": "",
   "collisionExtraFlags": [
-    "platform"
+    "solid"
   ],
   "prefabScriptOverrides": {},
   "script": [],
@@ -42,7 +42,7 @@
         "actorId": "$self$",
         "x": {
           "type": "number",
-          "value": 2
+          "value": 1
         },
         "y": {
           "type": "number",
@@ -72,11 +72,11 @@
         "actorId": "$self$",
         "x": {
           "type": "number",
-          "value": 2
+          "value": 1
         },
         "y": {
           "type": "number",
-          "value": 42
+          "value": 41
         },
         "units": "tiles",
         "moveType": "horizontal",

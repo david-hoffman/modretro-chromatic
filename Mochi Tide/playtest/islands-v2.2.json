@@ -1,0 +1,16 @@
+{
+  "build": "Mochi Tide Islands v2.2.gbc",
+  "sha256": "70e400a5fb296773cd6177b136631bc8f0d563ddc6fab66b9fcb49a458959996",
+  "emulator": "PyBoy 2.7.0, Game Boy Color",
+  "controls": "Each entry gives buttons followed by a frame count. A plus sign holds two buttons together. A dash releases all buttons. A leading dot taps a button for 3 frames and then releases all buttons for the indicated count.",
+  "boot": "- 160, start 174, .a 28",
+  "route": {
+    "Night": "up+right 76, .a 175, .a 135, .a 29, right+a 54, - 20, right+a 51, - 108, .a 36, left+a 53, - 37, left 12, left+a 49, - 127, .a 28, right 10, right+a 50, - 32, right 13, right+a 45, - 34, left 14, left+a 49, - 35, left 13, left+a 47, - 125, .a 28, right 17, right+a 50, - 125, .a 22, right 116, - 146, .a 129, .a 88",
+    "Pier": "up+left 86, .a 172, .a 27, right+a 54, - 28, right+a 52, - 95, .a 24, right 42, - 31, right+a 43, - 41, right 44, - 16, right+a 46, - 106",
+    "Pup": ".a 33, right 17, right+a 34, - 28, right+a 47, - 33, - 73, right+a 45, - 127, .a 30, right+b 113, - 125, .a 159, .a 101",
+    "Cottage": "up 76, .a 165, .a 140, .a 23, .a 18, .up 18, .a 18, .a 18, .right 18, .a 18, .a 18, .right 18, .a 18, .select 18, .a 18, .right 18, .a 18, - 27, .b 90, up 76, .a 140, .b 90",
+    "Grotto": "down+left 65, - 35, .a 185, .a 150, .a 27, .a 170, .a 21, .left 12, .up 12, .a 21, .down 10, .right 10, .a 23, .right 12, .down 12, .a 132, .a 145, .a 72",
+    "Cove": "down+right 85, .a 168, .a 118, .a 128, .a 86, .a 142, .a 61, .a 149, .a 146, .a 138, .a 68",
+    "End": ".start 98, .select 53, .a 160, .a 28, .select 53, .a 160, .a 28, .select 53, .a 160, .a 28"
+  }
+}
