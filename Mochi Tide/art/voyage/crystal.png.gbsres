@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "1cf6a14d-c3e2-45bf-ab2e-f867e3bc1552",
+  "name": "crystal",
+  "symbol": "sprite_crystal",
+  "states": [
+    {
+      "id": "fc9a5105-4e88-4480-a3ca-f3c05f4cdbed",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "564ca12f-0c2c-4ffd-ab71-e27b9950b85b",
+          "frames": [
+            {
+              "id": "a4a97976-26da-4bfb-a2ef-86c74d0d5881",
+              "tiles": [
+                {
+                  "id": "eec6ba47-d512-431e-a197-a9353334a38f",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "be5f799c-620c-4413-a56a-fa8f0f9c0a07",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "82d38a0b-ed53-4af9-a909-eb0146f28fc8",
+              "tiles": [
+                {
+                  "id": "ac5cde86-7f91-425f-a92b-70275c1158a0",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "dd693fbc-041e-4302-a222-e8cb7f8f031b",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5582909f-f013-4efc-a1fd-95110d6ce09c",
+          "frames": [
+            {
+              "id": "2156a039-4bc4-40b8-addd-956e6bf3b52a",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "6cfb6f36-7fb6-46e4-a033-2cc4d2a0c73d",
+          "frames": [
+            {
+              "id": "14fc5569-8f7a-42ed-a817-17ec0e03d1ba",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "df9d11d4-80c8-43fe-a847-8faf90da61a5",
+          "frames": [
+            {
+              "id": "bd891981-189e-4319-a46e-80b80a268df8",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "1feeb8ce-f6f4-4eef-a7b3-c17a09de7430",
+          "frames": [
+            {
+              "id": "598c273f-848d-4faa-aa39-9b7e4723e2ee",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "584addc3-4c3a-4224-a277-c79bdbae2029",
+          "frames": [
+            {
+              "id": "89ce44f7-dfc0-4aff-a038-de9af3c22320",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8fbc9f09-5641-4e74-af01-e698f4f59769",
+          "frames": [
+            {
+              "id": "5259d250-f01b-4a43-ae89-afca3db0bc11",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "f576d030-c708-4d63-ac1d-ae71625e0877",
+          "frames": [
+            {
+              "id": "17f05f48-5cb1-41f0-a99c-327e71b6dc5b",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 9,
+  "filename": "crystal.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "69b2847b528f8526d85cef7aba23fcebaf563348"
+}

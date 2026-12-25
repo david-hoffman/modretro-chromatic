@@ -1,0 +1,155 @@
+{
+  "_resourceType": "sprite",
+  "id": "5d81af54-d3aa-424f-a647-00aad1ea9fea",
+  "name": "focus",
+  "symbol": "sprite_focus",
+  "states": [
+    {
+      "id": "1df1ffd4-b71a-4cb9-aef0-27c7707b27c7",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "34d3eca7-862d-4753-adf3-4d15cb32fdb0",
+          "frames": [
+            {
+              "id": "0d228309-3051-44d4-ac75-51d66ab55c71",
+              "tiles": [
+                {
+                  "id": "0a5a9640-2983-441c-a83a-4fe1bd9a3f64",
+                  "x": -4,
+                  "y": 12,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "80b70202-dee6-491a-ab85-d486b7a236a9",
+                  "x": 12,
+                  "y": 12,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "d2e28b6c-8c85-4bf9-ac11-c076cdafb6d6",
+                  "x": -4,
+                  "y": -4,
+                  "sliceX": 0,
+                  "sliceY": 16,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "fb2c118c-a117-4e69-a45f-4718f6e4c8cd",
+                  "x": 12,
+                  "y": -4,
+                  "sliceX": 16,
+                  "sliceY": 16,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5b95e2fe-5e03-48da-a02b-9e19b72a3f74",
+          "frames": [
+            {
+              "id": "ca85e959-d619-41b8-a93d-963de42fa3bb",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "9a6924ce-cde6-42a6-a162-d38839c20375",
+          "frames": [
+            {
+              "id": "8df4e37d-405d-4207-ad81-d5c847bbf819",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "2dde76b9-71ba-4cf5-acc1-58e2e80ec8bf",
+          "frames": [
+            {
+              "id": "d30da657-c635-449c-ad23-3153b14b4f9a",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "ab201ec9-d222-4d4e-af8b-13a4bf25cb29",
+          "frames": [
+            {
+              "id": "ad2569b7-cafc-4434-a918-7f45dfdd6a58",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "882e3571-33f5-44cd-a70c-95de6446383e",
+          "frames": [
+            {
+              "id": "068b3c82-1017-4599-addb-f47cac5c135d",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "4c7a8042-ecfa-4290-a48e-1b6fecc28543",
+          "frames": [
+            {
+              "id": "a3ad3b13-5387-47c8-ac69-049846850d4d",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "058c5fbf-c1d5-4339-a00e-401b4c984512",
+          "frames": [
+            {
+              "id": "7af4799b-c55b-4824-ab01-f3cf64b402fe",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 24,
+  "canvasHeight": 32,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 9,
+  "filename": "focus.png",
+  "width": 24,
+  "height": 32,
+  "checksum": "8c0b55e108a3d1c64aa18e9a1cabd3b0839ada1e"
+}

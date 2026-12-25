@@ -1,0 +1,90 @@
+[
+  {
+    "assetPath": "assets/sprites/merit.png",
+    "sourcePath": "art/voyage/merit.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/merit.png.gbsres",
+      "sourceSha256": "0517706d4d8b5f3706429def9c5a28d86fb3fde8f463e08d338914df00b4ffd4",
+      "metadataSha256": "977b403e0a0179614798664dfe3e220507ae256c806bbcb88ef0a56b2d4379e9"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/crystal.png",
+    "sourcePath": "art/voyage/crystal.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/crystal.png.gbsres",
+      "sourceSha256": "8e32474969243803e492cc15b61394dfd4a25d9902af9c17976dcffacac0fbd5",
+      "metadataSha256": "5355c9732b22f960d961dcf38e97b996cf10aa68635aacb55ed067fb48a16eb2"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/focus.png",
+    "sourcePath": "art/voyage/focus.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/focus.png.gbsres",
+      "sourceSha256": "8eb029b8750eaa695449cfe0087472deee11f967a2af3024a80d0c58126738be",
+      "metadataSha256": "05dec4fdc555996582887800b08bd93db7164a5291c70ad25c5fb04342020384"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/beacon.png",
+    "sourcePath": "art/voyage/beacon.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/beacon.png.gbsres",
+      "sourceSha256": "96555a2b6fe36afc2f56e6169531a324ef2afa0e93ac5a97fea1b9c090d1f816",
+      "metadataSha256": "6d1db44a0e276afa9df7ccb2694ae0a141e854bcae65e6f7dff96754160b8bb4"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/pup.png",
+    "sourcePath": "art/voyage/pup.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/pup.png.gbsres",
+      "sourceSha256": "417b5f185cd3e00d14139781ea6381bb65d008060db39ac34b4106176057a56f",
+      "metadataSha256": "1f69fe59fbcf2365cb492d0f6cf3d8212c195dd7fe74f9724e51daf1845c2bd7"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/raft.png",
+    "sourcePath": "art/voyage/raft.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/raft.png.gbsres",
+      "sourceSha256": "89d636f471c91ba41158a1527e708828f293815975219f08889581b04e99bf65",
+      "metadataSha256": "cf6e7d29404e9577ba2e1286af318957b411bfa36fe7aeecce9691557a9a9b4e"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/float.png",
+    "sourcePath": "art/voyage/float.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/float.png.gbsres",
+      "sourceSha256": "e47e6ac9a571d4f382e1a3e3864317be0ab4c48fe81b51e05a1e39ccb957e2e5",
+      "metadataSha256": "0bd65489ef91591ee975e7d090699ce50bfe44dbdcc6ee459ee257945a443eeb"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/rod.png",
+    "sourcePath": "art/voyage/rod.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/voyage/rod.png.gbsres",
+      "sourceSha256": "0dc887e6fae2a3fce29c8189a5ed3b88c8b8cb13fe48d61ee14329fe32659ef3",
+      "metadataSha256": "99e08fb1e7cae4d5c06741de7521f02a83118b8387cc1625f27a1d37b394124c"
+    }
+  }
+]

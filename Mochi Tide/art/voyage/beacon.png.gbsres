@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "411adf8e-b5b7-4859-adc1-edc0e57983b7",
+  "name": "beacon",
+  "symbol": "sprite_beacon",
+  "states": [
+    {
+      "id": "af883c8e-9f6f-4110-a633-1a365a6f165b",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "4d61d2ad-aa77-4fa4-ab30-a6ca47b63e37",
+          "frames": [
+            {
+              "id": "4740cfee-b398-4f28-aa4e-e25b4b7076cf",
+              "tiles": [
+                {
+                  "id": "60b2cf23-61ad-4a3d-ab11-a0ff8fceb345",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "50b40911-00ea-490d-a279-8c8f90b200b5",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "7e5c925e-d766-4002-aa3d-e743ebaaca79",
+              "tiles": [
+                {
+                  "id": "a9c21c07-918b-4304-a610-12ad7bfac0b0",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "6d55fab9-f9a4-49ad-a609-d51e1d36f114",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dee01a7b-eabb-4e35-a23c-421846859fbf",
+          "frames": [
+            {
+              "id": "2c7014b1-27aa-4aaf-a696-9e0bd968de17",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "6425afcc-73e9-4313-ae0f-74253162e522",
+          "frames": [
+            {
+              "id": "136a741b-121a-48af-a266-d2e5c5e3b3d2",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a1c8e5c0-8ed4-48d9-a02f-8a0106c35c9c",
+          "frames": [
+            {
+              "id": "3921d11a-4923-4156-aa48-8c2344a381d9",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "d17a185b-7edb-41a7-ab9d-0a7baf160523",
+          "frames": [
+            {
+              "id": "733fecc0-224c-44b5-a5f6-51d85c4c4f42",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "ab2bb853-7a6c-4f9d-ac5d-84cf05fe928e",
+          "frames": [
+            {
+              "id": "67d847c4-7bbc-4fa6-a1e4-a6028c7646fa",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "2b33131b-8591-4e8d-af5e-b80c38adb27f",
+          "frames": [
+            {
+              "id": "bc19a9db-21e2-4d25-ab60-b16095b8f5ce",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "1b0f0f12-021a-4a95-aed7-d1f4ccb59fac",
+          "frames": [
+            {
+              "id": "ef6dfbdd-3065-4551-a4e0-59d802573063",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 9,
+  "filename": "beacon.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "789c5e5caa79fc135228a25cd6e56aa222eddbd7"
+}
