@@ -1,0 +1,2008 @@
+{
+  "_resourceType": "scene",
+  "id": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
+  "_index": 2,
+  "type": "PLATFORM",
+  "name": "Lantern Lagoon",
+  "symbol": "scene_lantern_lagoon",
+  "x": 240,
+  "y": 264,
+  "width": 88,
+  "height": 18,
+  "backgroundId": "9e84b6df-c79a-535b-9740-7946145c117c",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "2bc13f66-c2e0-59ef-be98-fe225a3ae5e8",
+    "95156fba-3bab-58d4-933a-faa6af7a2c75",
+    "47b9db74-7ea4-561d-97b0-bf17416d1533",
+    "73e23a34-63de-5568-9191-8cb699bc0898",
+    "ccae997c-93c6-5c49-a613-2223a7b728ac",
+    "30f2bbbb-0a66-51a3-8d49-4418faa0fa21",
+    "fa23ab96-e7db-5416-bef9-fc1460eb8915",
+    "d36131e5-1351-521d-8549-44c4351d2991"
+  ],
+  "spritePaletteIds": [
+    "ab308810-7000-5255-b20c-b6142842b3bb",
+    "b601e42f-57e8-5617-8f7b-e0461bfd4b67",
+    "3fb28077-65a3-52d7-bd87-1a0ccddfe049",
+    "930686a4-ea06-5bdf-9146-55940987eb41",
+    "012af687-c368-5255-ab70-414609e7487f",
+    "2d80ebe5-2b7c-5c73-ba3d-2d71cf2776d8",
+    "da7a8241-1123-5c95-8369-79919f655ba9",
+    "3b79db3e-4df0-511c-a9e2-1a924bbee2c4"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+      "args": {
+        "speedIn": 0,
+        "speedOut": 0,
+        "speed": 1,
+        "allowFastForward": true
+      },
+      "id": "677a4b2e-1af7-435f-affb-db8cdd5559f4"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f"
+      },
+      "id": "883924dc-58a4-44a5-a96b-453b9bace73f"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "1",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "7fc55660-0ceb-4c2a-a5f6-f89127b20834"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "2"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_PLAYER_SET_SPRITE",
+            "args": {
+              "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+            },
+            "id": "5519a4af-1150-4124-a5b0-fcc81d77f76b"
+          }
+        ],
+        "false": []
+      },
+      "id": "f9fbf570-efa7-4b39-ab7b-637b8eb0a1eb"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "2"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 2
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_PLAYER_SET_SPRITE",
+            "args": {
+              "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+            },
+            "id": "96b6a277-0f35-4a58-ad85-a83ec56aa378"
+          }
+        ],
+        "false": []
+      },
+      "id": "0b16cfd8-403d-4079-a80a-b3aa1edb6d43"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "2"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 3
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_PLAYER_SET_SPRITE",
+            "args": {
+              "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+            },
+            "id": "3913d53e-0145-4772-a8dd-4a22bde552bf"
+          }
+        ],
+        "false": []
+      },
+      "id": "bfbf67d0-cf0c-4f9f-a77d-d2246191028a"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "select"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "8"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 3
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "All 3 are yours!\nPick a look.",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "7fd63879-792b-4725-a35b-68ee2b488c0a"
+                },
+                {
+                  "command": "EVENT_MENU",
+                  "args": {
+                    "variable": "11",
+                    "items": 5,
+                    "cancelOnLastOption": true,
+                    "cancelOnB": true,
+                    "layout": "menu",
+                    "option1": "Mochi",
+                    "option2": "Sakura",
+                    "option3": "Crown",
+                    "option4": "Spots",
+                    "option5": "Back"
+                  },
+                  "id": "ef438555-9bfe-4f20-ad9a-66ef56965937"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "2",
+                          "value": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "11c6c7a5-9af4-4a59-a5d1-2951797a65e5"
+                      },
+                      {
+                        "command": "EVENT_PLAYER_SET_SPRITE",
+                        "args": {
+                          "spriteSheetId": "f7970886-a0dd-53b8-a149-69efee9c0127"
+                        },
+                        "id": "46b32eac-c9eb-4b99-ab06-f933ee9c909c"
+                      },
+                      {
+                        "command": "EVENT_SOUND_PLAY_EFFECT",
+                        "args": {
+                          "type": "tone",
+                          "frequency": 1200,
+                          "duration": 0.08,
+                          "wait": false,
+                          "priority": "medium"
+                        },
+                        "id": "b785c8cc-b054-443d-aa1a-d978363afd1d"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "4eda4fdc-ea0c-43d5-a61b-fee972968900"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "3"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "a6d4587e-9a93-44b2-aba9-858098516f74"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                              },
+                              "id": "e4299842-8b96-459d-a2a1-18ee9b3063e3"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1200,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "532ec165-cd4d-4694-a921-cfe88c71a0e3"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "be04f586-04a8-42e2-ac0d-a37e9605e706"
+                            }
+                          ]
+                        },
+                        "id": "9280c83d-02a8-419e-afe4-7d3cb305d033"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "cc288d3b-0fba-437a-a6e7-52c7ce5a8c26"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "4"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 2
+                                }
+                              },
+                              "id": "7479a4a7-3c1b-4ffc-ab2a-15222635c17f"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                              },
+                              "id": "24425bb5-ec15-4863-ab49-174d2747c2ee"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1200,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "1122ea47-a45f-4387-a154-b4c83d9d6310"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "259b9622-20d3-4b43-a55e-dd9656e54705"
+                            }
+                          ]
+                        },
+                        "id": "ef753091-9062-41e6-a1d8-2056dfc0a20a"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "86a947c8-0922-4bd9-abd6-c7d4ac9ef10d"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 4
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "5"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 3
+                                }
+                              },
+                              "id": "c7b23c51-32b5-45fa-ab69-1922ec837370"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                              },
+                              "id": "9789ae1a-486a-4680-a691-0186527e34ab"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1200,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "421d5d60-d742-465d-a759-f733369276c9"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "6a379a7c-53f7-435e-a93b-c64419d5b255"
+                            }
+                          ]
+                        },
+                        "id": "024ad74e-4b37-43b5-a881-c036898af602"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "a2a6da28-fd0d-428f-a410-e6f561f96736"
+                }
+              ],
+              "false": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "gte",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "0"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_CHOICE",
+                        "args": {
+                          "variable": "6",
+                          "trueText": "Roll - 3 fish",
+                          "falseText": "Maybe later"
+                        },
+                        "id": "5a9462e3-cc10-4c57-a1f3-f6501efa9162"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "6"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "0",
+                                "other": "val",
+                                "operation": "sub",
+                                "value": 3,
+                                "clamp": true
+                              },
+                              "id": "9315b7d3-d994-45d9-acc2-e4f2987862bc"
+                            },
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "7",
+                                "operation": "set",
+                                "other": "rnd",
+                                "minValue": 1,
+                                "maxValue": 3
+                              },
+                              "id": "b3324bc6-d16e-40b7-a546-5e067bde5e33"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_SHOW",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f"
+                              },
+                              "id": "ba855aa5-13ea-44be-aeae-b0118b571e62"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_SET_FRAME",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f",
+                                "frame": {
+                                  "type": "number",
+                                  "value": 0
+                                }
+                              },
+                              "id": "72a0ab20-5e9c-4b8b-adf7-7745b924ac01"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 530,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "0555c869-b074-48b8-a4fe-4b69581d9f0d"
+                            },
+                            {
+                              "command": "EVENT_WAIT",
+                              "args": {
+                                "units": "frames",
+                                "frames": {
+                                  "type": "number",
+                                  "value": 7
+                                }
+                              },
+                              "id": "7b53cc38-2797-4218-a3e6-3f4ad1fac2f6"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_SET_FRAME",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f",
+                                "frame": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "7f64dddd-0315-425c-ac24-4efe586d828c"
+                            },
+                            {
+                              "command": "EVENT_WAIT",
+                              "args": {
+                                "units": "frames",
+                                "frames": {
+                                  "type": "number",
+                                  "value": 6
+                                }
+                              },
+                              "id": "c414c3a0-4ed4-4051-a719-6e9e032037ef"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_SET_FRAME",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f",
+                                "frame": {
+                                  "type": "number",
+                                  "value": 0
+                                }
+                              },
+                              "id": "554e958f-3406-45d5-ab44-2c70added1af"
+                            },
+                            {
+                              "command": "EVENT_WAIT",
+                              "args": {
+                                "units": "frames",
+                                "frames": {
+                                  "type": "number",
+                                  "value": 5
+                                }
+                              },
+                              "id": "12850461-41d2-4f46-a007-a491fc06e192"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_SET_FRAME",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f",
+                                "frame": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "434af456-e4ec-4e65-af49-5aec3e313017"
+                            },
+                            {
+                              "command": "EVENT_WAIT",
+                              "args": {
+                                "units": "frames",
+                                "frames": {
+                                  "type": "number",
+                                  "value": 5
+                                }
+                              },
+                              "id": "231a344b-dd16-4b8e-aa6a-41f88185034f"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_SET_FRAME",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f",
+                                "frame": {
+                                  "type": "number",
+                                  "value": 2
+                                }
+                              },
+                              "id": "199b96e0-7023-4213-a408-82a6f5fb0248"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1050,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "0f48ff78-df45-4ceb-a15d-07c04d1a5876"
+                            },
+                            {
+                              "command": "EVENT_WAIT",
+                              "args": {
+                                "units": "frames",
+                                "frames": {
+                                  "type": "number",
+                                  "value": 19
+                                }
+                              },
+                              "id": "547d0618-a8ad-446b-aec2-dabb856c0c97"
+                            },
+                            {
+                              "command": "EVENT_ACTOR_HIDE",
+                              "args": {
+                                "actorId": "c05c17ef-2664-42a6-a55c-d77314973f2f"
+                              },
+                              "id": "65162a03-2667-443b-ae2e-a5b565fe5cbb"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "7"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "3"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 0
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "3",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 1
+                                            }
+                                          },
+                                          "id": "b5fb7c56-a37d-4bfd-a0c5-a8731aa0e909"
+                                        },
+                                        {
+                                          "command": "EVENT_VARIABLE_MATH",
+                                          "args": {
+                                            "vectorX": "8",
+                                            "other": "val",
+                                            "operation": "add",
+                                            "value": 1,
+                                            "clamp": true
+                                          },
+                                          "id": "deb86137-bc51-4d74-a308-0f66ccddc9bb"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "2",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 1
+                                            }
+                                          },
+                                          "id": "b30eb169-1eec-4eeb-a7c0-3c0a3013eeb4"
+                                        },
+                                        {
+                                          "command": "EVENT_PLAYER_SET_SPRITE",
+                                          "args": {
+                                            "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                                          },
+                                          "id": "9b54aaba-bc9c-4714-a1ea-f30bea80140d"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "tone",
+                                            "frequency": 1200,
+                                            "duration": 0.08,
+                                            "wait": false,
+                                            "priority": "medium"
+                                          },
+                                          "id": "b3ddf369-8775-406d-aaf3-458564479934"
+                                        },
+                                        {
+                                          "command": "EVENT_TEXT",
+                                          "args": {
+                                            "text": "Sakura bloom!\nPetal soft.",
+                                            "position": "top",
+                                            "speedIn": -3,
+                                            "speedOut": -3
+                                          },
+                                          "id": "d1c59337-68b8-4c05-a528-1703d78f746c"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "4"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 0
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "4",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 1
+                                                  }
+                                                },
+                                                "id": "4bb10947-8197-43c8-a69f-38b117b06940"
+                                              },
+                                              {
+                                                "command": "EVENT_VARIABLE_MATH",
+                                                "args": {
+                                                  "vectorX": "8",
+                                                  "other": "val",
+                                                  "operation": "add",
+                                                  "value": 1,
+                                                  "clamp": true
+                                                },
+                                                "id": "90bf10bf-5885-460e-a1cd-81e236c1a964"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "2",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "bf1472ac-d6a7-42d6-a2a4-183558020566"
+                                              },
+                                              {
+                                                "command": "EVENT_PLAYER_SET_SPRITE",
+                                                "args": {
+                                                  "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                                                },
+                                                "id": "bd53a4b2-c714-4a12-a413-bcfd22f9ebfa"
+                                              },
+                                              {
+                                                "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                "args": {
+                                                  "type": "tone",
+                                                  "frequency": 1200,
+                                                  "duration": 0.08,
+                                                  "wait": false,
+                                                  "priority": "medium"
+                                                },
+                                                "id": "bb8d85f3-f072-48cd-a3ad-ae42fd81104b"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Honey crown!\nRoyal fluff.",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "d39e5ade-0275-4701-a885-af98f953a3ca"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "5",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 1
+                                                  }
+                                                },
+                                                "id": "7a2fa6fe-e2bd-465a-ab8b-ba78ed8be8cf"
+                                              },
+                                              {
+                                                "command": "EVENT_VARIABLE_MATH",
+                                                "args": {
+                                                  "vectorX": "8",
+                                                  "other": "val",
+                                                  "operation": "add",
+                                                  "value": 1,
+                                                  "clamp": true
+                                                },
+                                                "id": "ec4df0bc-199b-4490-a7ae-197d46e239c3"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "2",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 3
+                                                  }
+                                                },
+                                                "id": "b31fb541-ee40-4698-ac56-13985be420ba"
+                                              },
+                                              {
+                                                "command": "EVENT_PLAYER_SET_SPRITE",
+                                                "args": {
+                                                  "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                                                },
+                                                "id": "f4412299-3028-4dd8-a990-a4e5e65533e1"
+                                              },
+                                              {
+                                                "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                "args": {
+                                                  "type": "tone",
+                                                  "frequency": 1200,
+                                                  "duration": 0.08,
+                                                  "wait": false,
+                                                  "priority": "medium"
+                                                },
+                                                "id": "0df2bb70-27c2-4a22-abe1-664f93117911"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Lilac spots!\nDot, dot, dot.",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "6501b118-38cb-4514-a82e-cc4ccebb93b1"
+                                              }
+                                            ]
+                                          },
+                                          "id": "4b56e6d1-28f0-4fd5-a5c2-a901326888b2"
+                                        }
+                                      ]
+                                    },
+                                    "id": "12da5e05-ee8e-4027-aae0-10ffe42dc75a"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "7"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 2
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "4"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 0
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "4",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 1
+                                                  }
+                                                },
+                                                "id": "719a2052-c7d0-4706-a905-cb459125c13b"
+                                              },
+                                              {
+                                                "command": "EVENT_VARIABLE_MATH",
+                                                "args": {
+                                                  "vectorX": "8",
+                                                  "other": "val",
+                                                  "operation": "add",
+                                                  "value": 1,
+                                                  "clamp": true
+                                                },
+                                                "id": "cd16a47f-044b-4b38-a553-54727352c76c"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "2",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "45d0fb55-f309-4061-a8ba-118ed84891c9"
+                                              },
+                                              {
+                                                "command": "EVENT_PLAYER_SET_SPRITE",
+                                                "args": {
+                                                  "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                                                },
+                                                "id": "bfea4fde-d772-4a55-a0f9-c70d7fc0747c"
+                                              },
+                                              {
+                                                "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                "args": {
+                                                  "type": "tone",
+                                                  "frequency": 1200,
+                                                  "duration": 0.08,
+                                                  "wait": false,
+                                                  "priority": "medium"
+                                                },
+                                                "id": "900c7d4e-2093-4d5b-ae91-c3174041c127"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Honey crown!\nRoyal fluff.",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "4413c01a-51b1-4c0a-ab8a-0c43e046bb32"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_IF",
+                                                "args": {
+                                                  "condition": {
+                                                    "type": "eq",
+                                                    "valueA": {
+                                                      "type": "variable",
+                                                      "value": "5"
+                                                    },
+                                                    "valueB": {
+                                                      "type": "number",
+                                                      "value": 0
+                                                    }
+                                                  }
+                                                },
+                                                "children": {
+                                                  "true": [
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "5",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 1
+                                                        }
+                                                      },
+                                                      "id": "bafb26c4-13a4-401e-a9ca-90a6cd023a86"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_VARIABLE_MATH",
+                                                      "args": {
+                                                        "vectorX": "8",
+                                                        "other": "val",
+                                                        "operation": "add",
+                                                        "value": 1,
+                                                        "clamp": true
+                                                      },
+                                                      "id": "b5f82165-5a3b-4482-ab66-78fb2477543e"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "2",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 3
+                                                        }
+                                                      },
+                                                      "id": "fcc79325-0f0c-426b-affd-4433c0c4487c"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_PLAYER_SET_SPRITE",
+                                                      "args": {
+                                                        "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                                                      },
+                                                      "id": "c7084ba5-63b2-4653-a253-6d98fc72feae"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                      "args": {
+                                                        "type": "tone",
+                                                        "frequency": 1200,
+                                                        "duration": 0.08,
+                                                        "wait": false,
+                                                        "priority": "medium"
+                                                      },
+                                                      "id": "3a98265f-4a5e-4eac-ad63-0cce6352cb23"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_TEXT",
+                                                      "args": {
+                                                        "text": "Lilac spots!\nDot, dot, dot.",
+                                                        "position": "top",
+                                                        "speedIn": -3,
+                                                        "speedOut": -3
+                                                      },
+                                                      "id": "8e8e1344-1063-4476-a0eb-06ec0c72c819"
+                                                    }
+                                                  ],
+                                                  "false": [
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "3",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 1
+                                                        }
+                                                      },
+                                                      "id": "e6adaf7e-4507-4fe6-ad88-39ed2895cc06"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_VARIABLE_MATH",
+                                                      "args": {
+                                                        "vectorX": "8",
+                                                        "other": "val",
+                                                        "operation": "add",
+                                                        "value": 1,
+                                                        "clamp": true
+                                                      },
+                                                      "id": "8263b047-5c0b-4e1a-a7cf-39ac9f9076c5"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "2",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 1
+                                                        }
+                                                      },
+                                                      "id": "8c5b9ded-3e96-456d-aabb-ffaf84ce0caf"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_PLAYER_SET_SPRITE",
+                                                      "args": {
+                                                        "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                                                      },
+                                                      "id": "b4a0b41f-c70a-45bc-a007-2a8c73a8527e"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                      "args": {
+                                                        "type": "tone",
+                                                        "frequency": 1200,
+                                                        "duration": 0.08,
+                                                        "wait": false,
+                                                        "priority": "medium"
+                                                      },
+                                                      "id": "d387dc76-c5e0-4e16-a5ca-fdb28b235ccf"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_TEXT",
+                                                      "args": {
+                                                        "text": "Sakura bloom!\nPetal soft.",
+                                                        "position": "top",
+                                                        "speedIn": -3,
+                                                        "speedOut": -3
+                                                      },
+                                                      "id": "9ac58918-a705-4253-a19d-044c01aff1a6"
+                                                    }
+                                                  ]
+                                                },
+                                                "id": "b55d681d-85f0-4fe4-aef5-cebd2ad2ffb9"
+                                              }
+                                            ]
+                                          },
+                                          "id": "6bc00afb-12a6-429e-a709-472cb8ce42ee"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 0
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "5",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 1
+                                                  }
+                                                },
+                                                "id": "c187cc4f-bb59-4776-a622-931d7c80844a"
+                                              },
+                                              {
+                                                "command": "EVENT_VARIABLE_MATH",
+                                                "args": {
+                                                  "vectorX": "8",
+                                                  "other": "val",
+                                                  "operation": "add",
+                                                  "value": 1,
+                                                  "clamp": true
+                                                },
+                                                "id": "c61d2a17-07a3-495c-a503-f58cdcef7917"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "2",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 3
+                                                  }
+                                                },
+                                                "id": "ab9f5cb3-497e-4980-a4d6-202050aef1ae"
+                                              },
+                                              {
+                                                "command": "EVENT_PLAYER_SET_SPRITE",
+                                                "args": {
+                                                  "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                                                },
+                                                "id": "64c31e9e-6c2d-4a23-aa32-101bc23baa1e"
+                                              },
+                                              {
+                                                "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                "args": {
+                                                  "type": "tone",
+                                                  "frequency": 1200,
+                                                  "duration": 0.08,
+                                                  "wait": false,
+                                                  "priority": "medium"
+                                                },
+                                                "id": "d623e9db-78c8-4bdd-a424-4cd184c78589"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Lilac spots!\nDot, dot, dot.",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "806ad0da-c373-4f91-a70a-9534bb02a522"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_IF",
+                                                "args": {
+                                                  "condition": {
+                                                    "type": "eq",
+                                                    "valueA": {
+                                                      "type": "variable",
+                                                      "value": "3"
+                                                    },
+                                                    "valueB": {
+                                                      "type": "number",
+                                                      "value": 0
+                                                    }
+                                                  }
+                                                },
+                                                "children": {
+                                                  "true": [
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "3",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 1
+                                                        }
+                                                      },
+                                                      "id": "020b4073-5e75-41fc-af18-acfe57d731e2"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_VARIABLE_MATH",
+                                                      "args": {
+                                                        "vectorX": "8",
+                                                        "other": "val",
+                                                        "operation": "add",
+                                                        "value": 1,
+                                                        "clamp": true
+                                                      },
+                                                      "id": "671004ba-8c03-480c-a815-869edeb97002"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "2",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 1
+                                                        }
+                                                      },
+                                                      "id": "da3438ea-4c0f-4102-a219-283b297cf50c"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_PLAYER_SET_SPRITE",
+                                                      "args": {
+                                                        "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                                                      },
+                                                      "id": "52d28110-c4a7-4ee0-a1d1-77a1be8e910b"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                      "args": {
+                                                        "type": "tone",
+                                                        "frequency": 1200,
+                                                        "duration": 0.08,
+                                                        "wait": false,
+                                                        "priority": "medium"
+                                                      },
+                                                      "id": "ef74c6a8-9e14-4d4a-a7c6-9948359b2741"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_TEXT",
+                                                      "args": {
+                                                        "text": "Sakura bloom!\nPetal soft.",
+                                                        "position": "top",
+                                                        "speedIn": -3,
+                                                        "speedOut": -3
+                                                      },
+                                                      "id": "f1636873-1c89-4f50-afc0-433602fdb7f7"
+                                                    }
+                                                  ],
+                                                  "false": [
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "4",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 1
+                                                        }
+                                                      },
+                                                      "id": "a311e184-f9ec-4280-af24-b5d11f9876ff"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_VARIABLE_MATH",
+                                                      "args": {
+                                                        "vectorX": "8",
+                                                        "other": "val",
+                                                        "operation": "add",
+                                                        "value": 1,
+                                                        "clamp": true
+                                                      },
+                                                      "id": "8a3d7f88-a29a-476c-ac11-58a3fdbc1c9f"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SET_VALUE",
+                                                      "args": {
+                                                        "variable": "2",
+                                                        "value": {
+                                                          "type": "number",
+                                                          "value": 2
+                                                        }
+                                                      },
+                                                      "id": "54cfc9f9-4f6f-42af-a637-03001a27e382"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_PLAYER_SET_SPRITE",
+                                                      "args": {
+                                                        "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                                                      },
+                                                      "id": "7439a2ae-7af8-486b-a2c3-3253b968e631"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_SOUND_PLAY_EFFECT",
+                                                      "args": {
+                                                        "type": "tone",
+                                                        "frequency": 1200,
+                                                        "duration": 0.08,
+                                                        "wait": false,
+                                                        "priority": "medium"
+                                                      },
+                                                      "id": "24076a04-a049-4ff0-ab3c-3249d4bb78a4"
+                                                    },
+                                                    {
+                                                      "command": "EVENT_TEXT",
+                                                      "args": {
+                                                        "text": "Honey crown!\nRoyal fluff.",
+                                                        "position": "top",
+                                                        "speedIn": -3,
+                                                        "speedOut": -3
+                                                      },
+                                                      "id": "6f28c5f4-d100-4647-ad3c-9e413721468e"
+                                                    }
+                                                  ]
+                                                },
+                                                "id": "8d649011-9a25-4ef8-a361-d5a271f53ff2"
+                                              }
+                                            ]
+                                          },
+                                          "id": "8c020d5e-d842-4f2e-a260-f51e91f13e3c"
+                                        }
+                                      ]
+                                    },
+                                    "id": "f3db5350-f469-45a5-a6c8-2024c9c4d67c"
+                                  }
+                                ]
+                              },
+                              "id": "37c58c28-bbb4-4f37-a6b0-ca99074a4360"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "fde98e7c-fc25-48a6-aab2-dda5557c859b"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Fish: $00$ / 3\nFind more for\na capsule!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "88f70901-7909-4526-a88e-632fceeb145c"
+                      }
+                    ]
+                  },
+                  "id": "67641d38-bf52-46b0-a800-fa42602e2e01"
+                }
+              ]
+            },
+            "id": "e0a55551-5d61-426b-acec-6ab47fa29829"
+          }
+        ]
+      },
+      "id": "a15fcb58-dfaf-4623-a67e-cfe81a5c40c7"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "6",
+              "items": 5,
+              "cancelOnLastOption": true,
+              "cancelOnB": true,
+              "layout": "menu",
+              "option1": "Pouch",
+              "option2": "Outfit",
+              "option3": "Task",
+              "option4": "Help",
+              "option5": "Back"
+            },
+            "id": "d783ce25-fac8-4259-a937-496e97543785"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Fish: $00$\nOutfits: $08$/3\nSelect to roll.",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "f4e84e94-4959-4869-a09d-627f5cdb86c7"
+                },
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Blue  +1 fish\nPink  +2 fish\nGold  +3 fish",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "a3fa26e5-030b-4278-a9f7-c4c99edfe362"
+                }
+              ],
+              "false": []
+            },
+            "id": "51584a86-45ac-466a-a56b-f9b131421188"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 2
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_MENU",
+                  "args": {
+                    "variable": "11",
+                    "items": 5,
+                    "cancelOnLastOption": true,
+                    "cancelOnB": true,
+                    "layout": "menu",
+                    "option1": "Mochi",
+                    "option2": "Sakura",
+                    "option3": "Crown",
+                    "option4": "Spots",
+                    "option5": "Back"
+                  },
+                  "id": "087a90e6-c3aa-4293-abb6-5d6fef86a4bc"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "2",
+                          "value": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "3411a394-f787-4d3a-a152-af70f3ca7e4a"
+                      },
+                      {
+                        "command": "EVENT_PLAYER_SET_SPRITE",
+                        "args": {
+                          "spriteSheetId": "f7970886-a0dd-53b8-a149-69efee9c0127"
+                        },
+                        "id": "6fab4105-b9dc-4c95-a357-58e27540b11c"
+                      },
+                      {
+                        "command": "EVENT_SOUND_PLAY_EFFECT",
+                        "args": {
+                          "type": "tone",
+                          "frequency": 1200,
+                          "duration": 0.08,
+                          "wait": false,
+                          "priority": "medium"
+                        },
+                        "id": "84768aa2-966a-4c32-a20f-bb13a3f8be87"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "725b6b3d-394c-4e04-a85e-676652b26864"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "3"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "f2d7180c-7bd3-4523-a53c-ee077b4c7744"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                              },
+                              "id": "6b339381-1806-493d-a0e2-db0fc3df9474"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1200,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "37cecefe-85a4-4d5c-ae0c-5883d0b1f000"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "81a64b98-cb8d-4a76-a30b-137f567e039d"
+                            }
+                          ]
+                        },
+                        "id": "e999a2db-bd0b-42d0-afeb-4c5caed98286"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "8f8b56ae-791e-4581-a30f-b8a9f3011e29"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "4"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 2
+                                }
+                              },
+                              "id": "07639194-3612-40c2-ad84-070e582d5024"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                              },
+                              "id": "63d432b3-3981-4201-a446-054e48ca3de4"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1200,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "29886a15-fb16-4879-ad3d-6df482d97e0e"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "907129d5-2728-4a16-aa68-5a649705fe19"
+                            }
+                          ]
+                        },
+                        "id": "562f45fe-41b7-49bf-a96e-0a547bc7b3ae"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "e1132dc0-7dd3-470e-aca5-179dc2e55f33"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 4
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "5"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 3
+                                }
+                              },
+                              "id": "0c664352-b156-408b-a2fb-0a58b047a9c7"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                              },
+                              "id": "dc69c96a-56ad-492f-a11a-96f0e79ef6f6"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "tone",
+                                "frequency": 1200,
+                                "duration": 0.08,
+                                "wait": false,
+                                "priority": "medium"
+                              },
+                              "id": "277a4409-b5d7-466e-aca8-0d750d81f000"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "27422cd5-b6a1-481c-a1ba-85b15cff497f"
+                            }
+                          ]
+                        },
+                        "id": "0aa732c3-59b0-490c-a37d-635847a32049"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "d87e8fbc-8a91-4fe7-a981-5798d12794ed"
+                }
+              ],
+              "false": []
+            },
+            "id": "97c3dc85-80d3-400c-a8ca-0c610c70a864"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 3
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "1"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Climb the last\nice steps for\nthe Star Lamp.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "a58001f8-02d2-4185-ac44-a81efa762fee"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Take the\nStar Lamp to\nSora on right!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "a0daee05-a811-41a3-a898-958fe9d115b4"
+                      }
+                    ]
+                  },
+                  "id": "40c9df71-cfe4-4b1a-a0bd-691bb314c3e5"
+                }
+              ],
+              "false": []
+            },
+            "id": "e17663de-684f-43e5-a094-d85e74176e97"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 4
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "A jump or chat\nB run  Start bag\nSelect capsule",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "1a001e25-7e02-4a59-aaba-96393d47f209"
+                }
+              ],
+              "false": []
+            },
+            "id": "5a8efd33-9794-4daf-ad68-e775e9cf8c3d"
+          }
+        ]
+      },
+      "id": "9e3438fc-d4f4-4c86-a9d7-c45e9f93f8c4"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Lantern Lagoon\nSora needs the\nStar Lamp!",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "faf11ffe-8bde-40f0-aee8-91d1daf7fbb4"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "00256+016+0031+015+00a5+014+001d+014+009+014+0018+014+001f+014+004b+0f6+0021+0f6+00a+014+00b+015+00d+0f6+009+015+0013+0f6+00f+0f7+00e+0f14+0013+0fd+00f+0f7+00e+0f14+0013+0f115+"
+}

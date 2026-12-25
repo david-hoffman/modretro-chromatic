@@ -1,0 +1,76 @@
+{
+  "_resourceType": "actor",
+  "id": "d853d7b7-3938-4083-a1cb-410d276f0db2",
+  "_index": 13,
+  "symbol": "actor_peach_chest",
+  "prefabId": "",
+  "name": "Pearl Bell",
+  "coordinateType": "tiles",
+  "x": 41,
+  "y": 8,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "77913076-57b0-5879-81fa-d2905cd133ed",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 11,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "7268d6ac-3d65-45a0-a94a-012f31545e66"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "96813f0d-4c30-459f-a251-10a2744c4a5d"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "1",
+        "value": {
+          "type": "number",
+          "value": 1
+        }
+      },
+      "id": "aa56f981-70e8-48b5-a344-c091868ae45d"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 1450,
+        "duration": 0.19,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "5984e7e4-ed34-467c-ab80-b963cd3aa160"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Pearl Bell!\nGo right to\nBerry!",
+        "position": "bottom",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "152ba21c-70f4-45bc-a098-4d617d0c1b47"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

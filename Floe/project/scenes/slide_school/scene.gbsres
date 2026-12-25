@@ -1,0 +1,82 @@
+{
+  "_resourceType": "scene",
+  "id": "e99cc93f-f89a-586a-a2ad-5bbc1241902a",
+  "_index": 9,
+  "type": "TOPDOWN",
+  "name": "Slide school",
+  "symbol": "scene_slide_school",
+  "x": 224,
+  "y": 0,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "ac139d57-2802-54b6-b51e-b4c95b791403",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "ba3ed900-dc4d-5ebf-bdb7-b12b4ace2cab",
+    "ee4c007d-de10-5fde-a08c-5f3d87cc8f9a",
+    "30fc097c-965d-58fd-923e-de4077c1539c"
+  ],
+  "spritePaletteIds": [
+    "b6525d80-714a-5779-976f-fee308b71805",
+    "3f396ae9-f35e-549b-9811-034840d904fa"
+  ],
+  "autoFadeSpeed": null,
+  "script": [
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_PUSH_CONST 0\nVM_ACTOR_SET_HIDDEN -1, 1\nVM_POP 1",
+        "references": []
+      },
+      "id": "88469057-07f2-5315-a9ee-b26d683b05cf"
+    },
+    {
+      "command": "EVENT_FADE_IN",
+      "args": {
+        "speed": "1"
+      },
+      "id": "bbe3effe-5fc6-53fe-93b1-9f20e4f6b8ab"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_INPUT_WAIT 144",
+        "references": []
+      },
+      "id": "6f520bfc-16e7-54d4-a790-379fb6e806b1"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 780,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "b9d94cce-8f6f-51f5-a722-996254605940"
+    },
+    {
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "93d9775d-b1bc-537b-b7fd-d942a9e13579",
+        "direction": "down",
+        "fadeSpeed": "1",
+        "x": {
+          "type": "number",
+          "value": 1
+        },
+        "y": {
+          "type": "number",
+          "value": 16
+        }
+      },
+      "id": "72065eff-237a-5dd2-9988-2f43d0552118"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": ""
+}

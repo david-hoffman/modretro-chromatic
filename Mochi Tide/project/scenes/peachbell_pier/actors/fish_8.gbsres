@@ -1,0 +1,66 @@
+{
+  "_resourceType": "actor",
+  "id": "798a4148-8656-444c-a029-6c5747426a80",
+  "_index": 9,
+  "symbol": "actor_peach_fish_8",
+  "prefabId": "",
+  "name": "minnow +1",
+  "coordinateType": "tiles",
+  "x": 59,
+  "y": 14,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "d1d1eeaa-c222-5bf6-bdfe-c70d649bc96e",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "62155b7d-8d75-48cf-a1e3-654c042f8e61"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "31202638-ed55-4e5e-a3e4-2efdfea03033"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "0",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "f82a85c2-1381-4efa-a994-ae2bab282c41"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 940,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "7f52b74f-360d-4937-a3e5-57d6b3ea8bd3"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

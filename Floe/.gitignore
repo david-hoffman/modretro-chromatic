@@ -1,0 +1,5 @@
+/artifacts/
+/save-states/
+/build/web/
+__pycache__/
+.DS_Store

@@ -1,0 +1,129 @@
+{
+  "_resourceType": "sprite",
+  "id": "172704ab-44a8-5462-bf3e-5536ac6e9fce",
+  "name": "Coral trout",
+  "symbol": "sprite_coral_trout",
+  "states": [
+    {
+      "id": "5693e196-a779-50b1-bbda-1013b650af17",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "078c1386-1a7d-5621-940a-2cce80a8d17f",
+          "frames": [
+            {
+              "id": "dd372edd-b911-5044-b793-e2ce50745478",
+              "tiles": [
+                {
+                  "id": "e21a4716-34dd-5dec-9e59-66f5298526e3",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 1,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "eb954b72-964b-5a3d-bd9a-e9af44f0bd9e",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 1,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ab8e0a65-344d-51e4-ae74-be305db027ee",
+          "frames": [
+            {
+              "id": "18e11d3a-9c51-5c68-8017-419de603a7b9",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "4b900f3a-147e-5611-ab53-4a10dd154266",
+          "frames": [
+            {
+              "id": "412df7e0-bb51-5ca4-9f1c-ebaf075b8397",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "23f56e8e-c09d-5bba-84cb-151f47586a0d",
+          "frames": [
+            {
+              "id": "f6b628b1-a2a4-5672-8345-58d2a0e97f16",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "adf961cb-9979-5489-84ef-0955270fc501",
+          "frames": [
+            {
+              "id": "ee253b9e-b278-5049-8e92-cf572aacb026",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "97de8e94-96ef-5c1a-8f77-a91c7fe6d16d",
+          "frames": [
+            {
+              "id": "991e13ff-a01f-55c3-9db2-90fae308f25b",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a82703c5-253e-5927-8666-17268fdb0825",
+          "frames": [
+            {
+              "id": "a46fcb59-3faa-531a-8d66-8d1a92de211e",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "551aaa23-376e-5ddc-becc-cd17c0ec3724",
+          "frames": [
+            {
+              "id": "6f8ae64e-9231-513a-96ea-c1c9997be9ba",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 2,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 0,
+  "boundsY": -8,
+  "boundsWidth": 16,
+  "boundsHeight": 16,
+  "animSpeed": 15,
+  "filename": "trout.png",
+  "width": 16,
+  "height": 16,
+  "checksum": "cb5eccbc3623d5d53f674a30c47fdeac80ec7a40"
+}

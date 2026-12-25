@@ -1,0 +1,145 @@
+[
+  {
+    "assetPath": "assets/sprites/mochi.png",
+    "sourcePath": "art/objects/mochi.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/mochi.png.gbsres",
+      "sourceSha256": "28bbf14c43c33b76755c9e68dac9e63fe20c430db1c87d40f75d78dbfe4f3543",
+      "metadataSha256": "742093341461021899e1bf051a4ffba15fbaddad993a7222c9db7cf0f0f461b4"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/sakura.png",
+    "sourcePath": "art/objects/sakura.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/sakura.png.gbsres",
+      "sourceSha256": "01ee7c1e0334666e9df666d3b680064f54f5eb817b3abef236cedee54138b0cb",
+      "metadataSha256": "bf5e5a826f2568919a1981ee9ef394085f61d0adc54b593c733d4a0ac79f2da3"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/crown.png",
+    "sourcePath": "art/objects/crown.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/crown.png.gbsres",
+      "sourceSha256": "3529afa396a2f87dd80d4328dfff4272509d77abeb7c0b7303309a0f792a5827",
+      "metadataSha256": "848df097beb0325ab73f0dba6347555680087d364583bd749a22a4bb955022e4"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/spots.png",
+    "sourcePath": "art/objects/spots.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/spots.png.gbsres",
+      "sourceSha256": "c4784c99c08785e7d2edc8a079db204c07ce3a1a67b9381d807397f27f693efe",
+      "metadataSha256": "f59ef70abf8a853bac8dd736d9a42360b17e3b1ba38cfa43d93ab9a0bb1b3cfa"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/berry.png",
+    "sourcePath": "art/objects/berry.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/berry.png.gbsres",
+      "sourceSha256": "c694cbc5c3cf6e99b9c0664130fdc3f3b5845b001aba6ea06999cc8ed9d63198",
+      "metadataSha256": "254c5e02467749d43065fd6b29b21405610dfd7dd6a94c1f861cc3a7107dfbaf"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/mint.png",
+    "sourcePath": "art/objects/mint.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/mint.png.gbsres",
+      "sourceSha256": "593bb4b73fcb81803abb6d3376c6e12319f72c4ac3e8a5081bac425a90d6e389",
+      "metadataSha256": "ccac7d8cf17c718748f85f30570827880c2cb6897e15bfbf0442f39348077abf"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/pudding.png",
+    "sourcePath": "art/objects/pudding.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/pudding.png.gbsres",
+      "sourceSha256": "cea25a5554c52b8d2ce3d66bdd266268b483ad6235b5538eed31a8ba341059cc",
+      "metadataSha256": "216a2fcdbe3b9b15fd882b5b58631c26e5297f8da299b970cfdd1b97b01ba0a0"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/sora.png",
+    "sourcePath": "art/objects/sora.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/sora.png.gbsres",
+      "sourceSha256": "f3732216a6364c2a76ab99629a2b7512c5562b42c0130df89518fb96ef3ba4f4",
+      "metadataSha256": "3bc760ce15691d880e3bec65b219bb6061becc41ed26f05dbde2b8e05c1d1a4e"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/capsule.png",
+    "sourcePath": "art/objects/capsule.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/capsule.png.gbsres",
+      "sourceSha256": "9395495c5d1ddd54d8bfafc541ca2827895644c39e0a1dc5f514852995f13eb6",
+      "metadataSha256": "ed8314633ccaba5481769a7b6d9d661d63e1e8035bd6bbe2161afb1caf40807f"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/minnow.png",
+    "sourcePath": "art/objects/minnow.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/minnow.png.gbsres",
+      "sourceSha256": "7aed81c081e93c3f56f87c011602e284b6d75754791033b0fdcb942e815c394d",
+      "metadataSha256": "c564d61290012364454e2df60ae33dbc43bccaaffa26fa1d16ee3b8ca9bfef58"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/salmon.png",
+    "sourcePath": "art/objects/salmon.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/salmon.png.gbsres",
+      "sourceSha256": "2b76373660d7b7d1bf1e51aef7cd100d97f427155a0f8cfe59a4a9edd77fc359",
+      "metadataSha256": "104720b5b57149e83cfce34381f22a93f7a37ad72d3b454689342ccf6f16529c"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/starfish.png",
+    "sourcePath": "art/objects/starfish.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/starfish.png.gbsres",
+      "sourceSha256": "fd5716bc12e072b0946da619d0e10601c431559c7a8e1f24ab4d3aaf85126380",
+      "metadataSha256": "00b64624e3ef6f0026283b9f3c6ad2ed2d15d63894fc8d3f13894c066220cba3"
+    }
+  },
+  {
+    "assetPath": "assets/sprites/chest.png",
+    "sourcePath": "art/objects/chest.png",
+    "kind": "sprite",
+    "sprite": {
+      "profile": "native_metadata",
+      "metadataPath": "art/objects/chest.png.gbsres",
+      "sourceSha256": "cc8529afe4e8e60d4620f4637bfd91e86ff88825e73e6cb625ae9e777bdb251a",
+      "metadataSha256": "2eac0747eadf325d86d2c3f5f45fc587ca7bd94100381a01b2ad99df85318d5f"
+    }
+  }
+]

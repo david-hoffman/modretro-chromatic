@@ -1,0 +1,66 @@
+{
+  "_resourceType": "variables",
+  "variables": [
+    {
+      "id": "0",
+      "name": "Fish purse",
+      "symbol": "var_fish_purse"
+    },
+    {
+      "id": "1",
+      "name": "Treasure found",
+      "symbol": "var_treasure_found"
+    },
+    {
+      "id": "2",
+      "name": "Wearing",
+      "symbol": "var_wearing"
+    },
+    {
+      "id": "3",
+      "name": "Sakura unlocked",
+      "symbol": "var_sakura_unlocked"
+    },
+    {
+      "id": "4",
+      "name": "Crown unlocked",
+      "symbol": "var_crown_unlocked"
+    },
+    {
+      "id": "5",
+      "name": "Spots unlocked",
+      "symbol": "var_spots_unlocked"
+    },
+    {
+      "id": "6",
+      "name": "Menu choice",
+      "symbol": "var_menu_choice"
+    },
+    {
+      "id": "7",
+      "name": "Capsule roll",
+      "symbol": "var_capsule_roll"
+    },
+    {
+      "id": "8",
+      "name": "Outfits found",
+      "symbol": "var_outfits_found"
+    },
+    {
+      "id": "9",
+      "name": "Festival count",
+      "symbol": "var_festival_count"
+    },
+    {
+      "id": "10",
+      "name": "Help shown",
+      "symbol": "var_help_shown"
+    },
+    {
+      "id": "11",
+      "name": "Wardrobe choice",
+      "symbol": "var_wardrobe_choice"
+    }
+  ],
+  "constants": []
+}

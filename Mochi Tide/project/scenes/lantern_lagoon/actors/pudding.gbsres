@@ -1,0 +1,50 @@
+{
+  "_resourceType": "actor",
+  "id": "99d3fad0-6321-4350-ae1a-efb46e433424",
+  "_index": 15,
+  "symbol": "actor_luna_pudding",
+  "prefabId": "",
+  "name": "Pudding",
+  "coordinateType": "tiles",
+  "x": 5,
+  "y": 14,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "5822892e-925f-50c0-bfe4-5434f07acc51",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Pudding here!\nHold A to hop\nhigher.",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "74210cc4-8d1b-4cb4-aa1b-05cff8935c89"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Climb the last\nice steps for\nthe Star Lamp.",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "091e5bd5-1cc5-4054-adff-cda4e8ecf3ae"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

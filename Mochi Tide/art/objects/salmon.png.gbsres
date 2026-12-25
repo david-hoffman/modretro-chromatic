@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "157ff337-d1e6-4008-a848-438202a39fdd",
+  "name": "Salmon",
+  "symbol": "sprite_salmon",
+  "states": [
+    {
+      "id": "766cfbef-3019-4691-ad3f-34d1cad7d932",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "00284245-312e-406f-aab3-fde5367a6018",
+          "frames": [
+            {
+              "id": "048b6530-7be2-4581-a9c1-9fe2fb4b4b03",
+              "tiles": [
+                {
+                  "id": "816f630b-1494-42c6-ae52-a549934ef26c",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "caa65aba-5178-4e35-ac5c-f38725a925e0",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "1b338dfb-71b3-4614-a182-cc3eed13fcbc",
+              "tiles": [
+                {
+                  "id": "7e32d5f6-162e-483a-a7ad-4a88ca99eac0",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "adb37d28-5aa0-40e1-a2f9-69fb5219d1c4",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 5,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ff8402bf-293d-4a2b-aa66-0533aba770b6",
+          "frames": [
+            {
+              "id": "30b110be-3c52-4784-ae2c-fae5dcf56802",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "2784da0c-f831-4665-ab50-39d7bc178072",
+          "frames": [
+            {
+              "id": "d484eeef-b26b-4ecf-a3f4-c4d6b686bb0f",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "61930832-6cd5-4576-a771-87dd569c5a21",
+          "frames": [
+            {
+              "id": "c81ebd29-7c46-4982-af23-02d7833298b4",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "ab30f6ab-0849-4d2a-a6b3-c667d30839dc",
+          "frames": [
+            {
+              "id": "095bd4c5-65bf-4f98-aa74-9f55eb508c0f",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "57448543-c8b1-4459-a786-c9f8556d5e7d",
+          "frames": [
+            {
+              "id": "e850088b-680f-4e9b-a46e-a09a55cabe30",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "eb62723a-63d2-49ed-a8d9-3b643909914f",
+          "frames": [
+            {
+              "id": "76615933-b565-4a38-a233-1a3579437385",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "0f7526cc-0e4c-4133-ae71-f656dcee5550",
+          "frames": [
+            {
+              "id": "741edfbe-a8c1-487b-a598-02a40684c378",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 15,
+  "filename": "salmon.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "af5fb89d25160b9fd2c17f915105bcddc73a3309"
+}

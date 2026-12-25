@@ -1,0 +1,108 @@
+{
+  "_resourceType": "trigger",
+  "id": "a1173e9d-1547-4b1a-a5ec-5d26dca4770f",
+  "_index": 0,
+  "symbol": "trigger_luna_arrival",
+  "prefabId": "",
+  "name": "Meet Sora",
+  "x": 83,
+  "y": 10,
+  "width": 5,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "1"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SOUND_PLAY_EFFECT",
+            "args": {
+              "type": "tone",
+              "frequency": 1100,
+              "duration": 0.2,
+              "wait": false,
+              "priority": "medium"
+            },
+            "id": "449b1431-722d-4def-a1da-bcbff442d858"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Sora: My lamp!\nLook up, Mochi!\nMake a wish!",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "663352b4-53a6-48d8-a461-9a7071f130bc"
+          },
+          {
+            "command": "EVENT_VARIABLE_MATH",
+            "args": {
+              "vectorX": "9",
+              "other": "val",
+              "operation": "add",
+              "value": 1,
+              "clamp": true
+            },
+            "id": "359a4b04-a794-455d-ad33-b9941ebd6174"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "fbfcbf68-495e-59ad-a328-5fca2b10e983",
+              "x": {
+                "type": "number",
+                "value": 2
+              },
+              "y": {
+                "type": "number",
+                "value": 14
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "534418b9-2d65-489d-a5d8-2df1df79e240"
+          }
+        ],
+        "false": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "I am Sora!\nPlease find my\nStar Lamp.",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "dab796ce-f0c4-4ff1-a164-cd37a7190cdc"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Climb the last\nice steps for\nthe Star Lamp.",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "5bd3c4f9-8287-44ee-a396-bd195157aecf"
+          }
+        ]
+      },
+      "id": "c8b73009-ddca-48c8-ac14-539e65e70597"
+    }
+  ],
+  "leaveScript": []
+}

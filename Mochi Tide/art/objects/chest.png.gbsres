@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "1cbc9caf-3c2d-4052-ac3e-024d25689659",
+  "name": "Chest",
+  "symbol": "sprite_chest",
+  "states": [
+    {
+      "id": "af005313-6236-46ae-a86d-0080f78c5daa",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "cc89beea-a5ae-4e87-a722-d93d698015eb",
+          "frames": [
+            {
+              "id": "5da661c9-a13a-4e9e-a17f-a35546c820a0",
+              "tiles": [
+                {
+                  "id": "b676127f-a231-404d-aa8c-847e9a66527f",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "16650b78-80d4-4e4e-a0f1-6084f977a7da",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "41c94712-32d3-4b4c-a62d-00d7ff53c6d0",
+              "tiles": [
+                {
+                  "id": "845de872-3d74-4f67-a463-5e409cd54cab",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "8491943d-94f2-4b4e-aee5-f3e704f34b0a",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b489097a-ca6c-4b1d-aa31-be7d251eca1d",
+          "frames": [
+            {
+              "id": "50219b6e-c17f-456f-ab15-f58644d5d0e2",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "4044a63e-6b93-4618-ae0d-b81d2f64712d",
+          "frames": [
+            {
+              "id": "3d9ea2f2-fc4f-4f46-ad8e-0ecf1196e652",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "87fc417f-5a3a-45c3-a4e2-f8069a80eb9d",
+          "frames": [
+            {
+              "id": "d1665520-9d33-484f-a371-b8f13d2c8446",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "e16ea578-de26-426d-a74f-e17487d339b9",
+          "frames": [
+            {
+              "id": "898000b8-46dd-4b57-af86-8dd392e229ea",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "6cfea314-4073-4cec-af65-91f877709867",
+          "frames": [
+            {
+              "id": "c4c130c8-6a83-40c1-a4c6-1c51e14a33b2",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8975f516-5f45-4b1e-a44a-bf971bb50841",
+          "frames": [
+            {
+              "id": "25ec5fc8-4d6f-4cb2-a92a-913ed90d3eeb",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8d34a0c0-70c7-4a40-a0ff-b0e8cd2627d0",
+          "frames": [
+            {
+              "id": "3a056da7-ccbc-4b7a-acc3-1cae877cae88",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 15,
+  "filename": "chest.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "398ae3d25659c52d6c41811e05fc25d5e9808c57"
+}

@@ -1,0 +1,86 @@
+{
+  "_resourceType": "scene",
+  "id": "2c2f599b-e93a-5383-af3a-91ffeb454bd7",
+  "_index": 10,
+  "type": "TOPDOWN",
+  "name": "Home",
+  "symbol": "scene_home",
+  "x": 0,
+  "y": 648,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "17c691af-232c-5fbe-a0d0-550c156fea07",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "3a837560-0f9e-52c4-823d-4df4e89ad183",
+    "799e1831-285b-5c26-b3b3-d23004161765",
+    "7287aaa5-1fcc-50b8-bb69-eee3f5fce06e",
+    "5eba246a-affd-5041-9e83-38fd8ae955db",
+    "1dfd068e-187a-57ec-9530-45524da8ee90",
+    "61d3bac5-1360-56b5-b76d-4542c31f8f0d",
+    "e02c6761-7a9c-5c5f-a6ec-36df80d62b36"
+  ],
+  "spritePaletteIds": [
+    "b6525d80-714a-5779-976f-fee308b71805",
+    "3f396ae9-f35e-549b-9811-034840d904fa"
+  ],
+  "autoFadeSpeed": null,
+  "script": [
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_PUSH_CONST 0\nVM_ACTOR_SET_HIDDEN -1, 1\nVM_POP 1",
+        "references": []
+      },
+      "id": "e7fb03ec-af19-5bac-8fe3-0a98aa907093"
+    },
+    {
+      "command": "EVENT_FADE_IN",
+      "args": {
+        "speed": "1"
+      },
+      "id": "af2438b2-5935-52e2-896b-8a9ce15f2bc6"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_INPUT_WAIT 144",
+        "references": []
+      },
+      "id": "16b2d064-f343-5baa-9a0a-ffccd2c6141d"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 780,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "3e9f8a88-db4f-50f8-85eb-0fe2bd01831d"
+    },
+    {
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "93d9775d-b1bc-537b-b7fd-d942a9e13579",
+        "direction": "down",
+        "fadeSpeed": "1",
+        "x": {
+          "type": "number",
+          "value": 1
+        },
+        "y": {
+          "type": "number",
+          "value": 16
+        }
+      },
+      "id": "24d6482e-c0cc-54be-a1b3-fadea72b2696"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": ""
+}

@@ -1,0 +1,86 @@
+{
+  "_resourceType": "scene",
+  "id": "12f07015-0a42-504a-8d39-3f689e13ad3a",
+  "_index": 0,
+  "type": "TOPDOWN",
+  "name": "Floe",
+  "symbol": "scene_start",
+  "x": 0,
+  "y": 0,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "c6d2b76f-03f3-5cb9-9cc1-c731118929d3",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "3a837560-0f9e-52c4-823d-4df4e89ad183",
+    "799e1831-285b-5c26-b3b3-d23004161765",
+    "7287aaa5-1fcc-50b8-bb69-eee3f5fce06e",
+    "5eba246a-affd-5041-9e83-38fd8ae955db",
+    "1dfd068e-187a-57ec-9530-45524da8ee90",
+    "61d3bac5-1360-56b5-b76d-4542c31f8f0d",
+    "e02c6761-7a9c-5c5f-a6ec-36df80d62b36"
+  ],
+  "spritePaletteIds": [
+    "b6525d80-714a-5779-976f-fee308b71805",
+    "3f396ae9-f35e-549b-9811-034840d904fa"
+  ],
+  "autoFadeSpeed": null,
+  "script": [
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_PUSH_CONST 0\nVM_ACTOR_SET_HIDDEN -1, 1\nVM_POP 1",
+        "references": []
+      },
+      "id": "9cb1d97e-4e02-5cb2-a264-57822c23f50f"
+    },
+    {
+      "command": "EVENT_FADE_IN",
+      "args": {
+        "speed": "1"
+      },
+      "id": "2d753049-54d5-5d39-b720-e98137a548df"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_INPUT_WAIT 144",
+        "references": []
+      },
+      "id": "8db132c5-c193-58dc-9dde-8a6388e1cdf8"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 780,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "1b283898-7177-555c-92ed-0e926afc070f"
+    },
+    {
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "e99cc93f-f89a-586a-a2ad-5bbc1241902a",
+        "direction": "down",
+        "fadeSpeed": "1",
+        "x": {
+          "type": "number",
+          "value": 1
+        },
+        "y": {
+          "type": "number",
+          "value": 16
+        }
+      },
+      "id": "785ea957-4a58-5315-95c0-cac01b2088b0"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f51+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f2+0012+0f15+"
+}

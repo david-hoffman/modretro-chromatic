@@ -1,0 +1,76 @@
+{
+  "_resourceType": "scene",
+  "id": "12f07015-0a42-504a-8d39-3f689e13ad3a",
+  "_index": 0,
+  "type": "LOGO",
+  "name": "Mochi Tide",
+  "symbol": "scene_start",
+  "x": 0,
+  "y": 0,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "0bb443d3-919b-5353-bb52-71b0bc9aa6ef",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "64ae256a-d0e7-536f-82fa-eefbe1b4767b",
+    "6752bd8d-7735-5456-bf2b-6e3bd3ce501e",
+    "0caafa99-feb0-551c-96f2-1cdd7731c617",
+    "36d20560-fca5-5bdd-b061-ce43ab8e977f",
+    "e3743c03-8a67-503b-8cc2-bff60128ab07",
+    "f8394ba3-2fa9-5865-9389-53a00906779e",
+    "5e5f9590-77d4-50cd-ac2f-f0a6d2e8e102",
+    "default-ui"
+  ],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "command": "EVENT_AWAIT_INPUT",
+      "args": {
+        "input": [
+          "start",
+          "a"
+        ]
+      },
+      "id": "8f1e8711-f9c8-4bf9-afa4-912313caf186"
+    },
+    {
+      "command": "EVENT_RNG_SEED",
+      "args": {},
+      "id": "11791a78-71dc-4dc4-aab7-78066e509867"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 880,
+        "duration": 0.08,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "c6540324-9bc7-43b0-a832-ec16a1893529"
+    },
+    {
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "c6f3a3fd-9b43-5cdf-8849-36edbb9fa4a1",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 14
+        },
+        "direction": "right",
+        "fadeSpeed": 2
+      },
+      "id": "cc656088-e6df-40a9-a6ba-4950a805654c"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "00168+"
+}

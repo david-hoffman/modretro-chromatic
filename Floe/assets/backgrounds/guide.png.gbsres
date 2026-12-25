@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "ac139d57-2802-54b6-b51e-b4c95b791403",
+  "name": "How to slide",
+  "symbol": "bg_how_to_slide",
+  "tileColors": "008d+012+0012+012+0026+022+0012+022+0089+",
+  "filename": "guide.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

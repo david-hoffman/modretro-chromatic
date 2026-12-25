@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "2464d9eb-9fd2-4a5b-a5c8-baf899af8a33",
+  "name": "Minnow",
+  "symbol": "sprite_minnow",
+  "states": [
+    {
+      "id": "16c4a43b-870b-4a50-a3a0-a1b24dc768c8",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "64857c20-8024-4f65-a972-a246ba1db9bc",
+          "frames": [
+            {
+              "id": "dd472b1c-73a2-4a1e-a8ac-5f9336a5bcd4",
+              "tiles": [
+                {
+                  "id": "3018cda7-cf91-493b-acfa-622b4441b990",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 6,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "f3b6a8b2-17da-46e4-a358-50dea791b91b",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 6,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "e2abf802-fb9c-487b-a69a-0122d55e95ed",
+              "tiles": [
+                {
+                  "id": "1fee34cd-9ae6-4a56-afa4-491af3ad332c",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 6,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "6586aee6-3b92-4c24-a4b1-ba6bc8d810ac",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 6,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "56a5d964-c71d-422b-a34e-05f015e5f06f",
+          "frames": [
+            {
+              "id": "48eabf06-db2a-4f92-aa8a-0833de79ee67",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "ea3abdf8-868e-47ba-a8f5-4e36a9fd6ec1",
+          "frames": [
+            {
+              "id": "40cd0adc-8644-4de1-a535-125a3abd05f1",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "0d1803ed-6e66-4c85-a01c-05ee37cdf9c2",
+          "frames": [
+            {
+              "id": "0728b9a6-7311-4a9d-a9b7-a9ee2647d3ea",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "f86cfb8f-8605-4a25-a7c0-d9b205975504",
+          "frames": [
+            {
+              "id": "195cdfcb-8114-4f56-a64a-d3d1d6d61aaf",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "b6594a27-eeaf-40f7-a118-ef63ca7832f8",
+          "frames": [
+            {
+              "id": "4a457a79-7e49-4d80-a2af-9b8e33caacba",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "49693870-fdaf-4c36-a6d5-72688a616fb8",
+          "frames": [
+            {
+              "id": "c3ada26a-41ab-451e-a0c5-61de462a038e",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "9144fa21-e8fb-401f-a493-01a18780c54a",
+          "frames": [
+            {
+              "id": "56068fa0-ceaf-4d4e-a747-8e2ebce45372",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 15,
+  "filename": "minnow.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "d816b274841c1692db186701db3586f4f7559fee"
+}

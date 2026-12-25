@@ -1,0 +1,121 @@
+{
+  "_resourceType": "actor",
+  "id": "1b7c5145-8b81-4645-adef-08a63bdea0ed",
+  "_index": 15,
+  "symbol": "actor_peach_berry",
+  "prefabId": "",
+  "name": "Berry",
+  "coordinateType": "tiles",
+  "x": 76,
+  "y": 12,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "a3976569-0ef5-5e17-8ab0-19bfcce11350",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "1"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SOUND_PLAY_EFFECT",
+            "args": {
+              "type": "tone",
+              "frequency": 1100,
+              "duration": 0.2,
+              "wait": false,
+              "priority": "medium"
+            },
+            "id": "4a2f4c6f-5198-40aa-a7f8-28064d33d44e"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Berry: My bell!\nDing, ding!\nLast ferry!",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "88fc0943-61fa-42b5-ac65-4059d92ef318"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Hop aboard for\nthe lantern\nfestival!",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "40f279bb-7f90-484e-a9d6-1f3a880fcfd2"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
+              "x": {
+                "type": "number",
+                "value": 2
+              },
+              "y": {
+                "type": "number",
+                "value": 14
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "fb12ba74-d5cd-4fe7-ac6d-b19533a241a4"
+          }
+        ],
+        "false": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "I am Berry!\nPlease find my\nPearl Bell.",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "c8b4b6ce-3ede-4238-a43c-8743409b2e5e"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Find the bell\nin the chest\nabove the pier.",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "6deabb51-4275-430c-a8e2-fbed89c6b074"
+          }
+        ]
+      },
+      "id": "db86d8e5-cf8e-4658-ab99-424724185b16"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

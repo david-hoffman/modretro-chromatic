@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "f467239f-9432-56e5-a989-933ed7fabd8a",
+  "name": "Drift",
+  "symbol": "bg_drift",
+  "tileColors": "0228+0115+00c+042+004+012+00c+042+004+012+0012+012+0012+012+004+034+00a+012+004+034+00a+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+00e+032+002+012+00e+032+002+0115+",
+  "filename": "ice1.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

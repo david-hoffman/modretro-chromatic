@@ -1,0 +1,7 @@
+# Local play and editor state
+/save-states/
+/captures/
+/artifacts/
+.DS_Store
+*.gbsproj.bak
+*.gbsres.bak

@@ -1,0 +1,111 @@
+{
+  "_resourceType": "scene",
+  "id": "f0ba64ed-3cfe-545e-b160-f4715b9ad7b0",
+  "_index": 3,
+  "type": "TOPDOWN",
+  "name": "03 SHELF",
+  "symbol": "scene_03_shelf",
+  "x": 448,
+  "y": 216,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "0fb5520e-907e-5b47-9966-78e21225b11f",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "201bfaf9-1f0d-5fab-95d4-4ca360120b80",
+    "6c4ca014-4099-5697-8ce8-bf929b6e7515",
+    "ba3ed900-dc4d-5ebf-bdb7-b12b4ace2cab",
+    "8c5980be-c646-5ad8-872e-39ff2da29f98",
+    "902ba102-c386-5634-b974-c2943d85e541"
+  ],
+  "spritePaletteIds": [
+    "b6525d80-714a-5779-976f-fee308b71805",
+    "3f396ae9-f35e-549b-9811-034840d904fa"
+  ],
+  "autoFadeSpeed": null,
+  "script": [
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_RESERVE 26\nVM_SET_CONST -6, -1\nVM_SET_CONST -10, 0\nVM_SET_CONST -7, 0\nVM_ACTOR_SET_HIDDEN -10, 0\nVM_ACTOR_SET_MOVE_SPEED -10, 96\nVM_ACTOR_SET_ANIM_TICK -10, 5\n800$:\nVM_SET_CONST -1, 16\nVM_SET_CONST -4, 0\nVM_SET_CONST -11, 0\nVM_SET_CONST -12, 0\nVM_SET_CONST -13, 0\nVM_SET_CONST -14, 0\nVM_SET_CONST -15, 0\nVM_SET_CONST -16, 0\nVM_SET_CONST -17, 0\nVM_SET_CONST -18, 0\nVM_SET_CONST -19, 0\nVM_SET_CONST -20, 0\nVM_SET_CONST -21, 0\nVM_SET_CONST -22, 0\nVM_SET_CONST -23, 0\nVM_SET_CONST -24, 0\nVM_SET_CONST -25, 0\nVM_SET_CONST -26, 0\nVM_JUMP 820$\n810$:\nVM_IF_CONST .EQ, -11, 0, 830$, 0\nVM_RPN\n.R_REF -11\n.R_INT16 255\n.R_OPERATOR .B_AND\n.R_INT16 1\n.R_OPERATOR .SUB\n.R_REF_SET -1\n.R_STOP\nVM_RPN\n.R_REF -11\n.R_INT16 8\n.R_OPERATOR .SHR\n.R_REF_SET -4\n.R_STOP\nVM_SET -11, -12\nVM_SET -12, -13\nVM_SET -13, -14\nVM_SET -14, -15\nVM_SET -15, -16\nVM_SET -16, -17\nVM_SET -17, -18\nVM_SET -18, -19\nVM_SET -19, -20\nVM_SET -20, -21\nVM_SET -21, -22\nVM_SET -22, -23\nVM_SET -23, -24\nVM_SET -24, -25\nVM_SET -25, -26\nVM_SET_CONST -26, 0\n820$:\nVM_RPN\n.R_REF -1\n.R_INT16 15\n.R_OPERATOR .B_AND\n.R_INT16 512\n.R_OPERATOR .MUL\n.R_INT16 256\n.R_OPERATOR .ADD\n.R_REF_SET -9\n.R_STOP\nVM_RPN\n.R_REF -1\n.R_INT16 16\n.R_OPERATOR .DIV\n.R_INT16 512\n.R_OPERATOR .MUL\n.R_INT16 1024\n.R_OPERATOR .ADD\n.R_REF_SET -8\n.R_STOP\nVM_ACTOR_SET_POS -10\nVM_ACTOR_SET_DIR -10, .DIR_DOWN\nVM_RPN\n.R_REF -4\n.R_INT16 1\n.R_OPERATOR .B_AND\n.R_REF_SET -5\n.R_STOP\nVM_SET_CONST -3, 1\nVM_ACTOR_SET_HIDDEN -3, 0\nVM_IF_CONST .EQ, -5, 0, 821$, 0\nVM_ACTOR_SET_HIDDEN -3, 1\n821$:\nVM_RPN\n.R_REF -4\n.R_INT16 2\n.R_OPERATOR .B_AND\n.R_REF_SET -5\n.R_STOP\nVM_SET_CONST -3, 2\nVM_ACTOR_SET_HIDDEN -3, 0\nVM_IF_CONST .EQ, -5, 0, 822$, 0\nVM_ACTOR_SET_HIDDEN -3, 1\n822$:\nVM_IF_CONST .NE, -6, -1, 830$, 0\nVM_SET_CONST -6, 0",
+        "references": []
+      },
+      "id": "893069df-ce96-5dc7-9007-bcdd6b7ef6b5"
+    },
+    {
+      "command": "EVENT_FADE_IN",
+      "args": {
+        "speed": "1"
+      },
+      "id": "5e3633af-1fa6-5595-9141-072fb6a9e201"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "830$:\nVM_IDLE\nVM_INPUT_GET -3, .JOY0\nVM_IF_CONST .NE, -3, 0, 830$, 0\n840$:\nVM_IDLE\nVM_INPUT_GET -3, .JOY0\nVM_SWITCH -3, 6, 0\n.CASE 1, 841$\n.CASE 2, 842$\n.CASE 4, 843$\n.CASE 8, 844$\n.CASE 16, 810$\n.CASE 32, 800$\nVM_JUMP 840$\n841$:\nVM_SET_CONST -2, 1\nVM_JUMP 845$\n842$:\nVM_SET_CONST -2, -1\nVM_JUMP 845$\n843$:\nVM_SET_CONST -2, -16\nVM_JUMP 845$\n844$:\nVM_SET_CONST -2, 16\nVM_JUMP 845$\n845$:\nVM_SET_CONST -6, 0\n850$:\nVM_RPN\n.R_REF -1\n.R_REF -2\n.R_OPERATOR .ADD\n.R_REF_SET -5\n.R_STOP\nVM_IF_CONST .LT, -5, 0, 880$, 0\nVM_IF_CONST .GT, -5, 104, 880$, 0\nVM_RPN\n.R_REF -5\n.R_INT16 15\n.R_OPERATOR .B_AND\n.R_REF_SET -3\n.R_STOP\nVM_IF_CONST .GT, -3, 8, 880$, 0\nVM_SWITCH -5, 9, 0\n.CASE 7, 880$\n.CASE 18, 880$\n.CASE 19, 880$\n.CASE 51, 880$\n.CASE 52, 880$\n.CASE 53, 880$\n.CASE 85, 880$\n.CASE 86, 880$\n.CASE 97, 880$\nVM_IF_CONST .NE, -6, 0, 851$, 0\nVM_SET -26, -25\nVM_SET -25, -24\nVM_SET -24, -23\nVM_SET -23, -22\nVM_SET -22, -21\nVM_SET -21, -20\nVM_SET -20, -19\nVM_SET -19, -18\nVM_SET -18, -17\nVM_SET -17, -16\nVM_SET -16, -15\nVM_SET -15, -14\nVM_SET -14, -13\nVM_SET -13, -12\nVM_SET -12, -11\nVM_RPN\n.R_REF -4\n.R_INT16 8\n.R_OPERATOR .SHL\n.R_REF -1\n.R_OPERATOR .ADD\n.R_INT16 1\n.R_OPERATOR .ADD\n.R_REF_SET -11\n.R_STOP\nVM_SET_CONST -6, 1\n851$:\nVM_SET -1, -5\nVM_RPN\n.R_REF -1\n.R_INT16 15\n.R_OPERATOR .B_AND\n.R_INT16 512\n.R_OPERATOR .MUL\n.R_INT16 256\n.R_OPERATOR .ADD\n.R_REF_SET -9\n.R_STOP\nVM_RPN\n.R_REF -1\n.R_INT16 16\n.R_OPERATOR .DIV\n.R_INT16 512\n.R_OPERATOR .MUL\n.R_INT16 1024\n.R_OPERATOR .ADD\n.R_REF_SET -8\n.R_STOP\nVM_ACTOR_MOVE_TO -10\nVM_SWITCH -1, 2, 0\n.CASE 6, 860$\n.CASE 65, 861$\nVM_JUMP 850$\n860$:\nVM_RPN\n.R_REF -4\n.R_INT16 1\n.R_OPERATOR .B_AND\n.R_REF_SET -5\n.R_STOP\nVM_IF_CONST .NE, -5, 0, 850$, 0\nVM_RPN\n.R_REF -4\n.R_INT16 1\n.R_OPERATOR .B_OR\n.R_REF_SET -4\n.R_STOP\nVM_SET_CONST -3, 1\nVM_ACTOR_SET_HIDDEN -3, 1\nVM_JUMP 870$\n861$:\nVM_RPN\n.R_REF -4\n.R_INT16 2\n.R_OPERATOR .B_AND\n.R_REF_SET -5\n.R_STOP\nVM_IF_CONST .NE, -5, 0, 850$, 0\nVM_RPN\n.R_REF -4\n.R_INT16 2\n.R_OPERATOR .B_OR\n.R_REF_SET -4\n.R_STOP\nVM_SET_CONST -3, 2\nVM_ACTOR_SET_HIDDEN -3, 1\nVM_JUMP 870$\n870$:",
+        "references": []
+      },
+      "id": "eda9b181-8318-5431-9ba8-c7c1a73ade19"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 1180,
+        "duration": 0.065,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "a53fdb96-107a-5fe2-8054-e26100e02f10"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_JUMP 850$\n880$:\nVM_IF_CONST .NE, -1, 96, 840$, 0\nVM_IF_CONST .NE, -4, 3, 840$, 0\nVM_ACTOR_SET_DIR -10, .DIR_DOWN\nVM_POP 26",
+        "references": []
+      },
+      "id": "efbade35-4c88-5553-998d-51ca2a05a240"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "tone",
+        "frequency": 860,
+        "duration": 0.14,
+        "wait": false,
+        "priority": "medium"
+      },
+      "id": "b20d6145-0289-5a6c-a23f-2849ed52967d"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE\nVM_IDLE",
+        "references": []
+      },
+      "id": "c75e6926-748f-505b-9599-c4cdd5629bcb"
+    },
+    {
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "9c4b6b07-42f4-5bee-9812-ad14816afbc2",
+        "direction": "down",
+        "fadeSpeed": "1",
+        "x": {
+          "type": "number",
+          "value": 1
+        },
+        "y": {
+          "type": "number",
+          "value": 16
+        }
+      },
+      "id": "4e296622-4f8d-5be2-9d3e-8dea8e9bc67b"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f3d+00e+0f2+002+0f2+00e+0f2+002+0f2+004+0f4+00a+0f2+004+0f4+00a+0f2+0012+0f2+0012+0f2+006+0f6+006+0f2+006+0f6+006+0f2+0012+0f2+0012+0f2+00a+0f4+004+0f2+00a+0f4+004+0f2+002+0f2+00e+0f2+002+0f2+00e+0f15+"
+}

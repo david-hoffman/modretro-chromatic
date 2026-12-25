@@ -1,0 +1,160 @@
+{
+  "_resourceType": "sprite",
+  "id": "3188bd76-6a87-4ae5-af0f-d33768a0ca72",
+  "name": "Starfish",
+  "symbol": "sprite_starfish",
+  "states": [
+    {
+      "id": "6030b41d-8e0c-4763-adec-ba340e4fb856",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "bffd13ab-9634-4f94-a4cb-efe7851d0773",
+          "frames": [
+            {
+              "id": "4f42aeb1-87d1-403d-afab-4a5d006f9205",
+              "tiles": [
+                {
+                  "id": "f4e03f93-ea1a-4fdc-afca-fedcda54f091",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "669f29ba-fa7b-45b6-a4ab-5fca2ae7344c",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 8,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            },
+            {
+              "id": "c37350e1-0b35-4af8-a415-d2486f52e998",
+              "tiles": [
+                {
+                  "id": "8f902851-7850-42db-ac53-993f946ce88a",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 16,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "19afeb0a-0e41-4a44-a2df-4c0a8bfcf2e4",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 24,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "495d6d74-2e38-4f35-a8ac-c549cda332de",
+          "frames": [
+            {
+              "id": "4814f01b-fcd1-48b8-a3c5-998547e10abd",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "40417512-c262-4b27-a060-a3f39fee14d8",
+          "frames": [
+            {
+              "id": "48711e39-50cc-4ad7-af70-6c5a1b031308",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "e5e915b5-8a79-41ec-a6db-7e580971fc52",
+          "frames": [
+            {
+              "id": "63a33925-a6c2-4f42-a020-9c3ca2dd1ac8",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "902e3b69-6589-45c8-ac9f-a825b8af25a0",
+          "frames": [
+            {
+              "id": "1fa2de16-867b-4eca-a850-8cfa9e07db84",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "eb6ad221-5a8b-40f0-ab7a-1f3e0c0d0f95",
+          "frames": [
+            {
+              "id": "26dfd9f6-36d0-4f44-a59d-4e6211fbf69e",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "9b3f70ce-3335-4b50-a435-c0adf705742e",
+          "frames": [
+            {
+              "id": "7d0d6be1-9451-4b7e-ac41-8ef6c8fd95f7",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "df2d96c0-8803-42ec-a448-c18640641a6f",
+          "frames": [
+            {
+              "id": "7f3b3be9-ca59-40a1-ad59-b59005735079",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 4,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 15,
+  "filename": "starfish.png",
+  "width": 32,
+  "height": 16,
+  "checksum": "0c32801258d572995f5fc59257917d2eea988e9f"
+}

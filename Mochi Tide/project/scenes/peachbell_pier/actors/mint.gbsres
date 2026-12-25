@@ -1,0 +1,50 @@
+{
+  "_resourceType": "actor",
+  "id": "c5db483b-7c44-4202-a1b5-73681f61c38c",
+  "_index": 14,
+  "symbol": "actor_peach_mint",
+  "prefabId": "",
+  "name": "Mint",
+  "coordinateType": "tiles",
+  "x": 6,
+  "y": 14,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "05bffa9f-91bf-5a21-901e-1ac4c65e54c0",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Hi, I am Mint!\nBerry lost her\nPearl Bell.",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "cb6f3a27-ac31-4a14-a678-154e72cdb152"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Find the bell\nin the chest\nabove the pier.",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "ec270dd2-f58e-4262-aa9d-21c25b5096fb"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

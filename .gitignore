@@ -1,0 +1,31 @@
+# Local editor files, credentials and dependency caches
+.DS_Store
+._*
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.swp
+*~
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+
+# Cartridge backups and emulator state
+/Backups/
+*.sav
+*.srm
+*.rtc
+*.state
+*.gbsproj.bak
+*.gbsres.bak
+/*/save-states/
+/*/captures/
+/*/artifacts/
+/*/archive/
+
+# Generated exports stay local. Keep the playable builds referenced by each game.
+/*/build/*
+!/Floe/build/Floe-v1.gbc
+!/Mochi Tide/build/Mochi Tide.gbc
