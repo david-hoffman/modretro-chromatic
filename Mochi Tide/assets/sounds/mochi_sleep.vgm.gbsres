@@ -1,0 +1,8 @@
+{
+  "_resourceType": "sound",
+  "id": "5f984c4c-48a4-4069-a9f3-d903864e8c1c",
+  "name": "Mochi sleep",
+  "symbol": "sound_mochi_sleep",
+  "filename": "mochi_sleep.vgm",
+  "type": "vgm"
+}

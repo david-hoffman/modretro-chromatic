@@ -1,0 +1,8 @@
+{
+  "_resourceType": "sound",
+  "id": "8a8c01ff-bdb1-426d-a2cd-7cd30535f875",
+  "name": "Mochi splash",
+  "symbol": "sound_mochi_splash",
+  "filename": "mochi_splash.vgm",
+  "type": "vgm"
+}

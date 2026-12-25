@@ -1,0 +1,8 @@
+{
+  "_resourceType": "sound",
+  "id": "04c38d06-b118-477b-a620-0114d62fe2c8",
+  "name": "Mochi snack",
+  "symbol": "sound_mochi_snack",
+  "filename": "mochi_snack.vgm",
+  "type": "vgm"
+}

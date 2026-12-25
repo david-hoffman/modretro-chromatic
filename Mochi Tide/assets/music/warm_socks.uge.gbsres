@@ -1,0 +1,9 @@
+{
+  "_resourceType": "music",
+  "id": "849b2032-42e9-48e4-a4d1-ea9c6eebf797",
+  "name": "Warm Socks",
+  "filename": "warm_socks.uge",
+  "type": "uge",
+  "symbol": "song_warm_socks",
+  "settings": {}
+}

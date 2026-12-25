@@ -1,0 +1,8 @@
+{
+  "_resourceType": "sound",
+  "id": "7e6b688f-f264-4a11-afc7-b9b6e3d764f6",
+  "name": "Mochi grab",
+  "symbol": "sound_mochi_grab",
+  "filename": "mochi_grab.vgm",
+  "type": "vgm"
+}

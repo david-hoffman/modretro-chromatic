@@ -1,0 +1,8 @@
+{
+  "_resourceType": "sound",
+  "id": "9f81e18c-1fce-4768-a99d-c94733af1957",
+  "name": "Mochi jump",
+  "symbol": "sound_mochi_jump",
+  "filename": "mochi_jump.vgm",
+  "type": "vgm"
+}

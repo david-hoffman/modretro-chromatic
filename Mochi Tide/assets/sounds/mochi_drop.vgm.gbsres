@@ -1,0 +1,8 @@
+{
+  "_resourceType": "sound",
+  "id": "8c50bf8d-fa2f-4c98-a5fe-d7c397164536",
+  "name": "Mochi drop",
+  "symbol": "sound_mochi_drop",
+  "filename": "mochi_drop.vgm",
+  "type": "vgm"
+}
