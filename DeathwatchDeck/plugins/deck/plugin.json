@@ -1,0 +1,7 @@
+{
+  "type": "enginePlugin",
+  "name": "The Last Signal",
+  "description": "Deck 01 real-time squad and encounter engine",
+  "version": "1.0.0",
+  "gbsVersion": ">=4.3.0 <5.0.0"
+}
