@@ -19,6 +19,18 @@ const scenes = data.map(([name]) => res(file(name) + '/scene'))
 const names = new Map(scenes.map(s => [s.id,s.name]))
 assert.equal(res('project/settings').startSceneId,scenes[0].id)
 const edges = new Map()
+const songs = new Set(), cues = new Set(), heard = new Set()
+for (const [folder,ids,suffix] of [['music',songs,'.uge'],['sounds',cues,'.vgm']]) {
+  const dir='assets/'+folder+'/'
+  for (const f of fs.readdirSync(dir).filter(f=>f.endsWith(suffix))) {
+    const b=fs.readFileSync(dir+f), meta=res(dir+f)
+    assert.equal(meta.filename,f)
+    assert(!ids.has(meta.id), 'Duplicate audio ID in '+f)
+    if(folder==='music') assert.equal(b.readUInt32LE(0),6)
+    else assert.equal(b.toString('ascii',0,4),'Vgm ')
+    ids.add(meta.id)
+  }
+}
 for (const [idx,[folder,bg,key=bg,prefix=key]] of data.entries()) {
   const s = scenes[idx], b = res('assets/backgrounds/' + bg + '.png')
   const plan = require('./' + key + '/palette.json')
@@ -64,12 +76,23 @@ for (const [idx,[folder,bg,key=bg,prefix=key]] of data.entries()) {
     assert.deepEqual(a.collisionExtraFlags,['solid'], 'Pass-through lift in '+folder)
   }
   const links = new Set()
+  const music=s.script[0]
+  assert.equal(music.command,'EVENT_MUSIC_PLAY',folder)
+  assert(songs.has(music.args.musicId),'Missing song in '+folder)
+  if(s.type==='PLATFORM') {
+    const jump=s.script.find(e=>e.command==='EVENT_SET_PLATFORMER_CALLBACK_SCRIPT' && e.args.event==='jumpStart')
+    assert.equal(jump?.children.script[0].args.type,require('./effects.cjs')('jump').type)
+  }
   function scan(event) {
     if (!event || typeof event!=='object') return
     if (event.command==='EVENT_SWITCH_SCENE') {
       const dest = event.args.sceneId
       assert(names.has(dest),'Missing destination in '+folder)
       links.add(dest)
+    }
+    if(event.command==='EVENT_SOUND_PLAY_EFFECT'){
+      assert(cues.has(event.args.type),'Missing sound in '+folder)
+      heard.add(event.args.type)
     }
     Object.values(event).forEach(scan)
   }
@@ -89,3 +112,7 @@ assert(edges.get(scenes[6].id).has(scenes[1].id))
 assert(edges.get(scenes[1].id).has(scenes[7].id))
 assert(edges.get(scenes[7].id).has(scenes[1].id))
 console.log('Four star routes and the free play cottage connect to the overworld.')
+
+assert.equal(new Set(scenes.map(s=>s.script[0].args.musicId)).size,7)
+assert.equal(heard.size,22)
+console.log('Seven tracks and 22 sound effects are connected.')

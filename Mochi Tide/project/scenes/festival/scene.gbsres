@@ -26,6 +26,13 @@
   "autoFadeSpeed": 1,
   "script": [
     {
+      "command": "EVENT_MUSIC_PLAY",
+      "args": {
+        "musicId": "79094ad1-c166-4886-ab84-b2658fe7ce2a"
+      },
+      "id": "6ceb50eb-2fcb-463a-a9ec-3a354a72e093"
+    },
+    {
       "command": "EVENT_AWAIT_INPUT",
       "args": {
         "input": [
@@ -37,10 +44,7 @@
     {
       "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
-        "type": "tone",
-        "frequency": 880,
-        "duration": 0.08,
-        "wait": false,
+        "type": "651d54cd-b9d0-468c-ab42-b9fd7990469f",
         "priority": "medium"
       },
       "id": "abdbacd1-d21b-4a70-ab25-8047e4cdc7ca"

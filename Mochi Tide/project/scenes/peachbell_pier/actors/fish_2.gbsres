@@ -49,10 +49,7 @@
     {
       "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
-        "type": "tone",
-        "frequency": 940,
-        "duration": 0.08,
-        "wait": false,
+        "type": "79c1db0d-8346-4aae-a678-e26eae8a21ee",
         "priority": "medium"
       },
       "id": "ca09e206-2443-4dfd-ab43-6160152ac601"

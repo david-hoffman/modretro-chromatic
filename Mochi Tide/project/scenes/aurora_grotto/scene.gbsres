@@ -35,6 +35,13 @@
   "autoFadeSpeed": 1,
   "script": [
     {
+      "command": "EVENT_MUSIC_PLAY",
+      "args": {
+        "musicId": "84a93799-c5f2-4635-a94b-0074947e1178"
+      },
+      "id": "daa4c432-c139-4304-a582-2786fa9943ed"
+    },
+    {
       "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
       "args": {
         "speedIn": 0,
@@ -752,11 +759,8 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 480,
-                          "duration": 0.03,
-                          "wait": false,
-                          "priority": "medium"
+                          "type": "b351ffd6-279c-4d72-aa71-c7fd4e1fb6b5",
+                          "priority": "low"
                         },
                         "id": "29ba7483-db23-490a-a57c-54e2108acb30"
                       }
@@ -817,11 +821,8 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 480,
-                          "duration": 0.03,
-                          "wait": false,
-                          "priority": "medium"
+                          "type": "b351ffd6-279c-4d72-aa71-c7fd4e1fb6b5",
+                          "priority": "low"
                         },
                         "id": "d3d037a9-84c8-4484-a6a7-8efb86d9814a"
                       }
@@ -882,11 +883,8 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 480,
-                          "duration": 0.03,
-                          "wait": false,
-                          "priority": "medium"
+                          "type": "b351ffd6-279c-4d72-aa71-c7fd4e1fb6b5",
+                          "priority": "low"
                         },
                         "id": "4b0b26fa-5ca9-482d-a2b5-9aaaf3605c00"
                       }
@@ -947,11 +945,8 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 480,
-                          "duration": 0.03,
-                          "wait": false,
-                          "priority": "medium"
+                          "type": "b351ffd6-279c-4d72-aa71-c7fd4e1fb6b5",
+                          "priority": "low"
                         },
                         "id": "64a98b91-d66b-47e4-a749-e3abfb5a78ee"
                       }
@@ -993,10 +988,7 @@
                 {
                   "command": "EVENT_SOUND_PLAY_EFFECT",
                   "args": {
-                    "type": "tone",
-                    "frequency": 790,
-                    "duration": 0.08,
-                    "wait": false,
+                    "type": "92aec9ef-06a7-4c37-ac5a-77b2bef0e445",
                     "priority": "medium"
                   },
                   "id": "59009113-fdb6-4430-ad67-0af5820f6f0f"
@@ -2983,11 +2975,8 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 1220,
-                                "duration": 0.08,
-                                "wait": false,
-                                "priority": "medium"
+                                "type": "c3bd78f3-6c83-4e40-a7e0-9edda0620769",
+                                "priority": "high"
                               },
                               "id": "61967385-90c4-40a8-a6b3-ff474140c74e"
                             },
@@ -3013,11 +3002,8 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 1420,
-                                "duration": 0.16,
-                                "wait": false,
-                                "priority": "medium"
+                                "type": "c3bd78f3-6c83-4e40-a7e0-9edda0620769",
+                                "priority": "high"
                               },
                               "id": "b4d58000-0065-4752-a608-48be4735238c"
                             },

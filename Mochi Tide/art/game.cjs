@@ -19,13 +19,16 @@ write('project/variables',{...read('project/variables'),variables});
 const ev=(s,args={},children)=>({command:'EVENT_'+s,args,...(children?{children}:{})});
 const num=value=>({type:'number',value}), variable=i=>({type:'variable',value:String(i)});
 function seq(key,events){
- return events.map((e,i)=>{const ref=key+'/'+i+'/'+e.command;return {...e,id:uid(ref),...(!e.children?{}:{children:Object.fromEntries(Object.entries(e.children).map(([k,v])=>[k,seq(ref+k,v)]))})}})
+ let slot=0;
+ return events.map(({audioKey,...e})=>{const ref=key+'/'+(audioKey||slot++)+'/'+e.command;return {...e,id:uid(ref),...(!e.children?{}:{children:Object.fromEntries(Object.entries(e.children).map(([k,v])=>[k,seq(ref+k,v)]))})}})
 }
 const when=(v,n,t,f=[],op='eq')=>ev('IF',{condition:{type:op,valueA:variable(v),valueB:num(n)}},{true:t,false:f});
 const set=(v,value)=>ev('SET_VALUE',{variable:String(v),value:num(value)});
 const add=(v,value)=>ev('VARIABLE_MATH',{vectorX:String(v),other:'val',operation:value>0?'add':'sub',value:Math.abs(value),clamp:true});
 const say=(text,position='top')=>ev('TEXT',{text,position,speedIn:-3,speedOut:-3});
-const ping=(frequency=880,duration=.08)=>ev('SOUND_PLAY_EFFECT',{type:'tone',frequency,duration,wait:false,priority:'medium'});
+const effect=require('./effects.cjs');
+const sound=name=>ev('SOUND_PLAY_EFFECT',effect(name));
+const score=['pearl_skiff','kite_day','paper_moon','star_parade','pearl_skiff','glass_cave','lemonade','warm_socks'];
 const equip=i=>ev('PLAYER_SET_SPRITE',{spriteSheetId:spr(['mochi','sakura','crown','spots'][i])});
 const spawns=[[9,9],[4,14],[4,44],[9,9],[9,9],[9,9],[4,8],[1,8]];
 const go=i=>ev('SWITCH_SCENE',{sceneId:sc[i].id,x:num(spawns[i][0]),y:num(spawns[i][1]),direction:'right',fadeSpeed:2});
@@ -33,7 +36,7 @@ const on=(button,events)=>ev('SET_INPUT_SCRIPT',{input:[button],override:true},{
 const menu=(...options)=>ev('MENU',{variable:'6',items:options.length,cancelOnLastOption:true,cancelOnB:true,layout:'menu',...Object.fromEntries(options.map((s,i)=>['option'+(i+1),s]))});
 const labels=['Mochi','Sakura','Crown','Spots'];
 const swim=ev('ACTOR_SET_STATE',{actorId:'player',spriteStateId:'Swim',loopAnim:true});
-const wear=i=>[set(2,i),equip(i),when(19,1,[swim]),ping(1200)];
+const wear=i=>[set(2,i),equip(i),when(19,1,[swim]),sound('hat')];
 const closet=[ev('MENU',{...menu(...labels,'Back').args,variable:'11'}),when(11,1,wear(0)),...[1,2,3].map(i=>when(11,i+1,[when(i+2,1,wear(i),[say('Still locked!\nSelect to roll.')])]))];
 const award=i=>[set(i+2,1),add(8,1),...wear(i),say(['','Sakura bloom!\nPetal soft.','Honey crown!\nRoyal fluff.','Lilac spots!\nDot, dot, dot.'][i])];
 const roll=i=>when(i+2,0,award(i),[when(i%3+3,0,award(i%3+1),award((i+1)%3+1))]);
@@ -41,7 +44,7 @@ const wait=t=>ev('WAIT',{units:'frames',frames:num(t)});
 const capsule=actorId=>{
  const show=ev('ACTOR_SHOW',{actorId}),hide=ev('ACTOR_HIDE',{actorId});
  const pose=i=>ev('ACTOR_SET_FRAME',{actorId,frame:num(i)});
- const pop=[show,pose(0),ping(530),wait(7),pose(1),wait(6),pose(0),wait(5),pose(1),wait(5),pose(2),ping(1050),wait(19),hide];
+ const pop=[show,pose(0),sound('roll'),wait(7),pose(1),wait(6),pose(0),wait(5),pose(1),wait(5),pose(2),sound('prize'),wait(19),hide];
  return [when(8,3,[say('All 3 are yours!\nPick a look.'),...closet],[
  when(0,3,[
    ev('CHOICE',{variable:'6',trueText:'Roll - 3 fish',falseText:'Maybe later'}),
@@ -77,13 +80,20 @@ const pouch=[say('Fish: $00$\nOutfits: $08$/3\nSelect to roll.'),say('Blue  +1 f
 const prompts=['Pier rescue','Lantern climb','Crystal puzzle','Reef fishing'];
 const prompt=(variable,a,b)=>ev('CHOICE',{variable:String(variable),trueText:a,falseText:b});
 const finish=(slot,reason)=>[
-  ping(1420,.16),say(reason),
+  sound('star'),say(reason),
   when(12+slot,0,[set(12+slot,1),add(16,1),add(0,3),say('Island star!\nStars: $16$ / 4\nBonus: 3 fish')],[say('Welcome back!\nStars: $16$ / 4')]),
   when(16,4,[when(9,0,[set(9,1),go(3)])]),go(4)
 ];
 const sky=(n,w,h=18)=>Array(w*h).fill(n);
 const writeScene=(index,events)=>{
- const s=sc[index];s.script=seq(['logo','peach','luna','ending','map','ice','bay','house'][index],events);write(paths[index]+'/scene',s)
+ const s=sc[index],key=['logo','peach','luna','ending','map','ice','bay','house'][index];
+ const audio=[ev('MUSIC_PLAY',{musicId:read('assets/music/'+score[index]+'.uge').id})];
+ if(s.type==='PLATFORM'){
+   audio.push(ev('SET_PLATFORMER_CALLBACK_SCRIPT',{event:'jumpStart'},{script:[sound('jump')]}))
+ }
+ // Use a separate ID space for new init events to retain existing script IDs.
+ s.script=[...seq('audio/'+key,audio),...seq(key,events)];
+ write(paths[index]+'/scene',s)
 };
 function zone(index,bg,prefix,type,coords){
  const s=sc[index],dir=paths[index],asset=read('assets/backgrounds/'+bg+'.png');
@@ -115,8 +125,8 @@ function zone(index,bg,prefix,type,coords){
  }
  return {s,dir,actor,trigger,id,tools}
 }
-writeScene(0,[waitKey('start','a'),ev('RNG_SEED'),ping(),go(4)]);
-writeScene(3,[waitKey('start'),ping(),go(4)]);
+writeScene(0,[waitKey('start','a'),ev('RNG_SEED'),sound('enter'),go(4)]);
+writeScene(3,[waitKey('start'),sound('enter'),go(4)]);
 // Four short pearl trails leave the open water at the center of the map.
 {
  const {s,actor,trigger,tools}=zone(4,'homechart','archipelago','ADVENTURE',[-248,0]);
@@ -129,10 +139,10 @@ writeScene(3,[waitKey('start'),ping(),go(4)]);
    const badge=actor('badge'+i,'merit',left?1:17,high?2:12,[],'',prompts[i]+' star');
    events.push(noCollision(badge),when(12+i,0,[vanish(badge)]));
    trigger('dock'+i,prompts[i],left?1:13,high?1:12,6,5,[
-     ping(950),prompt(6,prompts[i],'Swim on'),when(6,1,[set(32,0),go(dest)])
+     sound('enter'),prompt(6,prompts[i],'Swim on'),when(6,1,[set(32,0),go(dest)])
    ])
  }
- trigger('cottage','Seal Cottage',8,1,4,4,[ping(1180),prompt(6,'Seal playhouse','Swim on'),when(6,1,[go(7)])]);
+ trigger('cottage','Seal Cottage',8,1,4,4,[sound('enter'),prompt(6,'Seal playhouse','Swim on'),when(6,1,[go(7)])]);
  events.push(when(39,0,[set(39,1),mapHelp]));
  writeScene(4,events)
 }
@@ -169,9 +179,9 @@ for(const i of [1,2]){
  events.push(set(17,0),set(1,0),say(night?'Lantern Lagoon\nLight 3 lamps.\nClimb to Sora!':'Peachbell Pier\nRescue 2 pups +\nfind the bell!'),when(10,0,[set(10,1),controls]));
  for(const [n,[x,y,v]] of L.fish.entries()){
    const key=['','minnow','salmon','starfish'][v];
-   actor('fish_'+n,key,x,y,[...hide,add(0,v),ping([0,940,1240,1540][v])],'1',key+' +'+v)
+   actor('fish_'+n,key,x,y,[...hide,add(0,v),sound(['','minnow','salmon','gold'][v])],'1',key+' +'+v)
  }
- actor('chest','chest',...L.chest,[...hide,set(1,1),ping(1450,.18),...(night?[add(0,5),say('Star cache!\n5 bonus fish!','bottom')]:[say('Pearl Bell!\nPups free: $17$/2','bottom')])],'1',night?'Star cache':'Pearl Bell');
+ actor('chest','chest',...L.chest,[...hide,set(1,1),sound('treasure'),...(night?[add(0,5),say('Star cache!\n5 bonus fish!','bottom')]:[say('Pearl Bell!\nPups free: $17$/2','bottom')])],'1',night?'Star cache':'Pearl Bell');
  const [a,b]=L.friends;
  actor(a[2],a[2],a[0],a[1],[say(night?'Pudding: Jump up\naround the ice!\nHold A to soar!':'Mint: Jump from\nthe sides! Ride\nthe green lifts.'),say(tip)],'',night?'Pudding':'Mint');
  const hint=night?[say('Sora: $17$ of 3!\nLight the pink\nlamps below me.')]:[say('Berry: Missing\na pup? Look up\nby the lifts!'),...task];
@@ -185,11 +195,11 @@ for(const i of [1,2]){
  }
  if(night){
   for(const [n,[x,y]] of [[19,36],[3,27],[4,9]].entries()){
-    actor('lamp'+n,'beacon',x,y,[noCollision('$self$'),setFrame('$self$',1),add(17,1),ping(1240,.15),say('Light!  $17$ of 3\n'+(n===2?'Sora is above!':'Keep climbing!'),'bottom')],'1','Sky lantern '+(n+1),{animate:false,animSpeed:255})
+    actor('lamp'+n,'beacon',x,y,[noCollision('$self$'),setFrame('$self$',1),add(17,1),sound('lantern'),say('Light!  $17$ of 3\n'+(n===2?'Sora is above!':'Keep climbing!'),'bottom')],'1','Sky lantern '+(n+1),{animate:false,animSpeed:255})
   }
   lift('fish_12',1,41,1,34)
  }else{
-  for(const [n,[x,y]] of [[17,7],[63,4]].entries())actor('pup'+n,'pup',x,y,[...hide,add(17,1),ping(1320),when(17,1,[say('Pop! One free!\nOne pup to go.','bottom')],[say('Both pups safe!\nBack to Berry!','bottom')])],'1','Bubble pup '+(n+1));
+  for(const [n,[x,y]] of [[17,7],[63,4]].entries())actor('pup'+n,'pup',x,y,[...hide,add(17,1),sound('pop'),when(17,1,[say('Pop! One free!\nOne pup to go.','bottom')],[say('Both pups safe!\nBack to Berry!','bottom')])],'1','Bubble pup '+(n+1));
   lift('ferry',23,4,34,4);lift('pup_lift',59,11,59,7)
  }
  writeScene(i,events)
@@ -220,14 +230,14 @@ for(const i of [1,2]){
    const change=v=>[set(20+i,v),setFrame(id('gem'+i),v),inc(31,v?1:-1)];
    return ev('IF',{condition:nearby},{true:[when(20+i,0,change(1),change(0))],false:[]})
  });
- const move=(key,v,d)=>one(key,[when(v,d>0?13:5,[inc(v,d),ping(480,.03)],[],'ne')]);
+ const move=(key,v,d)=>one(key,[when(v,d>0?13:5,[inc(v,d),sound('cursor')],[],'ne')]);
  const reset=[go(5)];
  events.push(when(32,0,setup([4]),setup([0,4,8])),
     when(32,0,[say('Make all gold!\nA flips a gem +\nits neighbors.'),say('Arrows to aim\nStart: reset\nB: back to map')],[say('Last pattern!\nMake all 9 gold.')]),
     loop([waitKey('a','b','left','right','up','down','start'),one('b',[go(4)]),one('start',reset),
       move('left',29,-4),move('right',29,4),move('up',30,-4),move('down',30,4),
       position('player',variable(29),variable(30)),
-      one('a',[ping(790),...turn,when(31,9,[wait(15),when(32,0,[set(32,1),ping(1220),go(5)],finish(2,'The cave glows!\nSweet dreams,\nlittle seal.'))])]),wait(1)]));
+      one('a',[sound('crystal'),...turn,when(31,9,[wait(15),when(32,0,[set(32,1),sound('star'),go(5)],finish(2,'The cave glows!\nSweet dreams,\nlittle seal.'))])]),wait(1)]));
  writeScene(5,events)
 }
 // Fishing. One pull per press. The three fish swim at increasing speeds.
@@ -237,9 +247,9 @@ for(const i of [1,2]){
  actor('bob','float',11,10,[],'','Bobber',{animate:false,animSpeed:255});
  const fish=['minnow','salmon','starfish'].map((key,i)=>actor('catch'+i,key,1,13,[],'',key));
  const pull=[set(35,1),setFrame(id('bob'),2),set(38,6),
-   when(33,74,[when(33,102,[ping(1360,.1),set(37,1)],[ping(250,.05)],'lte')],[ping(250,.05)],'gte')];
+   when(33,74,[when(33,102,[sound('splash'),set(37,1)],[sound('miss')],'lte')],[sound('miss')],'gte')];
  const round=(target,i)=>[
-   set(33,8),set(34,0),set(37,0),set(38,0),set(35,0),setFrame(id('bob'),0),ev('ACTOR_SHOW',{actorId:target}),
+   set(33,8),set(34,0),set(37,0),set(38,0),set(35,0),setFrame(id('bob'),0),ev('ACTOR_SHOW',{actorId:target}),{...sound('cast'),audioKey:'cast'+i},
    ev('LOOP_WHILE',{condition:comparison('eq',variable(37),num(0))},{true:[
     one('b',[go(4)]),one('a',[when(35,0,pull)],[set(35,0)]),
     when(38,0,[inc(38,-1),when(38,0,[setFrame(id('bob'),0)])],[],'gt'),
@@ -264,22 +274,22 @@ for(const i of [1,2]){
     slot:i+1,x:44+i*3,y:45+i*3,hat:46+i*3,start:[x,y]
   }));
  const frame=(p)=>ev('ACTOR_SET_FRAME',{actorId:p.id,frame:variable(p.hat)});
- const dress=p=>[inc(p.hat,1),when(p.hat,3,[set(p.hat,0)]),frame(p),ping(1300)];
+ const dress=p=>[inc(p.hat,1),when(p.hat,3,[set(p.hat,0)]),frame(p),sound('hat')];
  const help=[say('A pick up / drop\nArrows to move\nB back to sea'),
    say('Drop by fridge,\ntub, hats or bed!\nSelect: new hat')];
  const place=(p,react=false)=>{
    const rest=[px(p.id,variable(p.x),variable(p.y))];
    if(p.slot===4)return [...rest,setFrame(p.id,0)];
    return [...rest,frame(p),when(p.y,56,[
-       when(p.x,12,[setFrame(p.id,5)]),
-       when(p.x,52,[setFrame(p.id,4)]),
+       when(p.x,12,[setFrame(p.id,5),...(react?[sound('snack')]:[])]),
+       when(p.x,52,[setFrame(p.id,4),...(react?[sound('bath')]:[])]),
        ...(react?[when(p.x,92,dress(p))]:[]),
-       when(p.x,132,[setFrame(p.id,3)])])]
+       when(p.x,132,[setFrame(p.id,3),...(react?[sound('sleep')]:[])])])]
  };
- const grab=cast.map(p=>at(p.x,p.y,[set(42,p.slot),ping(720),setFrame('player',1),frame(p)]));
+ const grab=cast.map(p=>at(p.x,p.y,[set(42,p.slot),sound('grab'),setFrame('player',1),frame(p)]));
  const drop=cast.map(p=>when(42,p.slot,[
    ...cast.filter(o=>o!==p).map(o=>at(o.x,o.y,[copy(o.x,p.x),copy(o.y,p.y),...place(o)])),
-   copy(p.x,40),copy(p.y,41),ping(920),...place(p,true),set(42,0),setFrame('player',0)
+   copy(p.x,40),copy(p.y,41),sound('drop'),...place(p,true),set(42,0),setFrame('player',0)
  ]));
  const move=(key,v,d,bound)=>one(key,[when(v,bound,[inc(v,d)],[],'ne')]);
  const showHand=()=>px('player',variable(40),comparison('sub',variable(41),num(26)));

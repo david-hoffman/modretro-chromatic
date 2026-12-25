@@ -35,6 +35,13 @@
   "autoFadeSpeed": 1,
   "script": [
     {
+      "command": "EVENT_MUSIC_PLAY",
+      "args": {
+        "musicId": "849b2032-42e9-48e4-a4d1-ea9c6eebf797"
+      },
+      "id": "e9a6bba9-f286-499a-afdc-ac3cd189f544"
+    },
+    {
       "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
       "args": {
         "speedIn": 0,
@@ -1190,10 +1197,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 720,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "7e6b688f-f264-4a11-afc7-b9b6e3d764f6",
                                 "priority": "medium"
                               },
                               "id": "bf3b42f1-948e-47d7-a117-b72cb727eced"
@@ -1270,10 +1274,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 720,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "7e6b688f-f264-4a11-afc7-b9b6e3d764f6",
                                 "priority": "medium"
                               },
                               "id": "8057da22-ca63-4df8-a85b-6c8db67070c8"
@@ -1350,10 +1351,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 720,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "7e6b688f-f264-4a11-afc7-b9b6e3d764f6",
                                 "priority": "medium"
                               },
                               "id": "dbd9f77d-cad3-4061-aa60-2eaa0c83e144"
@@ -1430,10 +1428,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 720,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "7e6b688f-f264-4a11-afc7-b9b6e3d764f6",
                                 "priority": "medium"
                               },
                               "id": "33460100-809f-48c0-a0df-2ae6e0293ded"
@@ -2006,10 +2001,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 920,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "8c50bf8d-fa2f-4c98-a5fe-d7c397164536",
                                 "priority": "medium"
                               },
                               "id": "1eb58ffd-7245-4fa7-a1d8-5dd9b43df03c"
@@ -2085,6 +2077,14 @@
                                             }
                                           },
                                           "id": "ceb2d50e-e227-4fbd-ae21-bf79c68f6e2e"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "04c38d06-b118-477b-a620-0114d62fe2c8",
+                                            "priority": "medium"
+                                          },
+                                          "id": "88d51a84-48e0-4bed-a710-063522ec35ed"
                                         }
                                       ],
                                       "false": []
@@ -2118,6 +2118,14 @@
                                             }
                                           },
                                           "id": "59875218-c097-40bd-a6a5-d87029889028"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "e41d2304-a3bf-41f8-af5c-32af4e896039",
+                                            "priority": "medium"
+                                          },
+                                          "id": "8765a1d5-c648-42c9-ade2-c903059b3532"
                                         }
                                       ],
                                       "false": []
@@ -2206,10 +2214,7 @@
                                         {
                                           "command": "EVENT_SOUND_PLAY_EFFECT",
                                           "args": {
-                                            "type": "tone",
-                                            "frequency": 1300,
-                                            "duration": 0.08,
-                                            "wait": false,
+                                            "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                                             "priority": "medium"
                                           },
                                           "id": "312dd35a-ff32-412f-afa9-04600e43f3fb"
@@ -2246,6 +2251,14 @@
                                             }
                                           },
                                           "id": "fc582259-c014-4d92-ae4a-453aeba94800"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "5f984c4c-48a4-4069-a9f3-d903864e8c1c",
+                                            "priority": "medium"
+                                          },
+                                          "id": "5c8d2e48-41f6-4b75-ad3c-563f467518b8"
                                         }
                                       ],
                                       "false": []
@@ -2823,10 +2836,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 920,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "8c50bf8d-fa2f-4c98-a5fe-d7c397164536",
                                 "priority": "medium"
                               },
                               "id": "619c554c-ed57-40d7-a8c4-30581863f482"
@@ -2902,6 +2912,14 @@
                                             }
                                           },
                                           "id": "61b39140-83cf-46bf-a41a-b270cb290044"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "04c38d06-b118-477b-a620-0114d62fe2c8",
+                                            "priority": "medium"
+                                          },
+                                          "id": "81134845-33c2-4820-ac9c-d57e2fd3c364"
                                         }
                                       ],
                                       "false": []
@@ -2935,6 +2953,14 @@
                                             }
                                           },
                                           "id": "389ecea8-32a5-43db-a4a9-60652e706b30"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "e41d2304-a3bf-41f8-af5c-32af4e896039",
+                                            "priority": "medium"
+                                          },
+                                          "id": "8f846da1-3a99-4995-a17e-b3bc0337b204"
                                         }
                                       ],
                                       "false": []
@@ -3023,10 +3049,7 @@
                                         {
                                           "command": "EVENT_SOUND_PLAY_EFFECT",
                                           "args": {
-                                            "type": "tone",
-                                            "frequency": 1300,
-                                            "duration": 0.08,
-                                            "wait": false,
+                                            "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                                             "priority": "medium"
                                           },
                                           "id": "3132039d-e819-49dc-ae42-e0e99dd59406"
@@ -3063,6 +3086,14 @@
                                             }
                                           },
                                           "id": "57e2a1b2-5815-49ae-a195-396c214266cb"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "5f984c4c-48a4-4069-a9f3-d903864e8c1c",
+                                            "priority": "medium"
+                                          },
+                                          "id": "3eb84375-b915-46eb-a1f8-74067c0dd488"
                                         }
                                       ],
                                       "false": []
@@ -3640,10 +3671,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 920,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "8c50bf8d-fa2f-4c98-a5fe-d7c397164536",
                                 "priority": "medium"
                               },
                               "id": "aa5d358c-0866-4a2a-a2d9-82735abbaa8a"
@@ -3719,6 +3747,14 @@
                                             }
                                           },
                                           "id": "72d31447-9745-4bd5-af8f-6de9090459a0"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "04c38d06-b118-477b-a620-0114d62fe2c8",
+                                            "priority": "medium"
+                                          },
+                                          "id": "545ae14c-62b8-4211-a37c-4d6d924bc2f0"
                                         }
                                       ],
                                       "false": []
@@ -3752,6 +3788,14 @@
                                             }
                                           },
                                           "id": "8aa35e2c-1e63-4f5e-a482-70b4fa084ace"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "e41d2304-a3bf-41f8-af5c-32af4e896039",
+                                            "priority": "medium"
+                                          },
+                                          "id": "c90f6b8a-2085-435e-aad2-c202fda2b2f6"
                                         }
                                       ],
                                       "false": []
@@ -3840,10 +3884,7 @@
                                         {
                                           "command": "EVENT_SOUND_PLAY_EFFECT",
                                           "args": {
-                                            "type": "tone",
-                                            "frequency": 1300,
-                                            "duration": 0.08,
-                                            "wait": false,
+                                            "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                                             "priority": "medium"
                                           },
                                           "id": "97dfb4cf-2502-4431-abb1-cd7de08d8df5"
@@ -3880,6 +3921,14 @@
                                             }
                                           },
                                           "id": "03468435-c5d8-4478-ae37-850147ec9acd"
+                                        },
+                                        {
+                                          "command": "EVENT_SOUND_PLAY_EFFECT",
+                                          "args": {
+                                            "type": "5f984c4c-48a4-4069-a9f3-d903864e8c1c",
+                                            "priority": "medium"
+                                          },
+                                          "id": "76314080-76f4-4d6f-a3f6-ae845b6f8f47"
                                         }
                                       ],
                                       "false": []
@@ -4578,10 +4627,7 @@
                             {
                               "command": "EVENT_SOUND_PLAY_EFFECT",
                               "args": {
-                                "type": "tone",
-                                "frequency": 920,
-                                "duration": 0.08,
-                                "wait": false,
+                                "type": "8c50bf8d-fa2f-4c98-a5fe-d7c397164536",
                                 "priority": "medium"
                               },
                               "id": "2376bf21-4e71-4844-afa4-5a356c33b9a5"
@@ -4740,10 +4786,7 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 1300,
-                          "duration": 0.08,
-                          "wait": false,
+                          "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                           "priority": "medium"
                         },
                         "id": "a4c5daac-4346-4c5b-ac9e-417eb7c24ccc"
@@ -4863,10 +4906,7 @@
                                   {
                                     "command": "EVENT_SOUND_PLAY_EFFECT",
                                     "args": {
-                                      "type": "tone",
-                                      "frequency": 1300,
-                                      "duration": 0.08,
-                                      "wait": false,
+                                      "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                                       "priority": "medium"
                                     },
                                     "id": "25608875-500e-4fbe-aefb-120729da7557"
@@ -4967,10 +5007,7 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 1300,
-                          "duration": 0.08,
-                          "wait": false,
+                          "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                           "priority": "medium"
                         },
                         "id": "e766ae2f-e7a5-462f-a9bc-5662fd0802e5"
@@ -5090,10 +5127,7 @@
                                   {
                                     "command": "EVENT_SOUND_PLAY_EFFECT",
                                     "args": {
-                                      "type": "tone",
-                                      "frequency": 1300,
-                                      "duration": 0.08,
-                                      "wait": false,
+                                      "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                                       "priority": "medium"
                                     },
                                     "id": "231f3b79-b585-4d8f-a184-9873aa148dbc"
@@ -5194,10 +5228,7 @@
                       {
                         "command": "EVENT_SOUND_PLAY_EFFECT",
                         "args": {
-                          "type": "tone",
-                          "frequency": 1300,
-                          "duration": 0.08,
-                          "wait": false,
+                          "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                           "priority": "medium"
                         },
                         "id": "c46d2432-2404-459e-a9e6-51973897d049"
@@ -5317,10 +5348,7 @@
                                   {
                                     "command": "EVENT_SOUND_PLAY_EFFECT",
                                     "args": {
-                                      "type": "tone",
-                                      "frequency": 1300,
-                                      "duration": 0.08,
-                                      "wait": false,
+                                      "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
                                       "priority": "medium"
                                     },
                                     "id": "afa1ca2a-b607-4268-ae1b-f4a0bef68b1d"

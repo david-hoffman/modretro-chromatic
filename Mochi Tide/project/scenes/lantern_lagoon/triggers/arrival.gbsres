@@ -31,11 +31,8 @@
           {
             "command": "EVENT_SOUND_PLAY_EFFECT",
             "args": {
-              "type": "tone",
-              "frequency": 1420,
-              "duration": 0.16,
-              "wait": false,
-              "priority": "medium"
+              "type": "c3bd78f3-6c83-4e40-a7e0-9edda0620769",
+              "priority": "high"
             },
             "id": "449b1431-722d-4def-a1da-bcbff442d858"
           },
