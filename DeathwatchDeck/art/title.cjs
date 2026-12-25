@@ -9,7 +9,7 @@ const palette = [
   ['080810', '73182a', 'de3929', 'ff9452'], // atmosphere
   ['080810', '31395a', '5a84a5', 'b5efff'], // starlight
   ['080810', '394263', 'de3929', 'ff9452'], // spires against the planet
-  ['080810', '31395a', '7394ad', 'ffb54a'], // hull and lit ports
+  ['080810', '424a6b', 'a5bdc6', 'ffbd52'], // hull and lit ports
   ['080810', '184273', '318cd6', 'adffff'], // plasma
 ].map(p => p.map(c => [...Buffer.from(c, 'hex')].map(channel => channel >> 3)));
 const screen = Array.from({length: 144}, () => new Uint8Array(160));
@@ -257,7 +257,7 @@ function hulk() {
   band(112,85,7,1,1);
   band(112,83,3,1,2);
   band(109,86,3,1,2);
-  
+
   for (const [x,h] of [[40,7],[48,6],[57,13],[61,7],[67,9],[81,12],[87,6],[94,7]]) {
     band(x,95,1,h,0); band(x,96,1,h-1,1); band(x-1,99,3,1,0);
     if (h>10) ink(x,94+h,3);
