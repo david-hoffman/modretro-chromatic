@@ -1,3 +1,6 @@
+// Rebuild all Seven Deck rooms with `node art/rooms.cjs` from the game folder.
+// Coordinates are pixels. The top and bottom 16 pixels belong to the HUD.
+// Room order and door indices must match the deck links in the game.
 const fs=require('node:fs'),z=require('node:zlib');
 const color={
  k:'070812',s:'141424',b:'212238',c:'343750',d:'505875',e:'798ba5',f:'becfdf',w:'fcf3db',
@@ -6,7 +9,9 @@ const color={
  q:'4f3033',m:'955132',g:'d78a39',l:'442259',v:'733f92',V:'b279d9',x:'dc669d',X:'ffb5bc',
  n:'0c242c',N:'124550',z:'267781',J:'5cfcd3'
 }
-for(const a in color)color[a]=Buffer.from(color[a],'hex')
+// Expand 5-bit hardware channels for preview. The PNG and game use the
+// exact same shades, including any quantization at the dark end.
+for(const a in color)color[a]=Buffer.from(color[a],'hex').map(v=>Math.round((v>>3)*255/31))
 const buf=v=>{const b=Buffer.alloc(4);b.writeUInt32BE(v);return b}
 function chunk(n,data){
  const m=Buffer.concat([Buffer.from(n),data]);return Buffer.concat([buf(data.length),m,buf(z.crc32(m))])
@@ -29,25 +34,23 @@ function bar(x,y,w,c){rect(x,y,w,1,c)}
 function line(x,y,u,v,c){const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));for(let j=0;j<=n;j++)put(Math.round(x+(u-x)*j/n),Math.round(y+(v-y)*j/n),c)}
 function frame(x,y,w,h,c){bar(x,y,w,c);bar(x,y+h-1,w,c);rect(x,y,1,h,c);rect(x+w-1,y,1,h,c)}
 function stamp(x,y,s,sub={},flip=false){for (const [j,r] of s.trim().split('\n').entries()){for(let [i,c] of [...r.trim()].entries())put(x+(flip?r.trim().length-i-1:i),y+j,sub[c]||c)}}
-function shade(x,y,w,h,c){for(let v=y;v<y+h;v++)for(let i=x;i<x+w;i++)if((v+i)%2===0)put(i,v,c)}
 function circle(x,y,r,c,ys=1){for(let i=0;i<7;i+=.25/r)put(Math.round(x+r*Math.cos(i)),Math.round(y+r*ys*Math.sin(i)),c)}
 const skull=`
 ..ggggg..
 .gyyyyag.
 gyyyyaagm
-gyyaaaggm
-ggkkgkkgm
-.akkgkkm.
-..ggkgg..
-..amgmg..
-..gmqmm..`
-function tile(x,y,hi=false){
+ggggaaggm
+gkkgagkkm
+.kkgagkk.
+.ggakagg.
+..ykaky..
+..gkgkg..`
+function tile(x,y){
  rect(x,y,16,16,'c');rect(x+1,y+1,15,15,'d')
- bar(x+1,y+1,14,hi?'f':'e')
- rect(x+1,y+2,1,13,hi?'e':'d')
+ bar(x+1,y+1,14,'e')
  for(let a of [3,13])for(let b of [3,13])put(x+a,y+b,'c')
  if(x%48==0&&y%32==0){bar(x+2,y+1,5,'d');rect(x+2,y+2,3,1,'e')}
- if(hi)shade(x+4,y+4,6,6,'e')
+
 }
 function pillar(x,yt,y,w=10){
  let h=y-yt;rect(x,yt,w,h,'k')
@@ -120,19 +123,19 @@ function nave(){
   for(let j=48;j<144;j+=8)stamp(i-1,j,'.gg.\ngoog\n.go.\n..m.')
  }
  for(let x=0;x<160;x++){
-  for(let y=46;y<86;y++){
+  for(let y=46;y<64;y++){
    let d=(Math.min(x,159-x)-20)-(y-46)*.52
-   if(d>0&&d<12&&!(d>3&&d<6)&&y<72){
-    if(screen[y][x]=='d'&&(y<64||(x+y)%2))put(x,y,y<51?'j':'e')
+   if(d>0&&d<12&&!(d>3&&d<6)){
+    if(screen[y][x]=='d')put(x,y,y<51?'j':'e')
    }
   }
  }
  rect(0,0,160,48,'s');bar(0,47,160,'k');bar(0,45,160,'c')
  archDoor(80,48)
  for(const m of [0,1]){
-  glass(m?138:21,15);banner(m?113:33,16)
-  for(const x of [1,26,47])pillar(m?150-x:x,11,53)
-  light(m?140:19,49);light(m?108:51,50)
+  glass(m?140:20,15);banner(m?113:33,16)
+  for(const x of [1,25,45])pillar(m?150-x:x,11,53)
+  light(m?140:20,49);light(m?108:52,49)
   rect(m?145:0,54,15,90,'k')
   for(let i of [54,101]){
    let x=m?144:0
@@ -142,8 +145,8 @@ function nave(){
    if(i===101){rect(x,i+12,16,33,'s');pillar(x+6,i+12,i+44)}
   }
   for(let i of [64,100]){let x=m?144:13;rect(x-1,i-1,5,6,'k');rect(x,i,3,4,'R');rect(x+1,i,1,4,'y')}
-  if(!m)pillar(2,60,110,12)
-  light(m?139:20,124)
+  if(!m)pillar(3,60,110)
+  light(m?140:20,124)
  }
 }
 function chain(x,y,y2){
@@ -309,32 +312,264 @@ function signal(){
 // Exit chevrons are drawn into the map. One convention on all four edges.
 function exitMark(dir) {
  const [x,y,fx,fy]={
-  n:[79,43,0,-1], s:[79,122,0,1], w:[6,79,-1,0], e:[153,79,1,0]
+  n:[79,44,0,-1], s:[79,123,0,1], w:[4,79,-1,0], e:[155,79,1,0]
  }[dir]
- const stroke=(v,h,c)=> {
-  for(let d=-6;d<=6;d++) {
-   const k=v-Math.abs(d)
-   for(let j=0;j<h;j++)put(x+fx*(k-j)+fy*d,y+fy*(k-j)+fx*d,c)
-  }
- }
- stroke(4,6,'k');stroke(3,3,'g');stroke(3,2,'y')
+ const symbol=[
+  'kkkkkkkkkkkkkkkk',
+  'kkkkyykkkkkyykkk',
+  'kkkkgyykkkyygkkk',
+  'kkkkkgyykyygkkkk',
+  'kkkkkkgyyygkkkkk',
+  'kkkkkkkgygkkkkkk',
+  'kkkkkkkkgkkkkkkk',
+  'kkkkkkkkkkkkkkkk'
+ ]
+ symbol.forEach((row,j)=>[...row].forEach((c,i)=>{
+   const d=i-7,k=j-3
+   put(x+fx*k+Math.abs(fy)*d,y+fy*k+Math.abs(fx)*d,c)
+ }))
 }
 function deck(){
  start()
  for(let y=32;y<144;y+=16)for(let x=0;x<160;x+=16)tile(x,y)
  rect(0,0,160,42,'s')
 }
+// The entry chambers have an open fighting floor. All raised cover and
+// coloured lamps hug the edges so actors can move freely between the exits.
+function strip(x,y,length,c='R') {
+ rect(x,y,length,5,'k')
+ bar(x+1,y+1,length-2,c)
+ bar(x+2,y+2,length-4,c==='R'?'h':c==='J'?'J':'t')
+ bar(x+1,y+3,length-2,c==='R'?'p':c==='J'?'z':'i')
+}
+function ribs(exits) {
+ for(const [x,dir] of [[0,'w'],[144,'e']]){
+  const open=exits.includes(dir)
+  rect(x,48,16,80,'k')
+  for(const y of open?[48,96,112]:[48,64,80,96,112]){
+   rect(x+1,y,14,15,'b')
+   for(let i of [2,8]) {
+    rect(x+i,y,5,16,'c')
+    rect(x+i+1,y,2,16,'d')
+   }
+   rect(x,y,16,4,'k')
+   bar(x,y+1,16,'d');bar(x+1,y+2,14,'b')
+   bar(x+2,y+1,3,'g');bar(x+10,y+1,3,'g')
+  }
+  if(open){
+   strip(x,59,16,'j')
+   strip(x,97,16,'j')
+   for(let y=68;y<96;y+=4)bar(x,y,16,'b')
+  }
+ }
+}
+function railing(left,right,y=120) {
+ rect(left,y,right-left,8,'k')
+ for(let x=left;x<right;x+=16) {
+  bar(x,y+2,16,'c')
+  bar(x,y+3,16,'d')
+  bar(x,y+6,16,'b')
+  rect(x+2,y,5,8,'k')
+  rect(x+3,y,3,8,'d')
+  bar(x+3,y,3,'g')
+ }
+}
+function stairs(x,y,w,h) {
+ for(let i=0;i<h;i+=4){
+  rect(x,y+i,w,4,'b')
+  bar(x,y+i,w,'e')
+  bar(x,y+i+1,w,'d')
+ }
+}
+function inlay(x,y) {
+ // An etched winged reliquary, never brighter than the floor's highlight.
+ for(let k of [-1,1]){
+  for(let j=0;j<3;j++){
+   for(let i=0;i<24-j*5;i++){
+    const dx=x+k*(i+4),dy=y+j*3-Math.floor(i/4)
+    put(dx,dy,'c')
+    put(dx,dy+1,'e')
+    put(dx,dy+2,'c')
+   }
+  }
+  line(x+k*2,y+8,x+k*6,y+13,'c')
+  line(x+k*2,y+7,x+k*6,y+12,'e')
+ }
+ rect(x-4,y-1,9,10,'c')
+ stamp(x-4,y,skull,{g:'e',m:'d',q:'c',a:'e',y:'e',k:'c'})
+}
 function hull(){
  deck()
+ rect(0,16,160,28,'k')
+ // A rent along the bow looks out on a crescent world and a flotilla of
+ // wrecks. Desaturated deck in the foreground anchors the warm suit lights.
+ for(let i=0;i<78;i++)put(rand(160),16+rand(24),rand(3)?'u':'t')
+ for(let x=8;x<130;x++){
+  let top=23+Math.floor((x-56)**2/135)
+  if(top>43)continue
+  rect(x,top,1,44-top,'u')
+  put(x,top,'t');put(x,top+1,'j')
+  if(x%2)put(x,top+2,'j')
+  if(x%16<9)put(x,top+4,'j')
+  if((x+6)%19<12)put(x,top+6,'j')
+  if((x+3)%25<8)put(x,top+7,'j')
+ }
+ for(const x of [38,104,135])stamp(x,18,'.u.\nuta\n.j.',{a:'u'})
+ // Fractured Gothic hulls, sliding into the breach from either side.
+ for(const [x,h] of [[16,13],[20,19],[24,12],[27,9],[31,12],[35,8],[38,6],[85,7],[90,11],[94,17],[98,12],[102,9],[107,21],[111,15],[115,11],[119,13],[123,22],[127,18],[131,10]]) {
+  rect(x+1,44-h,1,h,'k')
+  rect(x,48-h,4,h-3,'k')
+  if(h>=13)bar(x,49-h,4,'u')
+  for(let y=50-h;y<44;y+=3)put(x+1,y,'j')
+ }
+ for(const x of [0,8,144,152])pillar(x,10,48,9)
+ rect(0,42,160,6,'k')
+ bar(0,43,160,'e')
+ bar(0,44,160,'c')
+ for(let i of [0,16,128,144])hazard(i,43,16,4)
+ for(let i of [32,64,80,112])strip(i,43,16,'j')
+ ribs('e')
+ inlay(80,76)
+ for(let x of [16,128]) {
+  vent(x,48);vent(x,104)
+ }
+ strip(0,72,16,'R')
+ strip(0,80,16,'R')
+ railing(0,160)
 }
 function choir(){
  deck()
+ // Tall organ pipes. Alternate gold tubes and organ stops around ice-locked glass.
+ rect(0,16,160,32,'k')
+ for(const x of [0,8,16,40,48,104,112,136,144,152]){
+  rect(x+1,15,5,30,'m')
+  rect(x+2,15,2,30,'g')
+  rect(x+2,15,1,18,'a')
+  bar(x,33,7,'k');bar(x+1,34,5,'g')
+  bar(x+2,36,3,'k');bar(x+2,37,3,'k')
+  bar(x,42,8,'g');bar(x,43,8,'m')
+ }
+ for(let x of [28,124])glass(x+4,16)
+ for(let x of [0,48,96,144])pillar(x+1,16,48,14)
+ for(let x of [56,96])pillar(x,16,48,8)
+ for(let x of [0,48,96,144])light(x+8,44)
+ rect(64,28,32,16,'k')
+ stairs(64,36,32,12)
+ for(let i=0;i<5;i++) {
+  const tint='ecbdc'[i]
+  line(64+i,28,79,15+i,tint)
+  line(95-i,28,80,15+i,tint)
+ }
+ for(let y=28;y<36;y+=4) {
+  bar(66,y,4,'z');bar(90,y,4,'z')
+  bar(67,y,2,'J');bar(91,y,2,'J')
+ }
+ // Cool light pours down from the windows and fades into the floor.
+ for(let i=0;i<16;i++)for(let j=0;j<8;j++){
+  const x=32+(i>>1)+j, y=48+i
+  if(j===4)continue
+  if(i<8||((i+j)&1)){
+   if(screen[y][x]==='d')put(x,y,'e')
+   if(screen[y][159-x]==='d')put(159-x,y,'e')
+  }
+ }
+ // Inlaid green processional cloth marks the route to the nave.
+ rect(64,48,32,72,'N')
+ for(let y=48;y<120;y+=8) {
+  for(let x of [64,88])stamp(x,y,
+   '.z....z.\n.z.ww.z.\n.ww..ww.\n.z.ww.z.\n.z....z.\n.z.zz.z.\n.z....z.\n.z....z.',{w:'J'})
+ }
+ for(let i of [16,128]) {
+  for(let j of [48,104]) {
+   rect(i,j,16,16,'N')
+   frame(i+2,j+2,12,12,'z')
+   frame(i+5,j+5,6,6,'J')
+  }
+ }
+ ribs('w')
+ railing(0,160)
+}
+function cargoBox(x,y){
+ rect(x,y,16,16,'k')
+ rect(x+1,y+1,14,14,'m')
+ bar(x+1,y+1,14,'g');bar(x+1,y+2,14,'g')
+ frame(x+3,y+4,10,8,'k')
+ for(let i of [3,11]){
+  rect(x+i,y+2,2,12,'k')
+  rect(x+i,y+3,1,8,'g')
+ }
+ bar(x+6,y+6,4,'k');bar(x+6,y+8,4,'k')
+ bar(x+6,y+9,4,'g')
+ bar(x+2,y+14,12,'p')
+}
+function battery(x,y) {
+ rect(x,y,8,24,'k')
+ rect(x+1,y+5,6,16,'p')
+ rect(x+2,y+5,2,16,'R')
+ rect(x+2,y+1,4,4,'R')
+ bar(x+3,y,2,'h')
+ rect(x+2,y+2,1,15,'h')
+ rect(x,y+9,8,3,'k')
+ bar(x+1,y+20,6,'k')
+ bar(x+1,y+22,6,'h')
 }
 function cache(){
  deck()
+ for(let x of [0,48,96,144])pillar(x+2,12,48,12)
+ for(let x of [16,24,32,40,112,120,128,136])battery(x,16)
+ for(let i of [0,104])hazard(i,41,56,5)
+ for(let y of [17,24]){
+  strip(64,y,8,'j');strip(88,y,8,'j')
+ }
+ stairs(64,32,32,16)
+ for(let x of [56,96])pillar(x,16,48,8)
+ for(let x of [0,144]){
+  for(let y=48;y<120;y+=16)cargoBox(x,y)
+ }
+ for(let x of [16,32,112,128]){
+  vent(x,48);vent(x,104)
+ }
+ for(let x of [48,104]){
+  hazard(x,64,8,40)
+ }
+ for(let y of [56,104]){
+  rect(56,y,48,8,'b')
+  hazard(56,y+2,48,4)
+ }
+ railing(0,160)
 }
 function lift(){
  deck()
+ rect(0,16,160,32,'k')
+ for(let x of [0,24,120,144])pillar(x+3,14,48,10)
+ for(let x of [16,40,112,136])chain(x+2,14,39)
+ // Large illuminated elevator drum.
+ for(let x=48;x<112;x+=8){
+  rect(x,16,6,27,'b')
+  rect(x+1,16,2,26,'d')
+ }
+ for(let x of [48,96]){
+  hazard(x,17,16,4)
+  for(let y of [24,32])strip(x,y,16)
+ }
+ rect(64,16,32,29,'k')
+ frame(65,17,30,26,'c')
+ for(let r of [9,11])circle(80,29,r,'p')
+ stamp(76,25,skull,{g:'R',y:'h',m:'p',a:'R'})
+ hazard(48,43,64,4)
+ for(let x of [16,32,112,128])for(let y of [48,104])vent(x,y)
+ for(let x of [48,104]) {
+  rect(x,48,8,72,'b')
+  rect(x+2,48,2,72,'d')
+  rect(x+5,48,1,72,'d')
+  for(let y=48;y<120;y+=16)bar(x,y+1,8,'e')
+ }
+ for(let y of [48,112])for(let x of [16,112])hazard(x,y,32,5)
+ ribs('w')
+ for(let y of [64,80,96])strip(144,y,16)
+ railing(0,64)
+ railing(96,160)
+ stairs(64,116,32,12)
 }
 
 // One independent set of 2bpp tiles per room. No flips, no deduplication
