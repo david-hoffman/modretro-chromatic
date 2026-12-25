@@ -597,7 +597,7 @@
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "Make all gold!\nA flips a gem +\nits neighbors.",
+              "text": "Make all gold!\nA flips a plus\nshape (+).",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3
@@ -607,7 +607,7 @@
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "Arrows to aim\nStart: reset\nB: back to map",
+              "text": "Arrows to aim\nStart to reset\nB to map + save",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3
@@ -3070,7 +3070,7 @@
                                   {
                                     "command": "EVENT_TEXT",
                                     "args": {
-                                      "text": "Island star!\nStars: $16$ / 4\nBonus: 3 fish",
+                                      "text": "Island star!\nStars: $16$ / 4\nBonus: 3 blue",
                                       "position": "top",
                                       "speedIn": -3,
                                       "speedOut": -3

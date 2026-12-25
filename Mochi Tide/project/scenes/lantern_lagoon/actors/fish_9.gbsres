@@ -4,7 +4,7 @@
   "_index": 10,
   "symbol": "actor_luna_fish_9",
   "prefabId": "",
-  "name": "starfish +3",
+  "name": "starfish +1",
   "coordinateType": "tiles",
   "x": 12,
   "y": 13,
@@ -38,10 +38,10 @@
     {
       "command": "EVENT_VARIABLE_MATH",
       "args": {
-        "vectorX": "0",
+        "vectorX": "57",
         "other": "val",
         "operation": "add",
-        "value": 3,
+        "value": 1,
         "clamp": true
       },
       "id": "94619fb8-30c8-45ee-a8d2-ae283cd0f6ec"

@@ -126,7 +126,7 @@
                       {
                         "command": "EVENT_TEXT",
                         "args": {
-                          "text": "Island star!\nStars: $16$ / 4\nBonus: 3 fish",
+                          "text": "Island star!\nStars: $16$ / 4\nBonus: 3 blue",
                           "position": "top",
                           "speedIn": -3,
                           "speedOut": -3

@@ -3,8 +3,8 @@
   "variables": [
     {
       "id": "0",
-      "name": "Fish purse",
-      "symbol": "var_fish_purse"
+      "name": "Blue minnows",
+      "symbol": "var_blue_minnows"
     },
     {
       "id": "1",
@@ -280,6 +280,106 @@
       "id": "55",
       "name": "Duck style",
       "symbol": "var_duck_style"
+    },
+    {
+      "id": "56",
+      "name": "Pink salmon",
+      "symbol": "var_pink_salmon"
+    },
+    {
+      "id": "57",
+      "name": "Gold fish",
+      "symbol": "var_gold_fish"
+    },
+    {
+      "id": "58",
+      "name": "Shop choice",
+      "symbol": "var_shop_choice"
+    },
+    {
+      "id": "59",
+      "name": "Sakura cutoff",
+      "symbol": "var_sakura_cutoff"
+    },
+    {
+      "id": "60",
+      "name": "Crown cutoff",
+      "symbol": "var_crown_cutoff"
+    },
+    {
+      "id": "61",
+      "name": "Pay for roll",
+      "symbol": "var_pay_for_roll"
+    },
+    {
+      "id": "62",
+      "name": "Paid",
+      "symbol": "var_paid"
+    },
+    {
+      "id": "63",
+      "name": "Shop tutorial",
+      "symbol": "var_shop_tutorial"
+    },
+    {
+      "id": "64",
+      "name": "Guide topic",
+      "symbol": "var_guide_topic"
+    },
+    {
+      "id": "65",
+      "name": "Save choice",
+      "symbol": "var_save_choice"
+    },
+    {
+      "id": "66",
+      "name": "Erase choice",
+      "symbol": "var_erase_choice"
+    },
+    {
+      "id": "67",
+      "name": "Spare 67",
+      "symbol": "var_spare_67"
+    },
+    {
+      "id": "68",
+      "name": "Spare 68",
+      "symbol": "var_spare_68"
+    },
+    {
+      "id": "69",
+      "name": "Spare 69",
+      "symbol": "var_spare_69"
+    },
+    {
+      "id": "70",
+      "name": "Mint wish",
+      "symbol": "var_mint_wish"
+    },
+    {
+      "id": "71",
+      "name": "Berry wish",
+      "symbol": "var_berry_wish"
+    },
+    {
+      "id": "72",
+      "name": "Sora wish",
+      "symbol": "var_sora_wish"
+    },
+    {
+      "id": "73",
+      "name": "Ducky wish",
+      "symbol": "var_ducky_wish"
+    },
+    {
+      "id": "74",
+      "name": "Wishes granted",
+      "symbol": "var_wishes_granted"
+    },
+    {
+      "id": "75",
+      "name": "Room occupant",
+      "symbol": "var_room_occupant"
     }
   ],
   "constants": []

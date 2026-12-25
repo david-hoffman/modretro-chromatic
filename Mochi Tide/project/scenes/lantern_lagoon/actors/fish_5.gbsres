@@ -4,7 +4,7 @@
   "_index": 6,
   "symbol": "actor_luna_fish_5",
   "prefabId": "",
-  "name": "salmon +2",
+  "name": "salmon +1",
   "coordinateType": "tiles",
   "x": 7,
   "y": 29,
@@ -38,10 +38,10 @@
     {
       "command": "EVENT_VARIABLE_MATH",
       "args": {
-        "vectorX": "0",
+        "vectorX": "56",
         "other": "val",
         "operation": "add",
-        "value": 2,
+        "value": 1,
         "clamp": true
       },
       "id": "d2fb1966-325b-4ce6-a5a6-6d47620b9654"

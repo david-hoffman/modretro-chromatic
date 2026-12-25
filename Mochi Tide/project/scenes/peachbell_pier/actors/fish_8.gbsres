@@ -4,7 +4,7 @@
   "_index": 9,
   "symbol": "actor_peach_fish_8",
   "prefabId": "",
-  "name": "starfish +3",
+  "name": "starfish +1",
   "coordinateType": "tiles",
   "x": 54,
   "y": 5,
@@ -38,10 +38,10 @@
     {
       "command": "EVENT_VARIABLE_MATH",
       "args": {
-        "vectorX": "0",
+        "vectorX": "57",
         "other": "val",
         "operation": "add",
-        "value": 3,
+        "value": 1,
         "clamp": true
       },
       "id": "f82a85c2-1381-4efa-a994-ae2bab282c41"

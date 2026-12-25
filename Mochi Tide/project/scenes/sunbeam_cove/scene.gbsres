@@ -1377,10 +1377,10 @@
     {
       "command": "EVENT_VARIABLE_MATH",
       "args": {
-        "vectorX": "0",
+        "vectorX": "56",
         "other": "val",
         "operation": "add",
-        "value": 2,
+        "value": 1,
         "clamp": true
       },
       "id": "3bcc521f-ccbc-421b-a7ee-5b203c0f90c3"
@@ -1399,7 +1399,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Pink salmon! +2\nLast: gold!",
+        "text": "Pink salmon! +1\nLast: gold!",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3
@@ -1990,10 +1990,10 @@
     {
       "command": "EVENT_VARIABLE_MATH",
       "args": {
-        "vectorX": "0",
+        "vectorX": "57",
         "other": "val",
         "operation": "add",
-        "value": 3,
+        "value": 1,
         "clamp": true
       },
       "id": "7a7fd472-4b6d-40a5-aa74-46c320730fc6"
@@ -2012,7 +2012,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Gold fish! +3\nA full basket!",
+        "text": "Gold fish! +1\nA full basket!",
         "position": "top",
         "speedIn": -3,
         "speedOut": -3
@@ -2090,7 +2090,7 @@
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "Island star!\nStars: $16$ / 4\nBonus: 3 fish",
+              "text": "Island star!\nStars: $16$ / 4\nBonus: 3 blue",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3

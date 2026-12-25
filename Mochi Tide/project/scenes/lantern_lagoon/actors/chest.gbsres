@@ -68,7 +68,7 @@
     {
       "command": "EVENT_TEXT",
       "args": {
-        "text": "Star cache!\n5 bonus fish!",
+        "text": "Star cache!\n5 blue minnows!",
         "position": "bottom",
         "speedIn": -3,
         "speedOut": -3

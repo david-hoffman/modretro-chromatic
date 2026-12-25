@@ -4,7 +4,7 @@
   "_index": 2,
   "symbol": "actor_peach_fish_1",
   "prefabId": "",
-  "name": "salmon +2",
+  "name": "salmon +1",
   "coordinateType": "tiles",
   "x": 11,
   "y": 9,
@@ -38,10 +38,10 @@
     {
       "command": "EVENT_VARIABLE_MATH",
       "args": {
-        "vectorX": "0",
+        "vectorX": "56",
         "other": "val",
         "operation": "add",
-        "value": 2,
+        "value": 1,
         "clamp": true
       },
       "id": "c0bd19dc-82cf-4773-a3fb-c02486b0119e"

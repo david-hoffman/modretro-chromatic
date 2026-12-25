@@ -14,7 +14,10 @@ cfg.defaultFontId=uid('mochi font');
 write('assets/fonts/mochi.png',{...read('assets/fonts/bench-mono.png'),id:cfg.defaultFontId,name:'Mochi',symbol:'font_mochi',filename:'mochi.png'});
 fs.writeFileSync('assets/fonts/mochi.json',JSON.stringify({name:'Mochi',mapping:{}})+'\n');
 cfg.defaultPlayerSprites.ADVENTURE=cfg.defaultPlayerSprites.TOPDOWN=cfg.defaultPlayerSprites.PLATFORM=spr('mochi');cfg.defaultSpritePaletteIds=obj;cfg.startDirection='right';cfg.startAnimSpeed=7;cfg.colorCorrection='none';write('project/settings',cfg);
-let variables=['Fish purse','Treasure found','Wearing','Sakura unlocked','Crown unlocked','Spots unlocked','Menu choice','Capsule roll','Outfits found','Festival count','Help shown','Wardrobe choice','Pier star','Lagoon star','Grotto star','Cove star','Stars earned','Mission count','Spare','On map',...Array.from({length:9},(_,i)=>'Crystal '+(i+1)),'Cursor X','Cursor Y','Lit crystals','Puzzle round','Fish X','Swimming left','Cast held','Catch count','Last catch','Pull timer','Map visit','Hand X','Hand Y','Picked up','Room visited',...['Mint','Berry','Sora','Duck'].flatMap(k=>[k+' X',k+' Y',k+' style'])].map((name,i)=>({id:String(i),name,symbol:'var_'+name.toLowerCase().replaceAll(' ','_')}));
+let variables=['Blue minnows','Treasure found','Wearing','Sakura unlocked','Crown unlocked','Spots unlocked','Menu choice','Capsule roll','Outfits found','Festival count','Help shown','Wardrobe choice','Pier star','Lagoon star','Grotto star','Cove star','Stars earned','Mission count','Spare','On map',...Array.from({length:9},(_,i)=>'Crystal '+(i+1)),'Cursor X','Cursor Y','Lit crystals','Puzzle round','Fish X','Swimming left','Cast held','Catch count','Last catch','Pull timer','Map visit','Hand X','Hand Y','Picked up','Room visited',...['Mint','Berry','Sora','Duck'].flatMap(k=>[k+' X',k+' Y',k+' style']),
+  'Pink salmon','Gold fish','Shop choice','Sakura cutoff','Crown cutoff','Pay for roll','Paid','Shop tutorial',
+  'Guide topic','Save choice','Erase choice',...['67','68','69'].map(n=>'Spare '+n),
+  'Mint wish','Berry wish','Sora wish','Ducky wish','Wishes granted','Room occupant'].map((name,i)=>({id:String(i),name,symbol:'var_'+name.toLowerCase().replaceAll(' ','_')}));
 write('project/variables',{...read('project/variables'),variables});
 const ev=(s,args={},children)=>({command:'EVENT_'+s,args,...(children?{children}:{})});
 const num=value=>({type:'number',value}), variable=i=>({type:'variable',value:String(i)});
@@ -38,20 +41,9 @@ const labels=['Mochi','Sakura','Crown','Spots'];
 const swim=ev('ACTOR_SET_STATE',{actorId:'player',spriteStateId:'Swim',loopAnim:true});
 const wear=i=>[set(2,i),equip(i),when(19,1,[swim]),sound('hat')];
 const closet=[ev('MENU',{...menu(...labels,'Back').args,variable:'11'}),when(11,1,wear(0)),...[1,2,3].map(i=>when(11,i+1,[when(i+2,1,wear(i),[say('Still locked!\nSelect to roll.')])]))];
-const award=i=>[set(i+2,1),add(8,1),...wear(i),say(['','Sakura bloom!\nPetal soft.','Honey crown!\nRoyal fluff.','Lilac spots!\nDot, dot, dot.'][i])];
-const roll=i=>when(i+2,0,award(i),[when(i%3+3,0,award(i%3+1),award((i+1)%3+1))]);
 const wait=t=>ev('WAIT',{units:'frames',frames:num(t)});
-const capsule=actorId=>{
- const show=ev('ACTOR_SHOW',{actorId}),hide=ev('ACTOR_HIDE',{actorId});
- const pose=i=>ev('ACTOR_SET_FRAME',{actorId,frame:num(i)});
- const pop=[show,pose(0),sound('roll'),wait(7),pose(1),wait(6),pose(0),wait(5),pose(1),wait(5),pose(2),sound('prize'),wait(19),hide];
- return [when(8,3,[say('All 3 are yours!\nPick a look.'),...closet],[
- when(0,3,[
-   ev('CHOICE',{variable:'6',trueText:'Roll - 3 fish',falseText:'Maybe later'}),
-   when(6,1,[add(0,-3),ev('VARIABLE_MATH',{vectorX:'7',operation:'set',other:'rnd',minValue:1,maxValue:3}),...pop,when(7,1,[roll(1)],[when(7,2,[roll(2)],[roll(3)])])])
- ],[say('Fish: $00$ / 3\nFind more for\na capsule!')],'gte')
-])];
-};
+const {shop,fish:wallet}=require('./capsules.cjs');
+const earn=(kind,amount=1)=>[add(wallet[kind-1].id,amount)];
 const hide=[ev('ACTOR_COLLISIONS_DISABLE',{actorId:'$self$'}),ev('ACTOR_HIDE',{actorId:'$self$'})];
 // The same equipment is worn at sea and on land. At sea the up/down
 // directions reuse the horizontal paddling frames, not the climbing slot.
@@ -74,14 +66,38 @@ const noCollision=actorId=>ev('ACTOR_COLLISIONS_DISABLE',{actorId});
 const vanish=actorId=>ev('ACTOR_HIDE',{actorId});
 const quick=ev('TEXT_SET_ANIMATION_SPEED',{speedIn:0,speedOut:0,speed:1,allowFastForward:true});
 const savedLook=[1,2,3].map(j=>when(2,j,[equip(j)]));
-const controls=say('A jump or chat\nB run  Start bag\nSelect capsule');
+const controls=say('Hold A to jump\nB run   A chat\nStart for help');
 const mapHelp=say('Swim to an isle!\nA enter  B pass\n4 stars = show!');
-const pouch=[say('Fish: $00$\nOutfits: $08$/3\nSelect to roll.'),say('Blue  +1 fish\nPink  +2 fish\nGold  +3 fish')];
+const basics=say('Start for help\nSelect to roll\nMap autosaves!');
+const pouch=[say('Blue $00$  Pink $56$\nGold $57$\nOutfits $08$/3'),say('Select to roll.\nPick your fish,\nthen see odds.')];
+const rollHelp=[say('One roll wins\na new outfit.\nNo repeats!'),
+  say('3 blue > Sakura\n2 pink > Crown\n1 gold > Spots'),
+  say('Your pick has a\n75% chance if\nstill locked.'),
+  say('If owned, split\nodds equally.\nLast look wins!')];
+const saveHelp=[say('Autosave on the\nmap. Return to\nkeep new finds.'),
+  say('Keep your fish,\nlooks, stars\nand playhouse.'),say('Tasks restart.\nPress Start and\npick Continue.')];
+const guide=(map,task)=>[
+  ev('MENU',{...menu(map?'Explore':'Moves','Rolls','Saving','Back').args,layout:'dialogue',variable:'64'}),
+  when(64,1,map?[mapHelp,say('Top left   Pier\nTop right  Lamps\nMiddle     Home'),
+     say('Low left   Gems\nLow right  Fish\nB to pass docks')]:[controls,say('Jump from beside\nthe ice. Ride\nthe mint lifts!'),...task]),
+  when(64,2,rollHelp),when(64,3,saveHelp)
+];
+// GB Studio resumes inside the save script. Re-enter the map once on load
+// to restore badges, input callbacks and player animation with a safe spawn.
+const save=ev('SAVE_DATA',{saveSlot:0},{true:[],load:[go(4)]});
+const resume=ev('LOAD_DATA',{saveSlot:0});
+const welcome=ev('IF_SAVED_DATA',{saveSlot:0},{true:[
+  ev('MENU',{...menu('Continue','New game','Back').args,layout:'dialogue',variable:'65'}),
+  when(65,0,[go(0)]),when(65,1,[resume]),
+  when(65,2,[say('New game erases\nyour saved game.\nAre you sure?'),
+    ev('MENU',{...menu('Keep my save','Erase and start','Back').args,layout:'dialogue',variable:'66'}),
+    when(66,2,[],[go(0)])])
+],false:[]});
 const prompts=['Pier rescue','Lantern climb','Crystal puzzle','Reef fishing'];
 const prompt=(variable,a,b)=>ev('CHOICE',{variable:String(variable),trueText:a,falseText:b});
 const finish=(slot,reason)=>[
   sound('star'),say(reason),
-  when(12+slot,0,[set(12+slot,1),add(16,1),add(0,3),say('Island star!\nStars: $16$ / 4\nBonus: 3 fish')],[say('Welcome back!\nStars: $16$ / 4')]),
+  when(12+slot,0,[set(12+slot,1),add(16,1),...earn(1,3),say('Island star!\nStars: $16$ / 4\nBonus: 3 blue')],[say('Welcome back!\nStars: $16$ / 4')]),
   when(16,4,[when(9,0,[set(9,1),go(3)])]),go(4)
 ];
 const sky=(n,w,h=18)=>Array(w*h).fill(n);
@@ -117,16 +133,17 @@ function zone(index,bg,prefix,type,coords){
  }
  function tools(isMap,task){
    const box=actor('capsule','capsule',9,9,[],'','Lucky capsule');
-   const bag=[menu('Pouch','Outfit',isMap?'Stars':'Task','Help',isMap?'Finale':'Isles','Back'),
-     when(6,1,pouch),when(6,2,closet),when(6,3,task),when(6,4,[isMap?mapHelp:controls]),
+   const bag=[menu('Fish','Outfit',isMap?'Stars':'Task','Help',isMap?'Finale':'Isles',...(isMap?['Save']:[]),'Back'),
+     when(6,1,pouch),when(6,2,[...closet,...(isMap?[save]:[])]),when(6,3,task),when(6,4,guide(isMap,task)),
      when(6,5,isMap?[when(16,4,[go(3)],[say('Earn 4 stars\nfor fireworks!\nStars: $16$ / 4')])]:
-     [prompt(6,'Exit to isles','Keep playing'),when(6,1,[go(4)])])];
-   return [quick,set(19,isMap?1:0),vanish(box),...savedLook,...(isMap?[swim]:[]),on('select',capsule(box)),on('start',bag)]
+     [prompt(6,'Exit and save','Keep playing'),when(6,1,[go(4)])]),
+     ...(isMap?[when(6,6,[save,say('Game saved!\nPress Start and\npick Continue.')])]:[])];
+   return [quick,set(19,isMap?1:0),vanish(box),...savedLook,...(isMap?[swim]:[]),on('select',shop({ev,when,set,add,say,menu,prompt,sound,wear,closet,wait,num,save,actorId:box,isMap})),on('start',bag)]
  }
  return {s,dir,actor,trigger,id,tools}
 }
 writeScene(0,[waitKey('start','a'),ev('RNG_SEED'),sound('enter'),go(4)]);
-writeScene(3,[waitKey('start'),sound('enter'),go(4)]);
+writeScene(3,[{...save,audioKey:'save'},waitKey('start'),sound('enter'),go(4)]);
 // Four short pearl trails leave the open water at the center of the map.
 {
  const {s,actor,trigger,tools}=zone(4,'homechart','archipelago','ADVENTURE',[-248,0]);
@@ -143,7 +160,7 @@ writeScene(3,[waitKey('start'),sound('enter'),go(4)]);
    ])
  }
  trigger('cottage','Seal Cottage',8,1,4,4,[sound('enter'),prompt(6,'Seal playhouse','Swim on'),when(6,1,[go(7)])]);
- events.push(when(39,0,[set(39,1),mapHelp]));
+ events.push(when(39,0,[{...welcome,audioKey:'open'},set(39,1),mapHelp,basics]),save);
  writeScene(4,events)
 }
 // Use the same ice geometry for the painted ledges and the collision grid.
@@ -179,9 +196,9 @@ for(const i of [1,2]){
  events.push(set(17,0),set(1,0),say(night?'Lantern Lagoon\nLight 3 lamps.\nClimb to Sora!':'Peachbell Pier\nRescue 2 pups +\nfind the bell!'),when(10,0,[set(10,1),controls]));
  for(const [n,[x,y,v]] of L.fish.entries()){
    const key=['','minnow','salmon','starfish'][v];
-   actor('fish_'+n,key,x,y,[...hide,add(0,v),sound(['','minnow','salmon','gold'][v])],'1',key+' +'+v)
+   actor('fish_'+n,key,x,y,[...hide,...earn(v),sound(['','minnow','salmon','gold'][v])],'1',key+' +1')
  }
- actor('chest','chest',...L.chest,[...hide,set(1,1),sound('treasure'),...(night?[add(0,5),say('Star cache!\n5 bonus fish!','bottom')]:[say('Pearl Bell!\nPups free: $17$/2','bottom')])],'1',night?'Star cache':'Pearl Bell');
+ actor('chest','chest',...L.chest,[...hide,set(1,1),sound('treasure'),...(night?[...earn(1,5),say('Star cache!\n5 blue minnows!','bottom')]:[say('Pearl Bell!\nPups free: $17$/2','bottom')])],'1',night?'Star cache':'Pearl Bell');
  const [a,b]=L.friends;
  actor(a[2],a[2],a[0],a[1],[say(night?'Pudding: Jump up\naround the ice!\nHold A to soar!':'Mint: Jump from\nthe sides! Ride\nthe green lifts.'),say(tip)],'',night?'Pudding':'Mint');
  const hint=night?[say('Sora: $17$ of 3!\nLight the pink\nlamps below me.')]:[say('Berry: Missing\na pup? Look up\nby the lifts!'),...task];
@@ -233,7 +250,7 @@ for(const i of [1,2]){
  const move=(key,v,d)=>one(key,[when(v,d>0?13:5,[inc(v,d),sound('cursor')],[],'ne')]);
  const reset=[go(5)];
  events.push(when(32,0,setup([4]),setup([0,4,8])),
-    when(32,0,[say('Make all gold!\nA flips a gem +\nits neighbors.'),say('Arrows to aim\nStart: reset\nB: back to map')],[say('Last pattern!\nMake all 9 gold.')]),
+    when(32,0,[say('Make all gold!\nA flips a plus\nshape (+).'),say('Arrows to aim\nStart to reset\nB to map + save')],[say('Last pattern!\nMake all 9 gold.')]),
     loop([waitKey('a','b','left','right','up','down','start'),one('b',[go(4)]),one('start',reset),
       move('left',29,-4),move('right',29,4),move('up',30,-4),move('down',30,4),
       position('player',variable(29),variable(30)),
@@ -257,51 +274,7 @@ for(const i of [1,2]){
     when(33,140,[set(34,1)],[],'gte'),when(33,8,[set(34,0)],[],'lte'),
     when(34,0,[inc(33,i+2)],[inc(33,-i-2)]),wait(2)]}),
    position(target,num(11),num(10)),wait(12),position(target,num(11),num(7)),wait(16),vanish(target),
-   add(0,i+1),add(36,1),say(['Blue minnow! +1\nNext: salmon.','Pink salmon! +2\nLast: gold!','Gold fish! +3\nA full basket!'][i])];
+   ...earn(i+1),add(36,1),say(['Blue minnow! +1\nNext: salmon.','Pink salmon! +1\nLast: gold!','Gold fish! +1\nA full basket!'][i])];
  writeScene(6,[quick,...savedLook,set(36,0),...fish.map(vanish),say('Reel with A when\na fish is under\nthe float. B map'),...fish.flatMap(round),...finish(3,'A feast for the\nwhole island!')])
 }
-// Seal Cottage is free play. Positions and hats are kept for the whole
-// session. A carried friend has a temporary position until it is dropped.
-{
- const {s,actor}=zone(7,'playhouse','playhouse','TOPDOWN',[-496,0]);
- s.playerSpriteSheetId=spr('heartpin');
- const px=(actorId,x,y)=>ev('ACTOR_SET_POSITION',{actorId,x,y,units:'pixels'});
- const copy=(dest,src)=>ev('SET_VALUE',{variable:String(dest),value:variable(src)});
- const at=(x,y,t)=>ev('IF',{condition:comparison('and',comparison('eq',variable(x),variable(40)),comparison('eq',variable(y),variable(41)))},{true:t,false:[]});
- const cast=[['Mint','pal_mint',12,88],['Berry','pal_berry',52,120],['Sora','pal_sora',92,88],['Ducky','ducktoy',132,120]]
-  .map(([name,key,x,y],i)=>({
-    id:actor(key,key,Math.floor(x/8),y/8,[],'',name,{animate:false,animSpeed:255}),
-    slot:i+1,x:44+i*3,y:45+i*3,hat:46+i*3,start:[x,y]
-  }));
- const frame=(p)=>ev('ACTOR_SET_FRAME',{actorId:p.id,frame:variable(p.hat)});
- const dress=p=>[inc(p.hat,1),when(p.hat,3,[set(p.hat,0)]),frame(p),sound('hat')];
- const help=[say('A pick up / drop\nArrows to move\nB back to sea'),
-   say('Drop by fridge,\ntub, hats or bed!\nSelect: new hat')];
- const place=(p,react=false)=>{
-   const rest=[px(p.id,variable(p.x),variable(p.y))];
-   if(p.slot===4)return [...rest,setFrame(p.id,0)];
-   return [...rest,frame(p),when(p.y,56,[
-       when(p.x,12,[setFrame(p.id,5),...(react?[sound('snack')]:[])]),
-       when(p.x,52,[setFrame(p.id,4),...(react?[sound('bath')]:[])]),
-       ...(react?[when(p.x,92,dress(p))]:[]),
-       when(p.x,132,[setFrame(p.id,3),...(react?[sound('sleep')]:[])])])]
- };
- const grab=cast.map(p=>at(p.x,p.y,[set(42,p.slot),sound('grab'),setFrame('player',1),frame(p)]));
- const drop=cast.map(p=>when(42,p.slot,[
-   ...cast.filter(o=>o!==p).map(o=>at(o.x,o.y,[copy(o.x,p.x),copy(o.y,p.y),...place(o)])),
-   copy(p.x,40),copy(p.y,41),sound('drop'),...place(p,true),set(42,0),setFrame('player',0)
- ]));
- const move=(key,v,d,bound)=>one(key,[when(v,bound,[inc(v,d)],[],'ne')]);
- const showHand=()=>px('player',variable(40),comparison('sub',variable(41),num(26)));
- const refresh=[showHand(),...cast.map(p=>when(42,p.slot,[px(p.id,variable(40),comparison('sub',variable(41),num(4)))]))];
- const select=cast.slice(0,3).map(p=>when(42,p.slot,dress(p),[when(42,0,[at(p.x,p.y,dress(p))])]));
- writeScene(7,[quick,set(42,0),set(40,12),set(41,88),setFrame('player',0),showHand(),
-   when(43,0,cast.flatMap(p=>[set(p.x,p.start[0]),set(p.y,p.start[1]),set(p.hat,0)])),
-   ...cast.flatMap(p=>[noCollision(p.id),...place(p)]),
-   when(43,0,[set(43,1),...help]),
-   loop([waitKey('up','down','left','right','a','b','select','start'),
-     one('b',[go(4)]),one('start',help),
-     move('left',40,-40,12),move('right',40,40,132),move('up',41,-32,56),move('down',41,32,120),
-     one('a',[when(42,0,grab,drop)]),one('select',select),...refresh,wait(1)])
- ]);
-}
+require('./playhouse/room.cjs')({zone,spr,writeScene,ev,num,variable,comparison,when,set,inc,say,sound,setFrame,noCollision,vanish,quick,go,one,loop,waitKey,wait,earn});
