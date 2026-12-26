@@ -4,11 +4,11 @@
 #include <string.h>
 
 Run g;
-UINT8 mode, sel, tick, keys, tap, serial, best;
+UINT8 game_mode, sel, tick, keys, tap, serial, best;
 static UINT16 seed;
 static UINT8 prev;
-static const UINT8 capacity[COUNT] = {38, 26, 9, 30, 21};
-static const UINT8 counts[] = {4, 5, 7, 7, 4, 5, 0};
+static const UINT8 capacity[COUNT] = {42, 30, 13, 36, 32};
+static const UINT8 counts[] = {6, 8, 12, 11, 5, 8, 0};
 
 UINT8 roll(void) BANKED {
     seed ^= seed << 7;
@@ -37,39 +37,47 @@ static void refill(UINT8 full) {
         if (!g.hp[i]) continue;
         if (full) g.ammo[i]=n;
         else {
-            UINT8 more = (n >> 3) + 1 + g.perk[RELOAD];
+            UINT8 more = (n >> 2) + 1 + g.perk[RELOAD];
             g.ammo[i] = (g.ammo[i]+more>n) ? n : g.ammo[i]+more;
         }
     }
 }
 
 void switch_role(void) BANKED {
-    if (!g.alive) return;
+    if (!g.alive || (g.alive==1 && g.hp[g.active])) return;
     do {
         ++g.active;
         if (g.active>=COUNT) g.active=0;
     } while (!g.hp[g.active]);
-    g.cool=6;
+    // One world position, one facing. The incoming Marine brings his own
+    // armour, weapon, ammo and cooldown. Rounds already fired keep travelling.
+    g.blade=g.flash=g.notice=g.wasHit=0;
     audio(CLICK);
 }
 
-void begin_room(UINT8 dest, UINT8 x, UINT8 y) BANKED {
-    g.room=dest; g.x=x; g.y=y; g.left=0; g.wave=12;
-    g.guard=g.flash=g.burn=g.tracer=g.pickup=g.pickupHint=g.hurt=g.blade=0;
-    g.entry=68;
+static void enter(UINT8 dest, UINT8 x, UINT8 y, UINT8 face) {
+    audio(SCAN);
+    g.room=dest; g.left=0; g.wave=26;
+    place_player(x,y,face);
+    g.notice=g.healing=g.assist=g.sentry.ttl=0;
+    memset(g.cool,0,sizeof g.cool);
+    memset(g.shot,0,sizeof g.shot);
+    g.flash=g.burn=g.pickup=g.pickupHint=g.hurt=g.blade=0;
+    g.pack=g.acid=g.wasHit=0;
+    g.interval=dest==HULL ? 190 : 110;
     memset(g.mob,0,sizeof g.mob);
     if (!(g.cleared & BIT(dest))) g.left=counts[dest];
     if (dest==SANCTUM) {
-        g.sign=g.pulse=g.time=0;
-        g.boss=0;
+        g.sign=g.time=0;
+        g.boss=g.bossHP=0;
         g.left=2;
     }
     if (dest==HULL && !g.relic) {
-        g.pickup=CRYSTAL; g.px=111; g.py=75;
+        g.pickup=CRYSTAL; g.px=191; g.py=136;
     } else if (dest==CHOIR && !g.escort) {
-        g.pickup=PSYKER; g.px=78; g.py=64;
+        g.pickup=PSYKER; g.px=128; g.py=82;
     } else if (dest==CACHE && !g.loot) {
-        g.pickup=SUPPLY; g.px=80; g.py=90;
+        g.pickup=SUPPLY; g.px=128; g.py=179;
     }
     redraw();
 }
@@ -80,17 +88,17 @@ static void start_run(void) {
     seed ^= (UINT16)DIV_REG << 8;
     if(!seed) seed=0x14e9;
     g.mutation=roll()%3;
-    g.alive=5; g.maxhp=4;
+    g.alive=5; g.maxhp=4; g.kits=3;
     for (UINT8 i=0;i<COUNT;i++) g.hp[i]=g.maxhp;
     g.level=1; g.need=6;
     refill(1);
-    mode=BRIEF;
+    game_mode=BRIEF;
     panel();
 }
 
 void award(UINT8 n) BANKED {
     g.xp+=n;
-    if (g.xp<g.need || mode!=PLAY) return;
+    if (g.xp<g.need || game_mode!=PLAY) return;
     g.xp-=g.need;
     g.need+=4; ++g.level;
     for (UINT8 i=0;i<3;i++) {
@@ -99,7 +107,7 @@ void award(UINT8 n) BANKED {
         while ((i && v==g.offer[0]) || (i==2 && v==g.offer[1]) || g.perk[v]>=2);
         g.offer[i]=v;
     }
-    mode=DRAFT; sel=0;
+    game_mode=DRAFT; sel=0;
     audio(DING); panel();
 }
 
@@ -112,24 +120,53 @@ void choose_upgrade(void) BANKED {
     }
     if (id==RELOAD) refill(1);
     g.hurt=35;
-    mode=PLAY;
+    game_mode=PLAY;
     redraw();
     audio(DING);
 }
 
-static void enter(UINT8 dest, UINT8 x, UINT8 y, UINT8 face) {
-    g.face=face;
-    audio(SCAN);
-    begin_room(dest,x,y);
+// All entrances are centered on a lit chevron. Keep the prompt and trigger paired.
+UINT8 exit_action(void) BANKED {
+    if (g.pickup || !(g.cleared&BIT(g.room))) return STAY;
+    UINT8 across=SY>=106 && SY<=166;
+    UINT8 center=SX>=98 && SX<=158;
+    switch (g.room) {
+        case HULL: return SX>=212 && across ? NEXT : STAY;
+        case NAVE:
+            if (SX>=212 && across) return EAST_GATE;
+            if (SY<=76 && center) return BREACH;
+            return STAY;
+        case CROSS:
+            if (SY>=197 && !g.loot) return DETOUR;
+            return SY<=76 ? LIFT_GATE : STAY;
+        case LIFT: return SX<=44 && across ? NEXT : STAY;
+        default: return SY<=76 && center ? NEXT : STAY;
+    }
 }
 
-// Room exits are explicit so a breach is permanent and the cache is optional.
+static void field_dressing(void) {
+    g.notice=68; g.healing=0;
+    if (!g.kits) { audio(CLICK); return; }
+    for (UINT8 i=0; i<COUNT; ++i) {
+        if (!g.hp[i] || g.hp[i]==g.maxhp) continue;
+        g.hp[i]+=2;
+        if (g.hp[i]>g.maxhp) g.hp[i]=g.maxhp;
+        g.healing=1;
+    }
+    if (g.healing) { --g.kits; audio(DING); }
+    else audio(CLICK);
+}
+
 static void interact(void) {
     if (g.pickup && g.pickupHint) {
         if (g.pickup==CRYSTAL) g.relic=1;
-        if (g.pickup==PSYKER) g.escort=1;
+        if (g.pickup==PSYKER) {
+            // Keep her at the rescue point when the Marine picks her up.
+            g.pilgrimX=g.px; g.pilgrimY=g.py;
+            g.escort=1;
+        }
         if (g.pickup==SUPPLY) {
-            g.loot=1; refill(1);
+            g.loot=1; refill(1); g.kits=3;
             for (UINT8 i=0;i<COUNT;i++) if(g.hp[i]) g.hp[i]=g.maxhp;
         }
         g.pickup=g.pickupHint=0;
@@ -137,65 +174,72 @@ static void interact(void) {
         award(2);
         return;
     }
-    if (g.room!=SANCTUM && (g.cleared & BIT(g.room)) && !g.pickup) {
-        // The linear rooms accept B anywhere. Route decisions use position.
+    UINT8 action=exit_action();
+    if (action!=STAY) {
         switch (g.room) {
-            case HULL: enter(CHOIR,26,80,EAST); return;
-            case CHOIR: enter(NAVE,80,109,NORTH); return;
+            case HULL: enter(CHOIR,46,136,EAST); return;
+            case CHOIR: enter(NAVE,128,198,NORTH); return;
             case NAVE:
-                if (g.x>=112) { enter(CROSS,22,80,EAST); return; }
-                if (g.y<=68) { g.breach=1; enter(SANCTUM,80,108,NORTH); return; }
+                if (action==EAST_GATE) { enter(CROSS,46,136,EAST); return; }
+                if (action==BREACH) { g.breach=1; enter(SANCTUM,128,176,NORTH); return; }
                 break;
             case CROSS:
-                if (g.y>=96 && !g.loot) { enter(CACHE,80,52,SOUTH); return; }
-                if (g.y<=66) { enter(LIFT,80,105,NORTH); return; }
+                if (action==DETOUR) { enter(CACHE,128,73,SOUTH); return; }
+                if (action==LIFT_GATE) { enter(LIFT,128,197,NORTH); return; }
                 break;
-            case CACHE: enter(CROSS,80,104,NORTH); return;
-            case LIFT: enter(SANCTUM,133,80,WEST); return;
+            case CACHE: enter(CROSS,128,197,NORTH); return;
+            case LIFT: enter(SANCTUM,208,136,WEST); return;
         }
     }
-    g.guard=!g.guard; g.gx=g.x; g.gy=g.y;
-    g.assist=1;
-    audio(CLICK);
+    if(g.active==MEDIC) field_dressing();
 }
 
 static void play(void) {
-    if (tap & J_START) { mode=MAP; panel(); return; }
+    if (tap & J_START) { game_mode=MAP; audio(SCAN); panel(); return; }
     if (tap & J_SELECT) switch_role();
-    if (tap & J_B) { interact(); return; }
+    if ((tap & (J_B|J_SELECT))==J_B && (g.pickupHint || g.active==MEDIC || exit_action())) {
+        interact();
+        if(game_mode==PLAY) { sprites(); hud(); }
+        return;
+    }
     UINT8 wasClear=g.cleared;
     fight();
     if (g.kills>best) best=g.kills;
-    if (mode!=PLAY) return;
     if (wasClear!=g.cleared) {
         refill(0);
         if (g.hp[MEDIC] && g.hp[g.active]<g.maxhp) ++g.hp[g.active];
         audio(DING);
     }
+    if (game_mode!=PLAY) return;
+    track();
     sprites();
     hud();
 }
 
 static void update(void) {
-    if (mode==PLAY) { play(); return; }
+    if (game_mode==PLAY) { play(); return; }
     if (!tap) return;
-    if (mode==TITLE || mode==LOST || mode==WON) {
+    if (game_mode==TITLE || game_mode==LOST || game_mode==WON) {
         if (tap&(J_A|J_START)) { audio(SCAN); start_run(); }
-    } else if (mode==BRIEF) {
+    } else if (game_mode==BRIEF) {
         if (tap&(J_A|J_START)) {
-            mode=PLAY;
-            enter(HULL,38,82,EAST);
+            game_mode=PLAY;
+            enter(HULL,50,136,EAST);
         }
-    } else if (mode==DRAFT) {
-        if (tap&(J_UP|J_LEFT|J_DOWN|J_RIGHT)) {
+    } else if (game_mode==DRAFT) {
+        if (tap&(J_A|J_START)) choose_upgrade();
+        else if (tap&(J_UP|J_LEFT|J_DOWN|J_RIGHT)) {
             sel=(sel+((tap&(J_UP|J_LEFT)) ? 2 : 1))%3;
-            audio(CLICK); panel();
-        } else if (tap&(J_A|J_START)) choose_upgrade();
-    } else if (mode==MAP || mode==KIT) {
+            audio(CLICK); level_up();
+        }
+    } else if (game_mode==MAP || game_mode==ROUTE || game_mode==KIT) {
         if (tap&(J_SELECT|J_RIGHT|J_LEFT)) {
-            mode=mode==KIT ? MAP : KIT; panel();
+            if (tap&J_LEFT) game_mode=game_mode==MAP ? KIT : game_mode-1;
+            else game_mode=game_mode==KIT ? MAP : game_mode+1;
+            audio(CLICK);
+            panel();
         } else if (tap&(J_A|J_B|J_START)) {
-            mode=PLAY; redraw();
+            game_mode=PLAY; redraw();
         }
     }
 }
@@ -208,19 +252,21 @@ void dw_main(void) OLDCALL BANKED {
     remove_VBL(VBL_isr);
     ENABLE_OAM_DMA;
     SCX_REG=SCY_REG=0;
-    LCDC_REG=LCDCF_BG8000|LCDCF_OBJ16|LCDCF_OBJON|LCDCF_BGON;
+    LCDC_REG=LCDCF_WIN9C00|LCDCF_BG8000|LCDCF_OBJ16|LCDCF_OBJON|LCDCF_BGON;
     enable_interrupts();
     NR52_REG=0x80; NR50_REG=0x77; NR51_REG=0xff;
-    mode=TITLE;
+    game_mode=TITLE;
     seed=0x639b;
     panel();
     while(1) {
         vsync();
+        // The default VBlank handler just copied the matching sprite list.
+        if (game_mode==PLAY) { SCX_REG=g.camX; SCY_REG=g.camY; }
         ++tick;
         keys=joypad();
         tap=keys & ~prev;
         prev=keys;
-        if (mode==TITLE || mode==WON || mode==LOST) ++seed;
+        if (game_mode==TITLE || game_mode==WON || game_mode==LOST) ++seed;
         update();
     }
 }

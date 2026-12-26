@@ -2,5 +2,6 @@
 #ifndef DW_UNITS_H
 #define DW_UNITS_H
 #include <gb/gb.h>
+// 24 consecutive tiles per role: side, down, up, each still then walking.
 void dw_units(void) BANKED;
 #endif

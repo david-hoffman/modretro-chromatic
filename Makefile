@@ -1,6 +1,9 @@
-.PHONY: check check-floe check-mochi-tide
+.PHONY: check check-floe check-mochi-tide check-deathwatch
 
-check: check-floe check-mochi-tide
+check: check-floe check-mochi-tide check-deathwatch
+
+check-deathwatch:
+	python3 -B DeathwatchDeck/tools/check.py
 
 check-floe:
 	python3 -B Floe/tools/check.py

@@ -29,3 +29,6 @@ node_modules/
 /*/build/*
 !/Floe/build/Floe-v1.gbc
 !/Mochi Tide/build/Mochi Tide.gbc
+!/DeathwatchDeck/build/Deathwatch-Deck01.gbc
+!/DeathwatchDeck/build/Deathwatch-Deck01-v2.1.gbc
+!/DeathwatchDeck/build/Deathwatch-Deck01-v3.gbc
