@@ -1,0 +1,116 @@
+{
+  "_resourceType": "sprite",
+  "id": "ffe12742-2ee7-4d3c-ad03-a11990b28007",
+  "name": "line_bead",
+  "symbol": "sprite_line_bead",
+  "states": [
+    {
+      "id": "534d7f2f-b343-4c19-a4d2-4ab9ea280c55",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "cb54a616-e971-452f-aca0-628f89972ac0",
+          "frames": [
+            {
+              "id": "e40a8b7d-b2a9-4306-a6ac-cc7cd4eb8f87",
+              "tiles": [
+                {
+                  "id": "5c2e8490-363f-457b-a442-c0f90b4f551b",
+                  "x": 4,
+                  "y": 4,
+                  "sliceX": 0,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 6,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dd9c261d-9840-46aa-ab72-b4e3fc3fb89b",
+          "frames": [
+            {
+              "id": "446685da-dca5-4790-aa25-48cb45ac2f90",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "67af0b77-e06b-4788-a75d-583c5b9c0670",
+          "frames": [
+            {
+              "id": "27de40e0-ad31-4b4d-ad7e-faaa993d2b22",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "1368cb01-25c6-40ac-a983-f302332a56e8",
+          "frames": [
+            {
+              "id": "091f9209-8d4c-40d2-a6ec-b2b32522e853",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "2acc9972-f244-4ca8-ad34-0fb61e49dd35",
+          "frames": [
+            {
+              "id": "7ab7f8e4-64ac-4853-ae8d-2d4e405152ad",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "45785596-7049-4962-a86b-175c3f36c8b5",
+          "frames": [
+            {
+              "id": "5153f679-2b06-4e66-a292-78e09d223285",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a599bce4-242a-4bdb-a2da-664012fdf4e1",
+          "frames": [
+            {
+              "id": "5be33ce7-66cc-4ceb-ab59-ff256a115708",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "c73b2296-857d-4735-a48a-62a30f9de7ce",
+          "frames": [
+            {
+              "id": "994d725f-a417-48de-a979-a3ba6fee36c7",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 1,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 8,
+  "canvasHeight": 16,
+  "boundsX": 1,
+  "boundsY": -6,
+  "boundsWidth": 14,
+  "boundsHeight": 14,
+  "animSpeed": 9,
+  "filename": "line_bead.png",
+  "width": 8,
+  "height": 16,
+  "checksum": "c75c7b64b9ed3a2fabe94216a471a2ccd693d5e5"
+}

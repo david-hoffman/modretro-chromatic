@@ -6,8 +6,8 @@
     "sprite": {
       "profile": "native_metadata",
       "metadataPath": "art/playmates/pal_mint.png.gbsres",
-      "sourceSha256": "310d0cfca258b5d1bd2c6c5d70e18fd1c315869b56f09c7e817a8b4aa26edd78",
-      "metadataSha256": "7616f0e369614a46c91e9674dc72c9c93b949b6ed1ba75140fef3c14ad50133f"
+      "sourceSha256": "4113645fe1b3571109d36ecf450547b2b8e720512861833ec5b4e2ae03c7afba",
+      "metadataSha256": "0106dfb65c88a6c2b5b52224a56cf623d9a1778289cc51e062dd2d0f2fd0d9b9"
     }
   },
   {
@@ -17,8 +17,8 @@
     "sprite": {
       "profile": "native_metadata",
       "metadataPath": "art/playmates/pal_sora.png.gbsres",
-      "sourceSha256": "3b6a0cbb68ec1461ce5aeccea4619ac7f02ac927171d7a5ddd68994b2e7766c6",
-      "metadataSha256": "8bb3aaee5d8c50efeab388443ec41eac457cde149d1d4c3a1602b68100fef3f7"
+      "sourceSha256": "c024d048b80628448b8383f5239164286cafa37e08f01e7c0e7a16996b4d38a1",
+      "metadataSha256": "13b3455335dfd57f4381e453c5a370ab15caced1084f517de0ba8c50fdb395d9"
     }
   },
   {
@@ -28,8 +28,8 @@
     "sprite": {
       "profile": "native_metadata",
       "metadataPath": "art/playmates/pal_berry.png.gbsres",
-      "sourceSha256": "0b165942344623702a2f13a26bcf86964f4533aa29b3dd7d244731d471a5276b",
-      "metadataSha256": "8c108988a3e45b98529492163cef544f47f376d77561899c634cde2a0cf76d8d"
+      "sourceSha256": "e320b1bac2894ebfd13df21a5a759f21be1d3275389b0cfa25ee550ea784ae0c",
+      "metadataSha256": "bb81618a49b84e1ab777dfe7af6ce14b47155ce8b6577a4dde981a14a2b91a74"
     }
   },
   {

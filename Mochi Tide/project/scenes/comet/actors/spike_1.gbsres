@@ -1,0 +1,205 @@
+{
+  "_resourceType": "actor",
+  "id": "85b7bcc9-5f9c-4e57-a4db-2a19c6a0e7ba",
+  "_index": 13,
+  "symbol": "actor_comet_spike_1",
+  "prefabId": "",
+  "name": "Prickly puffer",
+  "coordinateType": "tiles",
+  "x": 27,
+  "y": 14,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "7d0ac7fd-35e2-4adc-a9d8-7376901c728c",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 0.5,
+  "animSpeed": 7,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "70ae9a10-63a9-4f48-a200-3fc02c391df0",
+        "priority": "medium"
+      },
+      "id": "85fa47f6-88b4-4665-a9ec-5a2f7bb383b2"
+    },
+    {
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "plat_vel_x",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "0c44679e-896c-40b7-aa9f-816e6595cec4"
+    },
+    {
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "plat_vel_y",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "06fb48a5-a636-4d3d-a8e7-318a3ae03414"
+    },
+    {
+      "command": "EVENT_PLATFORMER_STATE_SET",
+      "args": {
+        "state": "fall"
+      },
+      "id": "faa7d10a-7f5d-4203-aeed-8a481b6867ac"
+    },
+    {
+      "command": "EVENT_ACTOR_SET_POSITION",
+      "args": {
+        "actorId": "player",
+        "x": {
+          "type": "number",
+          "value": 23
+        },
+        "y": {
+          "type": "number",
+          "value": 14
+        },
+        "units": "tiles"
+      },
+      "id": "2da56d3c-8a02-4775-a5d0-4aa00177adaa"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "338fef9c-ead9-44ea-a636-1ccd0ef29d3b"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 3
+        }
+      },
+      "id": "4c7755e5-f6f4-4525-a981-a38b632e6bc8"
+    },
+    {
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "a07f5ee2-2e68-4298-a69b-c1714e47885a"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 3
+        }
+      },
+      "id": "3d4de6ac-745f-4426-ab0c-6e84d384e7ef"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "cb9ad7b6-c503-4cfc-acc4-4bf3700f1299"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 3
+        }
+      },
+      "id": "14c9d0b8-5dce-42dc-a3ac-0be3cb8b720a"
+    },
+    {
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "b23969f5-be4e-4387-a2bf-64dfe15f3655"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [
+    {
+      "command": "EVENT_ACTOR_MOVE_TO",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 30
+        },
+        "y": {
+          "type": "number",
+          "value": 14
+        },
+        "units": "tiles",
+        "moveType": "diagonal",
+        "collideWith": [],
+        "lockDirection": []
+      },
+      "id": "7edf0b40-8569-452b-a619-61188787b2b9"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 6
+        }
+      },
+      "id": "ea7ac29b-14bd-430d-ab7f-13b6b9b40cf4"
+    },
+    {
+      "command": "EVENT_ACTOR_MOVE_TO",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 27
+        },
+        "y": {
+          "type": "number",
+          "value": 14
+        },
+        "units": "tiles",
+        "moveType": "diagonal",
+        "collideWith": [],
+        "lockDirection": []
+      },
+      "id": "117615fa-9d8b-4e7e-afe9-a2154bbcec3e"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 6
+        }
+      },
+      "id": "3bbecc7e-d3ae-4a7f-a832-2163f97abfa4"
+    }
+  ],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

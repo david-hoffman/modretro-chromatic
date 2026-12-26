@@ -1,0 +1,395 @@
+{
+  "_resourceType": "trigger",
+  "id": "a6c0ae82-19e1-43f0-a403-a1d194b18df8",
+  "_index": 0,
+  "symbol": "trigger_comet_arrival",
+  "prefabId": "",
+  "name": "Home stretch",
+  "x": 75,
+  "y": 11,
+  "width": 5,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "17"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 4
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SOUND_PLAY_EFFECT",
+            "args": {
+              "type": "c3bd78f3-6c83-4e40-a7e0-9edda0620769",
+              "priority": "high"
+            },
+            "id": "46affa6e-067b-48f5-a86e-128600d37591"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Sora: The comet\nfound its way\nhome!",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "e5300f55-9ac8-4818-a582-ed53f6a659b3"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "80"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "lt",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "77"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "77",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "c8131367-e103-4b1f-a52b-cc8d704aa0fe"
+                      },
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "13",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "90885c57-13bc-4a98-a7d1-793fb7cdb6fb"
+                      },
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "16",
+                          "other": "val",
+                          "operation": "add",
+                          "value": 1,
+                          "clamp": true
+                        },
+                        "id": "5307e5d1-d203-4474-a2b5-1f13be99904b"
+                      },
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "0",
+                          "other": "val",
+                          "operation": "add",
+                          "value": 3,
+                          "clamp": true
+                        },
+                        "id": "6f728988-ebdb-40c8-a875-b2cb8f903add"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Star $16$/4  +3 blue\nNew course!\nComet Crossing",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "5562564c-559f-4b6b-a997-83779c22aa23"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Nice replay!\nStars $16$/4\nPearls $90$/6",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "355748cb-e917-4880-a8cc-eefab7b08611"
+                      }
+                    ]
+                  },
+                  "id": "e1aa4934-d834-473d-a2ab-68baf3b23101"
+                }
+              ],
+              "false": []
+            },
+            "id": "e9d95e03-5a49-4d4d-ab03-93e3f6b76031"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "80"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 2
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "lt",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "77"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "77",
+                          "value": {
+                            "type": "number",
+                            "value": 2
+                          }
+                        },
+                        "id": "c5395d3d-02d1-424a-a94b-8b331a07f152"
+                      },
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "90",
+                          "other": "val",
+                          "operation": "add",
+                          "value": 1,
+                          "clamp": true
+                        },
+                        "id": "d3f54861-5449-4462-ac31-f2c0785c025d"
+                      },
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "57",
+                          "other": "val",
+                          "operation": "add",
+                          "value": 1,
+                          "clamp": true
+                        },
+                        "id": "0fb73bce-00d2-4832-aebb-e62c80cf7ddd"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Pearls $90$/6\nGold fish +1\nIsland complete!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "78837130-b7c2-46da-a543-720ae09e6618"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "90"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 6
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "All six pearls!\nFireworks now\nhave an encore!",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "6b38264e-f138-4528-a114-1961cc3d2510"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "bce15f0e-7cff-4f06-aab1-8be2dd98a1d9"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Nice replay!\nStars $16$/4\nPearls $90$/6",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "7404e6d3-d037-4b54-ae29-a86e5fbfade7"
+                      }
+                    ]
+                  },
+                  "id": "00fbfb68-2273-4751-ac41-181fd3c9b987"
+                }
+              ],
+              "false": []
+            },
+            "id": "d393c633-31c6-469f-ad34-7b4a31fece40"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "16"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 4
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "9"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "9",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "11019087-4351-4f61-a102-28a3e622e86a"
+                      },
+                      {
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "fbfcbf68-495e-59ad-a328-5fca2b10e983",
+                          "x": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "direction": "right",
+                          "fadeSpeed": 2
+                        },
+                        "id": "e53a0368-a2da-4224-aa9a-f1cc006ff8f7"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "21e725b1-9def-42a2-acf9-87b48804df93"
+                }
+              ],
+              "false": []
+            },
+            "id": "fead411f-01ec-4dc4-a7f0-1c72c8ada46a"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 9
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "1d0784f1-1ab5-4585-a112-d31a64dd8ea2"
+          }
+        ],
+        "false": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Lamps $17$/4\nOne is down by\nthe tide.",
+              "position": "top",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "0a46b360-0260-432d-af1b-4da427fbe0d7"
+          }
+        ]
+      },
+      "id": "450fc353-5851-40d8-a350-a8d7d98c664a"
+    }
+  ],
+  "leaveScript": []
+}

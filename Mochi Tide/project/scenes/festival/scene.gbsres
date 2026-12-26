@@ -2,7 +2,7 @@
   "_resourceType": "scene",
   "id": "fbfcbf68-495e-59ad-a328-5fca2b10e983",
   "_index": 3,
-  "type": "LOGO",
+  "type": "TOPDOWN",
   "name": "Festival",
   "symbol": "scene_festival",
   "x": 0,
@@ -20,9 +20,18 @@
     "8bd49053-217a-59cb-b3b6-7c800480592f",
     "290cf368-3087-521f-8448-7b1ab9cf4ba1",
     "a9e5d7fe-e00b-5ab1-a63c-6e052dbdd861",
-    "default-ui"
+    "d36131e5-1351-521d-8549-44c4351d2991"
   ],
-  "spritePaletteIds": [],
+  "spritePaletteIds": [
+    "c4a57b57-bd73-48a2-a0af-ca860b11685f",
+    "01ad458c-15b2-4f55-a2ca-19fa6579a3d5",
+    "f3456fcd-fe96-4ae0-aa93-a7ee52809e59",
+    "8f3b62c0-7194-45b1-aeb9-09d47a9b188c",
+    "2de62d07-4898-450c-a629-a230fab8e563",
+    "2d80ebe5-2b7c-5c73-ba3d-2d71cf2776d8",
+    "da7a8241-1123-5c95-8369-79919f655ba9",
+    "3b79db3e-4df0-511c-a9e2-1a924bbee2c4"
+  ],
   "autoFadeSpeed": 1,
   "script": [
     {
@@ -31,6 +40,13 @@
         "musicId": "79094ad1-c166-4886-ab84-b2658fe7ce2a"
       },
       "id": "6ceb50eb-2fcb-463a-a9ec-3a354a72e093"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "9f7cbefc-ff65-46c6-af0e-37c1a4ac347f"
     },
     {
       "command": "EVENT_SAVE_DATA",
@@ -62,42 +78,48 @@
       "id": "a2e2e23a-4d6d-420f-a687-9d32c0cee1a0"
     },
     {
-      "command": "EVENT_AWAIT_INPUT",
+      "command": "EVENT_SET_INPUT_SCRIPT",
       "args": {
         "input": [
           "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SOUND_PLAY_EFFECT",
+            "args": {
+              "type": "651d54cd-b9d0-468c-ab42-b9fd7990469f",
+              "priority": "medium"
+            },
+            "id": "76924117-fef8-4902-ac68-6340f6b5d2eb"
+          },
+          {
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 9
+              },
+              "direction": "right",
+              "fadeSpeed": 2
+            },
+            "id": "3d0fa5d5-301a-4ba1-a0c2-4a2b6c553a6e"
+          }
         ]
       },
-      "id": "e73e0860-ff8e-43ca-afaa-6b03fdf68a0b"
-    },
-    {
-      "command": "EVENT_SOUND_PLAY_EFFECT",
-      "args": {
-        "type": "651d54cd-b9d0-468c-ab42-b9fd7990469f",
-        "priority": "medium"
-      },
-      "id": "abdbacd1-d21b-4a70-ab25-8047e4cdc7ca"
-    },
-    {
-      "command": "EVENT_SWITCH_SCENE",
-      "args": {
-        "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
-        "x": {
-          "type": "number",
-          "value": 9
-        },
-        "y": {
-          "type": "number",
-          "value": 9
-        },
-        "direction": "right",
-        "fadeSpeed": 2
-      },
-      "id": "1b148db9-6ddb-47a7-aebb-8dae025984e7"
+      "id": "4d08f78f-8d8d-42ad-afbf-52c92a47d8ae"
     }
   ],
   "playerHit1Script": [],
   "playerHit2Script": [],
   "playerHit3Script": [],
-  "collisions": "00168+"
+  "collisions": "0f168+",
+  "playerSpriteSheetId": "b32eaf22-6171-568d-befc-63d2a4d26d36"
 }

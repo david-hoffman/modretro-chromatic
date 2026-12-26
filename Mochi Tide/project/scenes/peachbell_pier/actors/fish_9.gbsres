@@ -4,17 +4,17 @@
   "_index": 10,
   "symbol": "actor_peach_fish_9",
   "prefabId": "",
-  "name": "minnow +1",
+  "name": "Prickly puffer",
   "coordinateType": "tiles",
-  "x": 61,
+  "x": 56,
   "y": 14,
   "frame": 0,
   "animate": true,
-  "spriteSheetId": "d1d1eeaa-c222-5bf6-bdfe-c70d649bc96e",
+  "spriteSheetId": "7d0ac7fd-35e2-4adc-a9d8-7376901c728c",
   "paletteId": "",
   "direction": "right",
-  "moveSpeed": 1,
-  "animSpeed": 15,
+  "moveSpeed": 0.5,
+  "animSpeed": 7,
   "isPinned": false,
   "persistent": false,
   "collisionGroup": "1",
@@ -22,41 +22,183 @@
   "prefabScriptOverrides": {},
   "script": [
     {
-      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "command": "EVENT_SOUND_PLAY_EFFECT",
       "args": {
-        "actorId": "$self$"
+        "type": "70ae9a10-63a9-4f48-a200-3fc02c391df0",
+        "priority": "medium"
       },
-      "id": "6b6bf5a3-b15d-480d-ae6d-331c4e5c87fd"
+      "id": "41f6c6e6-c4b6-40fd-a3db-5bae54abeab7"
+    },
+    {
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "plat_vel_x",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "0892ce74-f509-4b21-a3ad-dc9a1c87a13f"
+    },
+    {
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "plat_vel_y",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "8518cab6-c4c5-4af0-a31f-7e00c85126e0"
+    },
+    {
+      "command": "EVENT_PLATFORMER_STATE_SET",
+      "args": {
+        "state": "fall"
+      },
+      "id": "138904db-5915-4b9a-a0e0-44f5dc848330"
+    },
+    {
+      "command": "EVENT_ACTOR_SET_POSITION",
+      "args": {
+        "actorId": "player",
+        "x": {
+          "type": "number",
+          "value": 50
+        },
+        "y": {
+          "type": "number",
+          "value": 12
+        },
+        "units": "tiles"
+      },
+      "id": "94542498-cb8e-4751-aff5-406ad3143488"
     },
     {
       "command": "EVENT_ACTOR_HIDE",
       "args": {
-        "actorId": "$self$"
+        "actorId": "player"
       },
-      "id": "76c4e3a4-c69e-44a9-a376-550d5a4df322"
+      "id": "8caa0bd8-4176-4642-afbb-9876a62ea568"
     },
     {
-      "command": "EVENT_VARIABLE_MATH",
+      "command": "EVENT_WAIT",
       "args": {
-        "vectorX": "0",
-        "other": "val",
-        "operation": "add",
-        "value": 1,
-        "clamp": true
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 3
+        }
       },
-      "id": "ee1af586-2f45-4688-a578-81f36edf8971"
+      "id": "eb8804cc-cb3c-4916-a67a-3ceeefd7ac60"
     },
     {
-      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "command": "EVENT_ACTOR_SHOW",
       "args": {
-        "type": "79c1db0d-8346-4aae-a678-e26eae8a21ee",
-        "priority": "medium"
+        "actorId": "player"
       },
-      "id": "3ebb0c76-514a-4c8d-a721-c68b0a09df6b"
+      "id": "2c97e7d3-3e30-403c-ab11-fb4aee05808d"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 3
+        }
+      },
+      "id": "f804fc91-36c0-4d50-a56e-76b643f5bdb4"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "366f9d0c-abf0-4b10-a671-c3b7f81948be"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 3
+        }
+      },
+      "id": "95945a01-2021-414b-ab20-30c6a5ab946c"
+    },
+    {
+      "command": "EVENT_ACTOR_SHOW",
+      "args": {
+        "actorId": "player"
+      },
+      "id": "2126e22d-fa80-4829-a2f0-d0e4009d5688"
     }
   ],
   "startScript": [],
-  "updateScript": [],
+  "updateScript": [
+    {
+      "command": "EVENT_ACTOR_MOVE_TO",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 59
+        },
+        "y": {
+          "type": "number",
+          "value": 14
+        },
+        "units": "tiles",
+        "moveType": "diagonal",
+        "collideWith": [],
+        "lockDirection": []
+      },
+      "id": "37888c70-ee7c-41fe-a392-b42380b3a696"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 6
+        }
+      },
+      "id": "a389427c-f028-4b00-a966-7d504fbe6151"
+    },
+    {
+      "command": "EVENT_ACTOR_MOVE_TO",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 56
+        },
+        "y": {
+          "type": "number",
+          "value": 14
+        },
+        "units": "tiles",
+        "moveType": "diagonal",
+        "collideWith": [],
+        "lockDirection": []
+      },
+      "id": "87cab70c-b5c3-4e0f-a815-941e163f5baf"
+    },
+    {
+      "command": "EVENT_WAIT",
+      "args": {
+        "units": "frames",
+        "frames": {
+          "type": "number",
+          "value": 6
+        }
+      },
+      "id": "df0f606c-e5d4-4f4a-a9b1-92375c876dd2"
+    }
+  ],
   "hit1Script": [],
   "hit2Script": [],
   "hit3Script": []

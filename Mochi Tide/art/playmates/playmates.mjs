@@ -1,6 +1,7 @@
 // 24 x 24 play room cels. Space leaves the base pixel alone, "." clears it.
 // The original accessories and flipper shapes identify the three seals.
 import fs from 'node:fs';
+import fitting from './dress-up.cjs';
 import {proof} from './review.mjs';
 const original=JSON.parse(fs.readFileSync(new URL('../seals/seals.json',import.meta.url)));
 function pose(name,i){
@@ -92,8 +93,10 @@ function pose(name,i){
 const sets={};
 for(const name of ['mint','berry','sora']){
  sets[name]=Array.from({length:6},(_,i)=>pose(name,i));
+ const friend = ['mint','berry','sora'].indexOf(name);
+ for (let d=0;d<fitting.outfits.length;d++) sets[name].push(fitting.tailored(sets[name][0],d,friend));
  for(const f of sets[name])
- if(f.length!==24||f.some(row=>!/^[.wp#y]{24}$/.test(row)))throw Error('Bad cel');
+ if(f.length!==24||f.some(row=>!/^[.wp#ycvgst]{24}$/.test(row)))throw Error('Bad cel');
 }
 fs.writeFileSync(new URL('pals.json',import.meta.url),JSON.stringify(sets,null,2)+'\n');
-proof(Object.values(sets),7);
+proof(Object.values(sets),6);

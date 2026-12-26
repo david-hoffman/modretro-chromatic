@@ -380,6 +380,156 @@
       "id": "75",
       "name": "Room occupant",
       "symbol": "var_room_occupant"
+    },
+    {
+      "id": "76",
+      "name": "Pier rank",
+      "symbol": "var_pier_rank"
+    },
+    {
+      "id": "77",
+      "name": "Lagoon rank",
+      "symbol": "var_lagoon_rank"
+    },
+    {
+      "id": "78",
+      "name": "Grotto rank",
+      "symbol": "var_grotto_rank"
+    },
+    {
+      "id": "79",
+      "name": "Cove rank",
+      "symbol": "var_cove_rank"
+    },
+    {
+      "id": "80",
+      "name": "Course",
+      "symbol": "var_course"
+    },
+    {
+      "id": "81",
+      "name": "Net X",
+      "symbol": "var_net_x"
+    },
+    {
+      "id": "82",
+      "name": "Net Y",
+      "symbol": "var_net_y"
+    },
+    {
+      "id": "83",
+      "name": "Fish Y",
+      "symbol": "var_fish_y"
+    },
+    {
+      "id": "84",
+      "name": "Swimming up",
+      "symbol": "var_swimming_up"
+    },
+    {
+      "id": "85",
+      "name": "Aim locked",
+      "symbol": "var_aim_locked"
+    },
+    {
+      "id": "86",
+      "name": "Net radius",
+      "symbol": "var_net_radius"
+    },
+    {
+      "id": "87",
+      "name": "Help held",
+      "symbol": "var_help_held"
+    },
+    {
+      "id": "88",
+      "name": "Course menu",
+      "symbol": "var_course_menu"
+    },
+    {
+      "id": "89",
+      "name": "Puffer lesson",
+      "symbol": "var_puffer_lesson"
+    },
+    {
+      "id": "90",
+      "name": "Bonus pearls",
+      "symbol": "var_bonus_pearls"
+    },
+    {
+      "id": "91",
+      "name": "Spare 91",
+      "symbol": "var_spare_91"
+    },
+    {
+      "id": "92",
+      "name": "Spare 92",
+      "symbol": "var_spare_92"
+    },
+    {
+      "id": "93",
+      "name": "Spare 93",
+      "symbol": "var_spare_93"
+    },
+    {
+      "id": "94",
+      "name": "Spare 94",
+      "symbol": "var_spare_94"
+    },
+    {
+      "id": "95",
+      "name": "Spare 95",
+      "symbol": "var_spare_95"
+    },
+    {
+      "id": "96",
+      "name": "Spare 96",
+      "symbol": "var_spare_96"
+    },
+    {
+      "id": "97",
+      "name": "Spare 97",
+      "symbol": "var_spare_97"
+    },
+    {
+      "id": "98",
+      "name": "Spare 98",
+      "symbol": "var_spare_98"
+    },
+    {
+      "id": "99",
+      "name": "Spare 99",
+      "symbol": "var_spare_99"
+    },
+    {
+      "id": "100",
+      "name": "Fitting seat",
+      "symbol": "var_fitting_seat"
+    },
+    {
+      "id": "101",
+      "name": "Mint preview",
+      "symbol": "var_mint_preview"
+    },
+    {
+      "id": "102",
+      "name": "Berry preview",
+      "symbol": "var_berry_preview"
+    },
+    {
+      "id": "103",
+      "name": "Sora preview",
+      "symbol": "var_sora_preview"
+    },
+    {
+      "id": "104",
+      "name": "Dressing now",
+      "symbol": "var_dressing_now"
+    },
+    {
+      "id": "105",
+      "name": "Cottage lights",
+      "symbol": "var_cottage_lights"
     }
   ],
   "constants": []

@@ -1,0 +1,63 @@
+{
+  "_resourceType": "actor",
+  "id": "1d51a55f-678b-41e6-ac9b-c62631bc389c",
+  "_index": 2,
+  "symbol": "actor_comet_bonus_1",
+  "prefabId": "",
+  "name": "salmon +1",
+  "coordinateType": "tiles",
+  "x": 8,
+  "y": 9,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "e69dddff-9e1b-5b25-8124-c36846046c83",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "dcf16836-4560-4a56-a050-93e7a6366782"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "10bfa851-a519-4352-a660-39fff4ce62d9"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "56",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "0f0c3513-1fe5-4b7f-a447-2f7d6e10a55a"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "a3825dfb-6fa6-46ea-af7c-665b080877d2",
+        "priority": "medium"
+      },
+      "id": "91873e92-c18a-41fb-a18e-b940ba6a393f"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

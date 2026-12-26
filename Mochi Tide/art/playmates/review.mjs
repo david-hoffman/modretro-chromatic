@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {deflateSync,crc32} from 'node:zlib';
-const colors = {'.':'8DD9E9', '#':'342040', 'w':'FFFDF2', 'p':'FF83A1', 'y':'FFC037'};
+const colors = {'.':'8DD9E9', '#':'342040', 'w':'FFFDF2', 'p':'FF83A1', 'y':'FFC037', 'c':'FFA1CC','g':'89F5C9','v':'E58BD8','s':'A0D8FF','t':'94EFFC'};
 function number(n){let r=Buffer.alloc(4);r.writeUInt32BE(n);return r}
 function chunk(t,bytes){let raw=Buffer.concat([Buffer.from(t),bytes]);return Buffer.concat([number(bytes.length),raw,number(crc32(raw))])}
 export function proof(sets,z=6){

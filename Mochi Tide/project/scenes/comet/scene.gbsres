@@ -1,0 +1,3647 @@
+{
+  "_resourceType": "scene",
+  "id": "fdb8b001-4e93-4069-a3bb-a62068ce9ded",
+  "_index": 9,
+  "type": "PLATFORM",
+  "name": "Comet Crossing",
+  "symbol": "scene_comet",
+  "x": 965,
+  "y": 270,
+  "width": 80,
+  "height": 18,
+  "backgroundId": "8343afe2-94d5-4f23-a80b-604f031e47fa",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "9b0339de-ed99-44dc-a7c1-40595178f808",
+    "c69ad01c-de7e-46ac-a10b-ccf7217b731b",
+    "3e360acc-2820-4c06-ab0f-1900344c5c53",
+    "315c002c-0096-4d82-a9ff-d4d2f258e40f",
+    "0c9e90e4-74bb-4f9f-a890-4bc81a89fda0",
+    "0577e124-f35d-4430-a061-2703584bfaca",
+    "0dd5f3d2-9388-4437-a68a-f191ff759ece",
+    "d36131e5-1351-521d-8549-44c4351d2991"
+  ],
+  "spritePaletteIds": [
+    "ab308810-7000-5255-b20c-b6142842b3bb",
+    "b601e42f-57e8-5617-8f7b-e0461bfd4b67",
+    "3fb28077-65a3-52d7-bd87-1a0ccddfe049",
+    "930686a4-ea06-5bdf-9146-55940987eb41",
+    "012af687-c368-5255-ab70-414609e7487f",
+    "2d80ebe5-2b7c-5c73-ba3d-2d71cf2776d8",
+    "da7a8241-1123-5c95-8369-79919f655ba9",
+    "9071a584-b6b3-4c64-a056-308c766ab2f5"
+  ],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "command": "EVENT_MUSIC_PLAY",
+      "args": {
+        "musicId": "fe571b2b-2709-485f-a0b9-0b9c28d3108f"
+      },
+      "id": "6a723539-c7e0-4999-a966-2e1d51afa606"
+    },
+    {
+      "command": "EVENT_SET_PLATFORMER_CALLBACK_SCRIPT",
+      "args": {
+        "event": "jumpStart"
+      },
+      "children": {
+        "script": [
+          {
+            "command": "EVENT_SOUND_PLAY_EFFECT",
+            "args": {
+              "type": "9f81e18c-1fce-4768-a99d-c94733af1957",
+              "priority": "low"
+            },
+            "id": "608f19a9-3fb7-4198-a511-05dd920e5599"
+          }
+        ]
+      },
+      "id": "c677f488-37cd-4680-afc6-56ea27e7796f"
+    },
+    {
+      "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+      "args": {
+        "speedIn": 0,
+        "speedOut": 0,
+        "speed": 1,
+        "allowFastForward": true
+      },
+      "id": "cb3eaabb-8f72-4061-a1bd-b80104adf00e"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "19",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "3942e1f7-fbbe-41e4-a4f6-09a5b074103b"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff"
+      },
+      "id": "66cc390a-60b0-4024-aad7-cf26f4fe460f"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "2"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_PLAYER_SET_SPRITE",
+            "args": {
+              "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+            },
+            "id": "9c84b68c-2747-4b1d-a830-89cf9857b5bf"
+          }
+        ],
+        "false": []
+      },
+      "id": "0b602fc3-6f81-4e47-ad73-98fda4503019"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "2"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 2
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_PLAYER_SET_SPRITE",
+            "args": {
+              "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+            },
+            "id": "200090d5-8446-4923-ac7b-ff572fbdc18f"
+          }
+        ],
+        "false": []
+      },
+      "id": "7092fb61-e0a0-4c81-a6ea-1648abafe26a"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "2"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 3
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_PLAYER_SET_SPRITE",
+            "args": {
+              "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+            },
+            "id": "87cfc2b0-d75c-4e4f-a179-5be3ca32cfee"
+          }
+        ],
+        "false": []
+      },
+      "id": "782a3acf-6c0d-4bce-a47d-09190eaa886a"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "select"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speedIn": -3,
+              "speedOut": -3,
+              "speed": 0,
+              "allowFastForward": true
+            },
+            "id": "38425ba5-0d49-4bc4-a690-bf424a07508b"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "8"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 3
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "All 3 are yours!\nPick a look.",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "d0f1126d-d3a5-4dd5-a546-130c3792ca95"
+                },
+                {
+                  "command": "EVENT_MENU",
+                  "args": {
+                    "variable": "11",
+                    "items": 5,
+                    "cancelOnLastOption": true,
+                    "cancelOnB": true,
+                    "layout": "dialogue",
+                    "option1": "Mochi",
+                    "option2": "Sakura",
+                    "option3": "Crown",
+                    "option4": "Spots",
+                    "option5": "Back"
+                  },
+                  "id": "50872616-1be4-41e8-a925-c9b9ea12ccfc"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "2",
+                          "value": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "73ac3289-6156-4ea4-a9fa-bd73fe999759"
+                      },
+                      {
+                        "command": "EVENT_PLAYER_SET_SPRITE",
+                        "args": {
+                          "spriteSheetId": "f7970886-a0dd-53b8-a149-69efee9c0127"
+                        },
+                        "id": "01438e1d-fa42-46ff-aa89-0e3e37b042b2"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "19"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_ACTOR_SET_STATE",
+                              "args": {
+                                "actorId": "player",
+                                "spriteStateId": "Swim",
+                                "loopAnim": true
+                              },
+                              "id": "3ca83a22-3a3b-4291-abc5-3089083acdea"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "78f89b40-e7b0-4046-a813-47bda8802c56"
+                      },
+                      {
+                        "command": "EVENT_SOUND_PLAY_EFFECT",
+                        "args": {
+                          "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                          "priority": "medium"
+                        },
+                        "id": "c671ec0a-d926-449e-afb7-7b7487e991b6"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "9f83a719-3f97-43f2-a0b2-0ff33986fb41"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "3"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "2f812db3-5eb7-4c31-afcf-b2d28e9703e3"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                              },
+                              "id": "1c8ba08b-4036-4b8b-a135-8b28560b2afc"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "6f4d3de4-3497-4cc5-afb5-3cbd9a9909f3"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "9051d540-a792-47fd-acfd-28c610764d55"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "ea57c082-84bd-4bf6-ae14-b3c25de7230c"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "a874e15d-e3a9-47b5-a214-cdc2dd8fa55e"
+                            }
+                          ]
+                        },
+                        "id": "5f2d9d5d-3bcf-498d-a347-13be9c2c9db3"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "5e38bdae-85a4-40c8-a670-f604fd4690d3"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "4"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 2
+                                }
+                              },
+                              "id": "5d114b1a-17c1-4041-a8a5-4d9dee8853f7"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                              },
+                              "id": "db234669-8cea-452e-a9c8-4634306c619c"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "fa0c5498-3a30-4d1a-abd4-55cf06f9ea66"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "696b0786-81b9-46e3-aba6-36be8ce39512"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "b7754f90-c476-4e14-af40-4129974a6a60"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "18affa56-d5f7-43d0-a203-7cf665a76233"
+                            }
+                          ]
+                        },
+                        "id": "00bbe101-bc5d-43dd-a60e-ee6356ba254f"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "39c43e08-7dca-4b95-aaad-15037e89e7c4"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 4
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "5"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 3
+                                }
+                              },
+                              "id": "95bfaef5-4f15-40a5-a996-c30681072161"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                              },
+                              "id": "06b7c99d-1402-4d41-a646-fb29704b455e"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "e4ee420e-db30-4f40-aab3-3da9d32fa470"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "e6f47c25-fb7a-40e6-a18a-7eba0cfadfeb"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "633a51ec-c16d-411f-a87d-178ed23ebec8"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "4bd78ee1-01be-420a-a054-254b55db050f"
+                            }
+                          ]
+                        },
+                        "id": "5708323b-beb4-4008-a89b-791317177e8d"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "6956e02c-1e19-4da5-a2b7-4c141419bce5"
+                }
+              ],
+              "false": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "63"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "63",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "cdda2df4-6666-40e7-a393-e8803c35c5a6"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Trade fish for\na new outfit.\nNo repeats!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "7e065692-5255-4108-acf7-704f360a5624"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Pick a fish to\nsee prize odds.\nB backs out.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "89323db4-88c5-47a9-a976-99d3c9a53442"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "aa509ca4-3538-4838-aade-df6f70fe4a4c"
+                },
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Blue $00$\nPink $56$\nGold $57$",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "83f5efcd-5dae-4820-a64a-1ecb6704b946"
+                },
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "62",
+                    "value": {
+                      "type": "number",
+                      "value": 0
+                    }
+                  },
+                  "id": "3628c33d-5bbe-42e0-a1c9-05455649b8e0"
+                },
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "58",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  },
+                  "id": "45c72eef-44ec-499a-ac97-e6616fc8ac10"
+                },
+                {
+                  "command": "EVENT_LOOP_WHILE",
+                  "args": {
+                    "condition": {
+                      "type": "ne",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "58"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_MENU",
+                        "args": {
+                          "variable": "58",
+                          "items": 4,
+                          "cancelOnLastOption": true,
+                          "cancelOnB": true,
+                          "layout": "dialogue",
+                          "option1": "3 blue  Sakura",
+                          "option2": "2 pink  Crown",
+                          "option3": "1 gold  Spots",
+                          "option4": "Back"
+                        },
+                        "id": "22d5ba8d-073b-45bd-acbf-ede5794c48a1"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "58"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "3"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "4"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "59",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 0
+                                            }
+                                          },
+                                          "id": "4232e8cf-c277-47d6-a4fc-d5c523f658b6"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "60",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 0
+                                            }
+                                          },
+                                          "id": "af21c429-9b71-40ae-a479-5da44f9f8546"
+                                        },
+                                        {
+                                          "command": "EVENT_TEXT",
+                                          "args": {
+                                            "text": "Sakura   owned\nCrown    owned\nSpots     100%",
+                                            "position": "top",
+                                            "speedIn": -3,
+                                            "speedOut": -3
+                                          },
+                                          "id": "8f07aef4-e507-4567-a9c0-66986404fc0e"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 0
+                                                  }
+                                                },
+                                                "id": "b54d83eb-8fa5-43aa-a47d-0858cc7e2334"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "5968be75-b841-43c4-ab52-536301208cfb"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   owned\nCrown     100%\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "283e7cc2-b95f-41ca-ac90-eea953e208ba"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 0
+                                                  }
+                                                },
+                                                "id": "1addc7fe-55ce-465a-a683-7d654aa3cb7c"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 4
+                                                  }
+                                                },
+                                                "id": "19136144-5b2d-473e-a02e-569b8367a2e5"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   owned\nCrown      50%\nSpots      50%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "868f4f06-89c9-4820-a6e9-ecbc62a41736"
+                                              }
+                                            ]
+                                          },
+                                          "id": "e40b2519-8f8d-45be-a459-d539fc8255ed"
+                                        }
+                                      ]
+                                    },
+                                    "id": "e5e48c22-dab3-4890-a4d9-30a909c7c818"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "4"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "2b6a1b73-5ac5-43a6-af42-348abcda2eba"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "c5bf91e0-cdb0-4924-a486-04b3a94233f3"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura    100%\nCrown    owned\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "24a2bff1-16a7-426a-aa9f-7a1866995fa2"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 6
+                                                  }
+                                                },
+                                                "id": "2a44973f-5a7b-46da-ab0f-ce19c1fa1a4f"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 6
+                                                  }
+                                                },
+                                                "id": "bf57c9ce-bea6-4398-a270-a919d7c44e81"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     75%\nCrown    owned\nSpots      25%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "bd539e87-fee9-41dc-a297-046a1c1fe597"
+                                              }
+                                            ]
+                                          },
+                                          "id": "b1d1acd4-1752-4a3c-ac92-0838426c63de"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 6
+                                                  }
+                                                },
+                                                "id": "52b8b5b4-2698-4239-a53c-8682d24e7db3"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "d7da808d-eb8a-48cb-ac76-70d9f7f4044c"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     75%\nCrown      25%\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "6e31fcfa-b7e9-4205-a12c-8aadfa95cc0b"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 6
+                                                  }
+                                                },
+                                                "id": "1cf4de59-a02f-46c3-ad37-39f423542b71"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 7
+                                                  }
+                                                },
+                                                "id": "7aa1e158-fdb9-4e2c-ad86-849f9693d7d8"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     75%\nCrown    12.5%\nSpots    12.5%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "c6b65c57-c69f-4191-a143-6da2ffb3beab"
+                                              }
+                                            ]
+                                          },
+                                          "id": "d0de5671-c709-4343-a55d-c62b2a69c3be"
+                                        }
+                                      ]
+                                    },
+                                    "id": "471424e8-34ff-44f3-ae74-75552b902005"
+                                  }
+                                ]
+                              },
+                              "id": "d172c11e-cdf0-45db-a768-8b011d7ae456"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "gte",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "0"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 3
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_CHOICE",
+                                    "args": {
+                                      "variable": "61",
+                                      "trueText": "Pay 3 blue",
+                                      "falseText": "No thanks"
+                                    },
+                                    "id": "86860b65-99a4-44cf-a464-bcabec0fae04"
+                                  },
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "61"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_VARIABLE_MATH",
+                                          "args": {
+                                            "vectorX": "0",
+                                            "other": "val",
+                                            "operation": "sub",
+                                            "value": 3,
+                                            "clamp": true
+                                          },
+                                          "id": "fdef1d7f-b5e7-414c-a72b-a7d65c231819"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "62",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 1
+                                            }
+                                          },
+                                          "id": "ff024bb9-9dc3-4539-a87a-a9aa1cb4f06b"
+                                        }
+                                      ],
+                                      "false": []
+                                    },
+                                    "id": "8efc6461-7fd3-474d-a243-5002a33766db"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_TEXT",
+                                    "args": {
+                                      "text": "Need 3 blue.\nYou have $00$.\nTry the cove!",
+                                      "position": "top",
+                                      "speedIn": -3,
+                                      "speedOut": -3
+                                    },
+                                    "id": "0f17c17d-7da4-4079-af82-61b70e9e9cd4"
+                                  }
+                                ]
+                              },
+                              "id": "24d75b04-1b9c-443c-afe3-a960c2e7576c"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "cbcf2076-0e2f-4970-ac34-815c0db8f0c7"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "58"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 2
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "3"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "4"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "59",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 0
+                                            }
+                                          },
+                                          "id": "7b88475f-06a8-49cf-a1b0-2c937b9e2993"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "60",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 0
+                                            }
+                                          },
+                                          "id": "73ed4570-fd30-4e36-aa4a-9b0f40462dea"
+                                        },
+                                        {
+                                          "command": "EVENT_TEXT",
+                                          "args": {
+                                            "text": "Sakura   owned\nCrown    owned\nSpots     100%",
+                                            "position": "top",
+                                            "speedIn": -3,
+                                            "speedOut": -3
+                                          },
+                                          "id": "0f5584c1-2e5b-438c-a8e6-3bdd3715ee29"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 0
+                                                  }
+                                                },
+                                                "id": "9a69c760-3012-493f-a717-9d88a8cafd12"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "feefedbe-8db0-4b6f-a9c4-bce978aff95e"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   owned\nCrown     100%\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "6d91d1a4-0545-4276-a035-2c1a4b9bde31"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 0
+                                                  }
+                                                },
+                                                "id": "b56c8717-2751-4a9a-a2fc-38b592912886"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 6
+                                                  }
+                                                },
+                                                "id": "f1e19b0a-f035-4400-a601-eea6ccae55c1"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   owned\nCrown      75%\nSpots      25%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "1983ad53-5f09-4945-a23e-a93c133b0034"
+                                              }
+                                            ]
+                                          },
+                                          "id": "afe2ce14-53ad-4697-ad51-ff527b324fd7"
+                                        }
+                                      ]
+                                    },
+                                    "id": "76a51c28-46c6-4710-ac30-9e64f970811c"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "4"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "738d093a-f901-4629-a071-a201875623b2"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "d092c0d4-78df-4a9f-a108-66186d6e68e2"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura    100%\nCrown    owned\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "295c7dc1-e3a5-4801-a0a9-ea02da7c63e9"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 4
+                                                  }
+                                                },
+                                                "id": "318e4bb8-3a03-4252-af6e-2205deac14d0"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 4
+                                                  }
+                                                },
+                                                "id": "14261973-e48e-4922-a1ec-0b75e627be0a"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     50%\nCrown    owned\nSpots      50%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "711e3fcf-f14c-4027-ad9f-42d7e6fd99cb"
+                                              }
+                                            ]
+                                          },
+                                          "id": "a1c3529c-acf3-45a3-a245-37964df46d5e"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "e548022c-9be4-4a67-a5e6-d6769467a8de"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "c5713a16-356a-4450-adf2-f8d7669a16e2"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     25%\nCrown      75%\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "c4554e4b-9c94-4a19-a306-3b87e1f90c29"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 1
+                                                  }
+                                                },
+                                                "id": "c700c9d5-0a30-4369-a568-af45c61a3203"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 7
+                                                  }
+                                                },
+                                                "id": "dff551e9-a7ff-4a8b-aa49-ecacc99ca929"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   12.5%\nCrown      75%\nSpots    12.5%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "5c336e4a-384c-46a9-a40d-13a9c3680a72"
+                                              }
+                                            ]
+                                          },
+                                          "id": "70388b13-b666-464e-ab6a-13e693db71c6"
+                                        }
+                                      ]
+                                    },
+                                    "id": "fd0820fb-a21a-4d1f-a560-080de4708cf8"
+                                  }
+                                ]
+                              },
+                              "id": "f68b6c08-1a02-4ff7-a253-d1a4a71b1a2b"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "gte",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "56"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 2
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_CHOICE",
+                                    "args": {
+                                      "variable": "61",
+                                      "trueText": "Pay 2 pink",
+                                      "falseText": "No thanks"
+                                    },
+                                    "id": "7d36f5e8-31e1-49ac-a932-32ff16ae9b13"
+                                  },
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "61"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_VARIABLE_MATH",
+                                          "args": {
+                                            "vectorX": "56",
+                                            "other": "val",
+                                            "operation": "sub",
+                                            "value": 2,
+                                            "clamp": true
+                                          },
+                                          "id": "e0ee1899-52af-4209-ae28-3de99f020dd4"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "62",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 1
+                                            }
+                                          },
+                                          "id": "8b3ff7d1-3a3c-46b7-a475-bd868619c558"
+                                        }
+                                      ],
+                                      "false": []
+                                    },
+                                    "id": "a34f5c46-494a-489e-aa7f-43ff1001a987"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_TEXT",
+                                    "args": {
+                                      "text": "Need 2 pink.\nYou have $56$.\nTry the cove!",
+                                      "position": "top",
+                                      "speedIn": -3,
+                                      "speedOut": -3
+                                    },
+                                    "id": "4ed3eaa1-fb9c-45b8-a1ce-d944a6ca5f49"
+                                  }
+                                ]
+                              },
+                              "id": "e7106223-2e76-4e82-ae55-28ed4ac9bfa6"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "5f0f512d-eb37-48be-a842-c401a9fbe8b8"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "58"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 3
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "3"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "4"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "59",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 0
+                                            }
+                                          },
+                                          "id": "c8cd55d4-c659-4d12-a86a-b95613e21307"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "60",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 0
+                                            }
+                                          },
+                                          "id": "813660ef-250b-4cc7-a1dd-f6b3a321c130"
+                                        },
+                                        {
+                                          "command": "EVENT_TEXT",
+                                          "args": {
+                                            "text": "Sakura   owned\nCrown    owned\nSpots     100%",
+                                            "position": "top",
+                                            "speedIn": -3,
+                                            "speedOut": -3
+                                          },
+                                          "id": "e68f934b-57ed-4ecc-a215-6fc8c9b826e4"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 0
+                                                  }
+                                                },
+                                                "id": "d280ee7c-a550-4ed6-a635-781f3c246ca9"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "7e693565-0025-4762-ace6-804dbfdd8dd3"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   owned\nCrown     100%\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "ff0ac8f1-6d91-4d34-aa18-e7a5707b6ac7"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 0
+                                                  }
+                                                },
+                                                "id": "8cbfa0db-1ee0-4314-ac14-05e4593d602f"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "2db4ec19-c1e1-4958-aae7-3ef4bbec0394"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   owned\nCrown      25%\nSpots      75%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "7db17d67-0c1f-4a32-a10b-8067de91c03a"
+                                              }
+                                            ]
+                                          },
+                                          "id": "79e8aac3-875a-4ec1-adf5-8e30cfd74830"
+                                        }
+                                      ]
+                                    },
+                                    "id": "7a225db1-993d-4edb-a51a-091f47e4cd52"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "4"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "34c8031a-02ca-4d6f-a106-90892a9c22c1"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "017a39ea-6b17-440e-af4a-c1e89bb08682"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura    100%\nCrown    owned\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "51349553-e450-49af-ab28-87c627433e57"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "eab53d5b-ed11-4e1e-a1cf-62458522897e"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "c42fb1ae-1f2a-4bad-ae7c-67d85982762e"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     25%\nCrown    owned\nSpots      75%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "a85a787e-8f7d-4c72-a771-24f433198a8e"
+                                              }
+                                            ]
+                                          },
+                                          "id": "6de4ef1e-2d0a-40e6-a9f5-ce93d412e6cc"
+                                        }
+                                      ],
+                                      "false": [
+                                        {
+                                          "command": "EVENT_IF",
+                                          "args": {
+                                            "condition": {
+                                              "type": "eq",
+                                              "valueA": {
+                                                "type": "variable",
+                                                "value": "5"
+                                              },
+                                              "valueB": {
+                                                "type": "number",
+                                                "value": 1
+                                              }
+                                            }
+                                          },
+                                          "children": {
+                                            "true": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 4
+                                                  }
+                                                },
+                                                "id": "8f644a8e-5645-4b7f-ab31-a6699eb89e82"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 8
+                                                  }
+                                                },
+                                                "id": "62f1ec77-86a1-4366-a1b9-14791ff3e72c"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura     50%\nCrown      50%\nSpots    owned",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "bd56b9dc-bd3b-4cae-ac1b-ef641a7734ec"
+                                              }
+                                            ],
+                                            "false": [
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "59",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 1
+                                                  }
+                                                },
+                                                "id": "3758c0ed-1154-490e-a535-7a6f8b42dac8"
+                                              },
+                                              {
+                                                "command": "EVENT_SET_VALUE",
+                                                "args": {
+                                                  "variable": "60",
+                                                  "value": {
+                                                    "type": "number",
+                                                    "value": 2
+                                                  }
+                                                },
+                                                "id": "32de5725-fe0a-4cc0-a72e-1e97bb4f9e53"
+                                              },
+                                              {
+                                                "command": "EVENT_TEXT",
+                                                "args": {
+                                                  "text": "Sakura   12.5%\nCrown    12.5%\nSpots      75%",
+                                                  "position": "top",
+                                                  "speedIn": -3,
+                                                  "speedOut": -3
+                                                },
+                                                "id": "07dbbf20-d61f-4911-ae5d-1a428eec17f6"
+                                              }
+                                            ]
+                                          },
+                                          "id": "40842463-be8f-4fe9-ad56-9a781e102e10"
+                                        }
+                                      ]
+                                    },
+                                    "id": "52a6b2e2-69b6-4224-a803-3f935371f331"
+                                  }
+                                ]
+                              },
+                              "id": "0e41fb80-86e7-488d-aa28-d66de58d3d4e"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "gte",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "57"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_CHOICE",
+                                    "args": {
+                                      "variable": "61",
+                                      "trueText": "Pay 1 gold",
+                                      "falseText": "No thanks"
+                                    },
+                                    "id": "0dd37e0d-a8d6-4f0f-a6c4-d257ed4c3ec8"
+                                  },
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "61"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_VARIABLE_MATH",
+                                          "args": {
+                                            "vectorX": "57",
+                                            "other": "val",
+                                            "operation": "sub",
+                                            "value": 1,
+                                            "clamp": true
+                                          },
+                                          "id": "92dadaea-2db2-4932-a71f-01c5ec625e7a"
+                                        },
+                                        {
+                                          "command": "EVENT_SET_VALUE",
+                                          "args": {
+                                            "variable": "62",
+                                            "value": {
+                                              "type": "number",
+                                              "value": 1
+                                            }
+                                          },
+                                          "id": "47214357-7f05-490a-ace3-b72b46a5fbd3"
+                                        }
+                                      ],
+                                      "false": []
+                                    },
+                                    "id": "10a7fe29-f3cf-4bbb-ad4d-57d64c2ed661"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_TEXT",
+                                    "args": {
+                                      "text": "Need 1 gold.\nYou have $57$.\nTry the cove!",
+                                      "position": "top",
+                                      "speedIn": -3,
+                                      "speedOut": -3
+                                    },
+                                    "id": "5061b9a4-c9d4-4ab2-a3e0-a395fa949975"
+                                  }
+                                ]
+                              },
+                              "id": "b74b7a03-8b9d-4878-a0e1-8640cde8207f"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "3ec1cec1-9b89-4c89-a0b4-569bdb7915bc"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "62"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "58",
+                                "value": {
+                                  "type": "number",
+                                  "value": 0
+                                }
+                              },
+                              "id": "5db93e47-fde0-4fe4-ab6c-e981c77450b3"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "32b94172-fd80-47ff-a134-630bdffd76ff"
+                      }
+                    ]
+                  },
+                  "id": "6dde60b6-ea8e-452d-a091-0e7b3033b1e9"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "62"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_VARIABLE_MATH",
+                        "args": {
+                          "vectorX": "7",
+                          "operation": "set",
+                          "other": "rnd",
+                          "minValue": 0,
+                          "maxValue": 7
+                        },
+                        "id": "c0947267-f83b-4273-a5be-47002a86168c"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_SHOW",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff"
+                        },
+                        "id": "40c323f1-6017-42b9-ab85-be8664fb2a2d"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_SET_FRAME",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff",
+                          "frame": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "54628c63-813e-4913-a8b8-c8bfc0b6196c"
+                      },
+                      {
+                        "command": "EVENT_SOUND_PLAY_EFFECT",
+                        "args": {
+                          "type": "cdccadf9-2c8f-4990-a83c-901778375c70",
+                          "priority": "medium"
+                        },
+                        "id": "ff4eaf9e-df54-41b9-a1dd-16f48a9427ca"
+                      },
+                      {
+                        "command": "EVENT_WAIT",
+                        "args": {
+                          "units": "frames",
+                          "frames": {
+                            "type": "number",
+                            "value": 7
+                          }
+                        },
+                        "id": "f3747da4-a8a2-4d86-aaac-5dc2f8d2deed"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_SET_FRAME",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff",
+                          "frame": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "5b8dbf2f-e3e7-400d-a078-30c0fe0a124d"
+                      },
+                      {
+                        "command": "EVENT_WAIT",
+                        "args": {
+                          "units": "frames",
+                          "frames": {
+                            "type": "number",
+                            "value": 6
+                          }
+                        },
+                        "id": "ea4e1f5a-69c8-4419-af6c-bdded0cef309"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_SET_FRAME",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff",
+                          "frame": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "27fecd39-d74c-4a3f-a31a-c6642fbbe917"
+                      },
+                      {
+                        "command": "EVENT_WAIT",
+                        "args": {
+                          "units": "frames",
+                          "frames": {
+                            "type": "number",
+                            "value": 5
+                          }
+                        },
+                        "id": "257ed871-d41f-419b-aed7-775b667803a2"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_SET_FRAME",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff",
+                          "frame": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "85ed0e69-e91c-474f-aea8-d6b5efb94201"
+                      },
+                      {
+                        "command": "EVENT_WAIT",
+                        "args": {
+                          "units": "frames",
+                          "frames": {
+                            "type": "number",
+                            "value": 5
+                          }
+                        },
+                        "id": "c90490e1-4198-4fe2-ac08-78f50d9e4cf0"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_SET_FRAME",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff",
+                          "frame": {
+                            "type": "number",
+                            "value": 2
+                          }
+                        },
+                        "id": "a136d1fe-407a-4f5e-af06-312eecb82c98"
+                      },
+                      {
+                        "command": "EVENT_SOUND_PLAY_EFFECT",
+                        "args": {
+                          "type": "a874e292-6dda-4b11-a1f3-42132104bdc4",
+                          "priority": "high"
+                        },
+                        "id": "05dc7b0b-424e-488a-ad21-ce9b490a9c4d"
+                      },
+                      {
+                        "command": "EVENT_WAIT",
+                        "args": {
+                          "units": "frames",
+                          "frames": {
+                            "type": "number",
+                            "value": 19
+                          }
+                        },
+                        "id": "efb6edfc-2af2-480d-a2e0-9b6e49bf71ed"
+                      },
+                      {
+                        "command": "EVENT_ACTOR_HIDE",
+                        "args": {
+                          "actorId": "842a3075-73e8-4d27-ae59-9c834b798dff"
+                        },
+                        "id": "2d2ece65-d1d3-4e10-adc9-57c71a3dc880"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "lt",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "7"
+                            },
+                            "valueB": {
+                              "type": "variable",
+                              "value": "59"
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "3",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "d12f89c1-82cd-48fe-a074-b2b89da79d9d"
+                            },
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "8",
+                                "other": "val",
+                                "operation": "add",
+                                "value": 1,
+                                "clamp": true
+                              },
+                              "id": "3658584b-4bb0-49e6-a696-bf3ea365d73d"
+                            },
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "59f8dfe1-fc1a-49c7-aafc-79d7a15c0ec8"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                              },
+                              "id": "81d62925-a468-4c1a-ab83-5848169297e4"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "2020c622-1bfa-4bb2-af64-8abc257529b9"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "3b0fa28d-da68-4e95-a30d-6f2f76787961"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "dd0955a4-80e3-4691-a8a5-deb1f1273a7f"
+                            },
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Sakura bloom!\nPetal soft.\nNow wearing it!",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "86587320-5b6d-4a36-abde-d4d31c1631d6"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "lt",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "7"
+                                  },
+                                  "valueB": {
+                                    "type": "variable",
+                                    "value": "60"
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_SET_VALUE",
+                                    "args": {
+                                      "variable": "4",
+                                      "value": {
+                                        "type": "number",
+                                        "value": 1
+                                      }
+                                    },
+                                    "id": "76c7bf24-130f-4cfd-a97a-50d24243bec5"
+                                  },
+                                  {
+                                    "command": "EVENT_VARIABLE_MATH",
+                                    "args": {
+                                      "vectorX": "8",
+                                      "other": "val",
+                                      "operation": "add",
+                                      "value": 1,
+                                      "clamp": true
+                                    },
+                                    "id": "c4703808-7521-42ca-a741-80f8229f9797"
+                                  },
+                                  {
+                                    "command": "EVENT_SET_VALUE",
+                                    "args": {
+                                      "variable": "2",
+                                      "value": {
+                                        "type": "number",
+                                        "value": 2
+                                      }
+                                    },
+                                    "id": "1312b49a-9be2-4d6c-aa5f-6177fb13cd92"
+                                  },
+                                  {
+                                    "command": "EVENT_PLAYER_SET_SPRITE",
+                                    "args": {
+                                      "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                                    },
+                                    "id": "561d4b0a-cc24-4d48-a082-38802abfc720"
+                                  },
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "19"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_ACTOR_SET_STATE",
+                                          "args": {
+                                            "actorId": "player",
+                                            "spriteStateId": "Swim",
+                                            "loopAnim": true
+                                          },
+                                          "id": "b7344032-73c0-4c02-a449-144a1937cdcb"
+                                        }
+                                      ],
+                                      "false": []
+                                    },
+                                    "id": "2dde8709-b276-4ab9-abcb-80ef8fba79ed"
+                                  },
+                                  {
+                                    "command": "EVENT_SOUND_PLAY_EFFECT",
+                                    "args": {
+                                      "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                      "priority": "medium"
+                                    },
+                                    "id": "7b92b060-1172-4b13-a099-c45e07557d74"
+                                  },
+                                  {
+                                    "command": "EVENT_TEXT",
+                                    "args": {
+                                      "text": "Honey crown!\nRoyal fluff.\nNow wearing it!",
+                                      "position": "top",
+                                      "speedIn": -3,
+                                      "speedOut": -3
+                                    },
+                                    "id": "84b90668-be24-482d-ad9d-201b1b07dccd"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_SET_VALUE",
+                                    "args": {
+                                      "variable": "5",
+                                      "value": {
+                                        "type": "number",
+                                        "value": 1
+                                      }
+                                    },
+                                    "id": "c6530b0d-9b9e-497a-a1c7-da8f3688a28d"
+                                  },
+                                  {
+                                    "command": "EVENT_VARIABLE_MATH",
+                                    "args": {
+                                      "vectorX": "8",
+                                      "other": "val",
+                                      "operation": "add",
+                                      "value": 1,
+                                      "clamp": true
+                                    },
+                                    "id": "3cc7fc0f-6cc8-4d75-ab28-bcbe921c4259"
+                                  },
+                                  {
+                                    "command": "EVENT_SET_VALUE",
+                                    "args": {
+                                      "variable": "2",
+                                      "value": {
+                                        "type": "number",
+                                        "value": 3
+                                      }
+                                    },
+                                    "id": "b9342969-99f0-4e04-ae4d-a4d16af61201"
+                                  },
+                                  {
+                                    "command": "EVENT_PLAYER_SET_SPRITE",
+                                    "args": {
+                                      "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                                    },
+                                    "id": "b0d0a1bf-1b01-4b7d-aa6c-e838f9c5130d"
+                                  },
+                                  {
+                                    "command": "EVENT_IF",
+                                    "args": {
+                                      "condition": {
+                                        "type": "eq",
+                                        "valueA": {
+                                          "type": "variable",
+                                          "value": "19"
+                                        },
+                                        "valueB": {
+                                          "type": "number",
+                                          "value": 1
+                                        }
+                                      }
+                                    },
+                                    "children": {
+                                      "true": [
+                                        {
+                                          "command": "EVENT_ACTOR_SET_STATE",
+                                          "args": {
+                                            "actorId": "player",
+                                            "spriteStateId": "Swim",
+                                            "loopAnim": true
+                                          },
+                                          "id": "5123a1db-d190-476a-ac8f-b619e8984bc0"
+                                        }
+                                      ],
+                                      "false": []
+                                    },
+                                    "id": "4c21d7cc-1a1b-467a-a06c-34203f4bfff8"
+                                  },
+                                  {
+                                    "command": "EVENT_SOUND_PLAY_EFFECT",
+                                    "args": {
+                                      "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                      "priority": "medium"
+                                    },
+                                    "id": "d12343ac-f098-4b1f-a3e2-794e116b05b4"
+                                  },
+                                  {
+                                    "command": "EVENT_TEXT",
+                                    "args": {
+                                      "text": "Lilac spots!\nDot, dot, dot.\nNow wearing it!",
+                                      "position": "top",
+                                      "speedIn": -3,
+                                      "speedOut": -3
+                                    },
+                                    "id": "6bdf37fe-9b31-48e6-a1db-92d2e74ab8a7"
+                                  }
+                                ]
+                              },
+                              "id": "59b634af-aba8-48de-aee7-a5a83dd34fa3"
+                            }
+                          ]
+                        },
+                        "id": "9677e869-5079-4c19-a9cb-55716e6c4826"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "6ce68b1b-aca0-4ec4-a8b3-59c3ff6ed138"
+                }
+              ]
+            },
+            "id": "a497f732-0133-4b2b-a86c-be13de3a3386"
+          },
+          {
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speedIn": 0,
+              "speedOut": 0,
+              "speed": 1,
+              "allowFastForward": true
+            },
+            "id": "c263c22e-e8ff-4d77-a0fc-f71b3d06b1a8"
+          }
+        ]
+      },
+      "id": "73e3b110-c83d-401a-a2a9-d20328b62ae5"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speedIn": -3,
+              "speedOut": -3,
+              "speed": 0,
+              "allowFastForward": true
+            },
+            "id": "1c0989b4-b87d-43dc-a243-6316ea2d43d4"
+          },
+          {
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "6",
+              "items": 6,
+              "cancelOnLastOption": true,
+              "cancelOnB": true,
+              "layout": "dialogue",
+              "option1": "Fish",
+              "option2": "Outfit",
+              "option3": "Task",
+              "option4": "Help",
+              "option5": "Isles",
+              "option6": "Back"
+            },
+            "id": "a8cece21-0210-487f-a0f7-454d328e3fec"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Blue $00$\nPink $56$\nGold $57$",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "b74c506e-57dd-4db5-afa5-ff466dccc6b7"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "8"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "All 3 outfits!\nStart > Outfit\nto change.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "2765b950-229f-4de3-a31a-c980cd0a74df"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Outfits $08$/3\nSelect to roll.\nNo repeats!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "cc75fa6c-708d-4ccc-a00e-62a38febb824"
+                      }
+                    ]
+                  },
+                  "id": "51db1ed1-4f3d-481d-a456-5928e76a992d"
+                }
+              ],
+              "false": []
+            },
+            "id": "26dc7b46-0bb6-449b-a66f-5883da0665b8"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 2
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_MENU",
+                  "args": {
+                    "variable": "11",
+                    "items": 5,
+                    "cancelOnLastOption": true,
+                    "cancelOnB": true,
+                    "layout": "dialogue",
+                    "option1": "Mochi",
+                    "option2": "Sakura",
+                    "option3": "Crown",
+                    "option4": "Spots",
+                    "option5": "Back"
+                  },
+                  "id": "d1f6e15c-eb71-4385-a687-4364fb078bbb"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "2",
+                          "value": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "b39083b6-4078-431c-abad-99901036b6fb"
+                      },
+                      {
+                        "command": "EVENT_PLAYER_SET_SPRITE",
+                        "args": {
+                          "spriteSheetId": "f7970886-a0dd-53b8-a149-69efee9c0127"
+                        },
+                        "id": "313e9b93-ee68-4e91-ac84-e90476705366"
+                      },
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "19"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_ACTOR_SET_STATE",
+                              "args": {
+                                "actorId": "player",
+                                "spriteStateId": "Swim",
+                                "loopAnim": true
+                              },
+                              "id": "1d9ff6bd-9b70-47c1-a2ad-98f35fd51a99"
+                            }
+                          ],
+                          "false": []
+                        },
+                        "id": "d10a4960-decf-4e73-a11d-9194a82190e4"
+                      },
+                      {
+                        "command": "EVENT_SOUND_PLAY_EFFECT",
+                        "args": {
+                          "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                          "priority": "medium"
+                        },
+                        "id": "1d715bbb-3dcf-4ae0-a677-fba816b3e3e1"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "06553f66-50a0-48e3-a58d-57e1653e4cee"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "3"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "751337d7-c6d1-4eae-a796-c6d68497c74f"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "83727ccd-7992-5109-be92-cb59a18aa971"
+                              },
+                              "id": "c0a1e6ac-ae0a-4ec9-a887-5917bddc24b5"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "2cc499e5-ea1f-44d1-a3d3-4096fa85b828"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "c6a9921b-79fb-4fdd-a80b-bc587ce918d6"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "975b9296-8763-4ad6-a083-ee9d13c74f03"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "50f3b8ac-9f83-49b8-abe4-8f7ec88ab0b7"
+                            }
+                          ]
+                        },
+                        "id": "35a51c68-8dc6-4591-a915-be1234575709"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "6677fe58-3359-47d3-ae1f-502e16604241"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "4"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 2
+                                }
+                              },
+                              "id": "96f1e169-59c3-4bb5-a13c-51b8a44f0f7b"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "67122653-33b2-5d75-8f45-ca56476a0279"
+                              },
+                              "id": "940520bf-4ce2-4188-a993-80bf82b9256f"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "490db833-cbeb-45b3-a560-135c72f55a53"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "5dffcd20-bb88-4adb-a4fb-3072488fbfe3"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "0ff8c1c2-06ae-40fc-a127-9adfa854c556"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "d0820695-a91d-419f-ad9d-f9533e0bd244"
+                            }
+                          ]
+                        },
+                        "id": "104855e3-7a87-450e-a870-efa0db27fa7c"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "12c8c8dc-e3be-47ca-aad1-c0be296b9073"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "11"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 4
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "eq",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "5"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "2",
+                                "value": {
+                                  "type": "number",
+                                  "value": 3
+                                }
+                              },
+                              "id": "f994f167-6be1-4186-abf1-1e6076d42e57"
+                            },
+                            {
+                              "command": "EVENT_PLAYER_SET_SPRITE",
+                              "args": {
+                                "spriteSheetId": "e1786225-66e5-57c6-804d-bff0c3ebf3a3"
+                              },
+                              "id": "5ba38467-b14a-496b-a5ed-dffb97ed0c00"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "19"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_STATE",
+                                    "args": {
+                                      "actorId": "player",
+                                      "spriteStateId": "Swim",
+                                      "loopAnim": true
+                                    },
+                                    "id": "3a66f87d-8990-4911-aeaa-480fa945c3ce"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "c5174adb-f8a4-4979-a5b2-6372e956d481"
+                            },
+                            {
+                              "command": "EVENT_SOUND_PLAY_EFFECT",
+                              "args": {
+                                "type": "a7062fda-9d7c-402e-ae25-74e3045b1627",
+                                "priority": "medium"
+                              },
+                              "id": "78209f9d-a2b4-4950-a3c6-ba4e9c47ee78"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Still locked!\nSelect to roll.",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "d75b4e8f-f8e3-43bb-a5f3-affa8c3e3af4"
+                            }
+                          ]
+                        },
+                        "id": "51c5373e-220e-4bb6-aebc-228fa431bb2e"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "c5186911-64b2-41c8-af00-376aeef4ac70"
+                }
+              ],
+              "false": []
+            },
+            "id": "b3865f15-e621-48e2-a257-778370466f2f"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 3
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Lamps $17$/4\nOne is down by\nthe tide.",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "88161174-3eaa-4b26-ac82-7e7925ae8a8f"
+                }
+              ],
+              "false": []
+            },
+            "id": "4263ebb9-b756-470f-a906-4c59d1749184"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 4
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_MENU",
+                  "args": {
+                    "variable": "64",
+                    "items": 4,
+                    "cancelOnLastOption": true,
+                    "cancelOnB": true,
+                    "layout": "dialogue",
+                    "option1": "Moves",
+                    "option2": "Rolls",
+                    "option3": "Saving",
+                    "option4": "Back"
+                  },
+                  "id": "0e4db5e7-7922-4f4d-a52f-b9faac0d059e"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "64"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Hold A to jump\nB run   A chat\nDodge puffers!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "5a08316b-a8a9-42cb-a6db-acbe244e296f"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Use mint lifts.\nPuffers knock\nyou back!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "b96cf202-671e-48dd-afc4-62948d76b818"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Lamps $17$/4\nOne is down by\nthe tide.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "0873eed0-149c-48ba-a1f8-396fd7d81642"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "c2eab2f9-b40c-4e00-ac41-c8e189778ca3"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "64"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Press Select to\ntrade fish for\na new outfit.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "1225db88-02c2-432b-ad10-ac6c1db06de8"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "3 blue > Sakura\n2 pink > Crown\n1 gold > Spots",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "adf4cc00-36de-48e9-a9eb-9157bd972959"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Your pick has a\n75% chance if\nstill locked.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "b12f0847-e52d-4b27-af21-1ce6cc4b84a1"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "No repeats! The\nlast outfit is\nguaranteed.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "9789dae9-ee37-41e1-a12f-333dcfaa99b5"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "627e6da4-8e2b-40be-a920-1927d84ef88b"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "64"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 3
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Autosave on the\nmap. Return to\nkeep new finds.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "30aa08fc-b4d5-4d89-af02-7e02935dd099"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Keep your fish,\nlooks, stars\nand playhouse.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "03ae9e3c-dbf6-41d9-a173-16591a17079c"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "On the map try\nStart > Save.\nTasks restart.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "12d0c337-607b-422a-a408-7684bc1d5d10"
+                      },
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Next time press\nStart and pick\nContinue.",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "90946012-6510-42c6-a87a-81d9ed12ee0c"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "1bc0e49f-cc03-4b08-abfe-79e7cfb95fac"
+                }
+              ],
+              "false": []
+            },
+            "id": "b522904c-626a-4f62-abc6-19fc3076bb61"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 5
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_CHOICE",
+                  "args": {
+                    "variable": "6",
+                    "trueText": "Exit and save",
+                    "falseText": "Keep playing"
+                  },
+                  "id": "740a4b7c-32b5-40fa-a580-b41a615154fd"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "6"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "2b70ac9f-d839-5aa2-a673-b767f875f87e",
+                          "x": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 9
+                          },
+                          "direction": "right",
+                          "fadeSpeed": 2
+                        },
+                        "id": "bdade367-083b-414e-a660-4e1b3d6fed5b"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "faf6917a-8d68-421a-ac5e-e8b2599bade8"
+                }
+              ],
+              "false": []
+            },
+            "id": "2cd6c912-c42a-44e4-a0b0-5f0c93401e7c"
+          },
+          {
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speedIn": 0,
+              "speedOut": 0,
+              "speed": 1,
+              "allowFastForward": true
+            },
+            "id": "fac2760d-9d20-478e-ac4d-361bf175d0dd"
+          }
+        ]
+      },
+      "id": "a6491bc1-2670-4b4c-a7c9-36912d02e840"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "17",
+        "value": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "id": "5797ccd3-c544-48e0-a637-fb0491b13603"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": "Comet Crossing\nLight 4 lamps.\nFind Sora.",
+        "position": "top",
+        "speedIn": -3,
+        "speedOut": -3
+      },
+      "id": "af2cfb89-025c-4d0f-a221-085a321a9810"
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "001ed+0f5+00c+0f4+0012+0f5+0024+0f5+00c+0f4+004+0f4+00a+0f5+003d+0f4+0014+0f4+0025+0f4+0023+0f4+0015+0f4+00c+0f4+0012+0f4+0014+0f4+00e+0f4+0022+0f4+0014+0f4+0027+0f7+0022+0f7+00e+0f7+00b+0f7+0013+0f6+009+0f7+00e+0f7+00b+0f7+0013+0f6+009+0ff7+",
+  "playerSpriteSheetId": "f7970886-a0dd-53b8-a149-69efee9c0127"
+}

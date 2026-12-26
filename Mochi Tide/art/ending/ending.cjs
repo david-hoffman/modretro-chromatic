@@ -16,24 +16,9 @@ const paint=(layer,c=null,dy=0,r=0,dx=0)=>layer.forEach((row,y)=>row.forEach((px
 const star=(x,y,c='w',s=1)=>stamp(x-2*s,y-3*s,'..X../..X../.XXX./XXXXX/.XXX./..X../..X..'.replaceAll('X',c),s)
 const glint=(x,y,c='w')=>stamp(x-1,y-1,'.X./XXX/.X.'.replaceAll('X',c))
 rect(0,0,W,H,'d')
-function burst(cx,cy,n,rad,c,c2,phase=0) {
- for(let i=0;i<n;i++){
-  const a=Math.PI*2*(i+phase)/n,dx=Math.cos(a),dy=Math.sin(a)
-  const plot=(r,col,s=1)=>rect(cx+Math.round(r*dx),cy+Math.round(r*dy),s,s,col)
-  for(let r=4;r<rad/2;r++)plot(r,i%2?c:c2)
-  for(let r=Math.floor(rad*.63);r<rad*.87;r++)plot(r,c)
-  if(i%2)plot(rad+1,c2,2)
-  else{plot(rad,'w');plot(rad+4,c)}
- }
- star(cx,cy,'w')
-}
-burst(19,30,16,18,'p','g')
-burst(141,26,16,17,'s','w',.5)
-burst(122,51,10,10,'g','p',.5)
-burst(42,48,10,10,'s','w')
-for(let [x,y] of [[8,5],[49,37],[104,53],[115,7],[137,55],[75,53],[6,58],[156,43],[41,58],[29,52],[155,10],[35,7],[115,36],[50,53],[11,43]])glint(x,y,'g')
+for(let [x,y] of [[70,21],[143,17],[111,28],[94,8],[8,5],[49,37],[104,53],[115,7],[137,55],[75,53],[6,58],[156,43],[41,58],[29,52],[155,10],[35,7],[115,36],[50,53],[11,43]])glint(x,y,'g')
 for(let [x,y] of [[19,56],[55,59],[132,6],[148,46],[26,7],[104,62]])star(x,y,'g')
-for(let y=0;y<70;y+=5)for(let x=(y*17+7)%19;x<160;x+=22)if(img[y][x]==='d')dot(x,y,'w')
+for(let y=0;y<70;y+=7)for(let x=(y*17+7)%19;x<160;x+=27)if(img[y][x]==='d')dot(x,y,'w')
 // Indigo mountain silhouettes, harbor lights and water
 for(let [x,y,r] of [[2,95,28],[25,89,22],[53,91,19],[106,91,23],[120,93,22],[160,86,20]])oval(x,y,r,16,'b')
 rect(0,80,160,64,'b')
@@ -94,45 +79,20 @@ function lantern(x,y){
  paint(lamp,'d',0,1);paint(lamp)
  rect(x-7,y+6,15,1,'g');rect(x-4,y+8,7,1,'p');rect(x-1,y+10,5,1,'g')
 }
-for(let [x,y] of [[12,124],[56,113],[80,128],[110,117],[148,128]])lantern(x,y)
-for(let [x,y] of [[32,116],[129,130],[49,136],[27,139],[97,118],[63,128],[134,123],[12,113]])star(x,y,'g')
-const glyphs={
- M:['1100011','1110111','1111111','1111111','1101011','1100011','1100011','1100011'],
- O:['01111110','11111111','11000011','11000011','11000011','11000011','11111111','01111110'],
- C:['0111110','1111111','1100011','1100000','1100000','1100011','1111111','0111110'],
- H:['1100011','1100011','1100011','1111111','1111111','1100011','1100011','1100011'],
- I:['11111','11111','01110','01110','01110','01110','11111','11111'],
- T:['1111111','1111111','0011100','0011100','0011100','0011100','0011100','0011100'],
- D:['1111100','1111110','1100011','1100011','1100011','1100011','1111110','1111100'],
- E:['111111','111111','110000','111110','111110','110000','111111','111111']
-}
-Object.assign(glyphs,{
- A:['0011100','0111110','1100011','1100011','1111111','1111111','1100011','1100011'],
- N:['1100011','1110011','1111011','1111111','1101111','1100111','1100011','1100011'],
- K:['1100011','1100111','1101110','1111100','1111100','1101110','1100111','1100011'],
- Y:['1100011','1100011','1100011','0111110','0011100','0011100','0011100','0011100'],
- U:['1100011','1100011','1100011','1100011','1100011','1100011','1111111','0111110'],
- '!':['111','111','111','111','010','000','111','111']
-})
-function logo(word,x,y,col,offsets){
- let shines=[]
- let base=layer(()=>{
-  for(let [n,c] of [...word].entries()){
-   let g=glyphs[c];let dy=y+offsets[n]
-   g.forEach((row,j)=>[...row].forEach((on,i)=>{if(on==='1')rect(x+2*i,dy+2*j,2,2,col)}))
-   shines.push([x+1+2*g[0].indexOf('1'),dy+1])
-   x+=2*g[0].length+5
-  }
- })
- paint(base,'w',2,4);paint(base,'w',0,4);paint(base,'d',2,2);paint(base,'d',0,2);paint(base,col)
- for(let [x,y] of shines){rect(x,y,3,1,'w');dot(x-1,y+1,'w')}
-}
-logo('THANK',35,5,'p',[3,1,0,1,3])
-logo('YOU!',48,28,'g',[1,0,0,1])
+for(let [x,y] of [[12,124],[34,112],[128,112],[148,128]])lantern(x,y)
+for(let [x,y] of [[16,112],[144,112]])star(x,y,'g')
 rect(19,121,4,5,'d')
 const button=layer(()=>{rect(26,121,109,16,'w');oval(26,129,7,7,'w');oval(134,129,7,7,'w')})
 paint(button,'d',2,2);paint(button,'d',0,2);paint(button,'p',1,1);paint(button)
 const small={
+ '!' : '..d../..d../..d../..d../..d../...../..d..',
+ F:'ddddd/d..../d..../dddd./d..../d..../d....',
+ M:'d...d/dd.dd/d.d.d/d.d.d/d...d/d...d/d...d',
+ K:'d...d/d..d./d.d../dd.../d.d../d..d./d...d',
+ H:'d...d/d...d/d...d/ddddd/d...d/d...d/d...d',
+ N:'d...d/dd..d/dd..d/d.d.d/d..dd/d..dd/d...d',
+ U:'d...d/d...d/d...d/d...d/d...d/d...d/.ddd.',
+
  O:'.ddd./d...d/d...d/d...d/d...d/d...d/.ddd.',
  L:'d..../d..../d..../d..../d..../d..../ddddd',
  Y:'d...d/d...d/.d.d./..d../..d../..d../..d..',
@@ -143,8 +103,11 @@ const small={
  T:'ddddd/..d../..d../..d../..d../..d../..d..',
  A:'.ddd./d...d/d...d/ddddd/d...d/d...d/d...d'
 }
-let xpos=33
-for(let c of 'START TO REPLAY'){if(c===' '){xpos+=3;continue}stamp(xpos,125,small[c]);xpos+=7}
+let xpos=48
+const thanks=layer(()=>{for(let c of 'THANK YOU!'){if(c===' '){xpos+=3;continue}stamp(xpos,111,small[c]);xpos+=7}})
+paint(thanks,'d',0,2);paint(thanks,'g',1);paint(thanks,'w')
+xpos=40
+for(let c of 'START FOR MAP'){if(c===' '){xpos+=3;continue}stamp(xpos,125,small[c]);xpos+=7}
 for(let x of [26,134])stamp(x-3,126,'.pp.pp./ppppppp/ppppppp/.ppppp./..ppp../...p...')
 // Select one of seven palettes per hardware tile.
 const manual=['e0f8cf','86c06c','306850','071821']
@@ -173,3 +136,5 @@ function png(filename,src,s=1){
 }
 png('ending',out);png('manual',mono);if(process.argv.includes('--review'))png('review',out,4)
 fs.writeFileSync(__dirname+'/palette.json',JSON.stringify({palettes:palettes.map(p=>[...p].map(k=>color[k])),map},null,1)+'\n')
+
+module.exports=out

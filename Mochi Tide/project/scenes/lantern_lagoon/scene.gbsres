@@ -30,7 +30,7 @@
     "012af687-c368-5255-ab70-414609e7487f",
     "2d80ebe5-2b7c-5c73-ba3d-2d71cf2776d8",
     "da7a8241-1123-5c95-8369-79919f655ba9",
-    "3b79db3e-4df0-511c-a9e2-1a924bbee2c4"
+    "9071a584-b6b3-4c64-a056-308c766ab2f5"
   ],
   "autoFadeSpeed": 1,
   "script": [
@@ -3372,7 +3372,7 @@
                       {
                         "command": "EVENT_TEXT",
                         "args": {
-                          "text": "Hold A to jump\nB run   A chat\nStart for help",
+                          "text": "Hold A to jump\nB run   A chat\nDodge puffers!",
                           "position": "top",
                           "speedIn": -3,
                           "speedOut": -3
@@ -3382,7 +3382,7 @@
                       {
                         "command": "EVENT_TEXT",
                         "args": {
-                          "text": "Jump from beside\nthe ice. Ride\nthe mint lifts!",
+                          "text": "Use mint lifts.\nPuffers knock\nyou back!",
                           "position": "top",
                           "speedIn": -3,
                           "speedOut": -3
@@ -3680,7 +3680,7 @@
           {
             "command": "EVENT_TEXT",
             "args": {
-              "text": "Hold A to jump\nB run   A chat\nStart for help",
+              "text": "Hold A to jump\nB run   A chat\nDodge puffers!",
               "position": "top",
               "speedIn": -3,
               "speedOut": -3

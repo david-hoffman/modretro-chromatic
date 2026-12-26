@@ -20,63 +20,319 @@
       "id": "7ca860d7-e46c-4695-acf0-804368fca235"
     },
     {
-      "command": "EVENT_CHOICE",
-      "args": {
-        "variable": "6",
-        "trueText": "Lantern climb",
-        "falseText": "Swim on"
-      },
-      "id": "9da94a76-7409-4404-a664-9acb999df6b8"
-    },
-    {
       "command": "EVENT_IF",
       "args": {
         "condition": {
           "type": "eq",
           "valueA": {
             "type": "variable",
-            "value": "6"
+            "value": "77"
           },
           "valueB": {
             "type": "number",
-            "value": 1
+            "value": 0
           }
         }
       },
       "children": {
         "true": [
           {
-            "command": "EVENT_SET_VALUE",
+            "command": "EVENT_CHOICE",
             "args": {
-              "variable": "32",
-              "value": {
-                "type": "number",
-                "value": 0
-              }
+              "variable": "6",
+              "trueText": "Lantern climb",
+              "falseText": "Swim on"
             },
-            "id": "fc9c5b8b-9a0a-4245-ae6b-64a8d1da10c2"
+            "id": "5c35e4e9-8685-41e1-af2e-898496021563"
           },
           {
-            "command": "EVENT_SWITCH_SCENE",
+            "command": "EVENT_IF",
             "args": {
-              "sceneId": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
-              "x": {
-                "type": "number",
-                "value": 4
-              },
-              "y": {
-                "type": "number",
-                "value": 44
-              },
-              "direction": "right",
-              "fadeSpeed": 2
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "6"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
             },
-            "id": "43b82bec-a7f4-4031-a91c-ad81b50e0624"
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "80",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    }
+                  },
+                  "id": "f47b8d07-9a1c-4f42-a30a-a873d817c7f7"
+                },
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "32",
+                    "value": {
+                      "type": "number",
+                      "value": 0
+                    }
+                  },
+                  "id": "aedf7c2e-5e1e-4b85-a79f-3606b7c51ec2"
+                },
+                {
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
+                    "x": {
+                      "type": "number",
+                      "value": 4
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 44
+                    },
+                    "direction": "right",
+                    "fadeSpeed": 2
+                  },
+                  "id": "27331748-8112-4d28-a8d6-a90ebb322e79"
+                }
+              ],
+              "false": []
+            },
+            "id": "92b05fd4-7310-44a0-ada7-62a025d5164f"
           }
         ],
-        "false": []
+        "false": [
+          {
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speedIn": -3,
+              "speedOut": -3,
+              "speed": 0,
+              "allowFastForward": true
+            },
+            "id": "bcd290f8-b2d1-4d16-a3b5-0f5e40af9f6d"
+          },
+          {
+            "command": "EVENT_MENU",
+            "args": {
+              "variable": "88",
+              "items": 3,
+              "cancelOnLastOption": true,
+              "cancelOnB": true,
+              "layout": "dialogue",
+              "option1": "1 Lantern climb",
+              "option2": "2 Comet Crossing",
+              "option3": "Swim on"
+            },
+            "id": "b4da0102-e67a-4f64-a377-3fa0a4d6f01c"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "88"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "gte",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "77"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "80",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "id": "49cb9ea8-1aaa-4349-a27e-c6df34cedd4a"
+                      },
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "32",
+                          "value": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "53afebf9-d1b7-4af5-ab9c-2e994ed7a865"
+                      },
+                      {
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "05213c36-b4b8-5235-a79d-aa92c205ee4d",
+                          "x": {
+                            "type": "number",
+                            "value": 4
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 44
+                          },
+                          "direction": "right",
+                          "fadeSpeed": 2
+                        },
+                        "id": "d64ed273-0ac3-4746-a219-10c0fa984568"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Clear course 0\nto unlock it!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "7e458566-1d3a-426a-a6f5-aa316447c7cd"
+                      }
+                    ]
+                  },
+                  "id": "475e182c-c524-49dc-a595-558992a5e520"
+                }
+              ],
+              "false": []
+            },
+            "id": "09fe0345-3c52-4e41-a527-57a8ad6f869a"
+          },
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "88"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 2
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "gte",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "77"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "80",
+                          "value": {
+                            "type": "number",
+                            "value": 2
+                          }
+                        },
+                        "id": "6600e40f-fe9e-4bec-a4a2-86116a9e5016"
+                      },
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "32",
+                          "value": {
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "id": "b7034674-56c5-4114-af64-766204e7965e"
+                      },
+                      {
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "fdb8b001-4e93-4069-a3bb-a62068ce9ded",
+                          "x": {
+                            "type": "number",
+                            "value": 3
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 14
+                          },
+                          "direction": "right",
+                          "fadeSpeed": 2
+                        },
+                        "id": "f2bd6645-2d85-43f3-a3b9-f708a699844c"
+                      }
+                    ],
+                    "false": [
+                      {
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": "Clear course 1\nto unlock it!",
+                          "position": "top",
+                          "speedIn": -3,
+                          "speedOut": -3
+                        },
+                        "id": "8b9abfbe-52de-4de9-ab90-d08ecfbcb141"
+                      }
+                    ]
+                  },
+                  "id": "15b20577-e0e8-4a5b-a587-f096fc3a18db"
+                }
+              ],
+              "false": []
+            },
+            "id": "c00976f2-7699-49b4-aaae-db5a24d592d6"
+          },
+          {
+            "command": "EVENT_TEXT_SET_ANIMATION_SPEED",
+            "args": {
+              "speedIn": 0,
+              "speedOut": 0,
+              "speed": 1,
+              "allowFastForward": true
+            },
+            "id": "d2c8514a-430c-49ec-ae72-8bcd8bc3d401"
+          }
+        ]
       },
-      "id": "ac69ce7e-a72a-40db-a5e8-dd286a9e43e5"
+      "id": "2142cfd3-45fb-483d-a34d-e09e41b01cd5"
     }
   ],
   "leaveScript": []

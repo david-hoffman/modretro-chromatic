@@ -80,74 +80,237 @@
                       "type": "eq",
                       "valueA": {
                         "type": "variable",
-                        "value": "12"
+                        "value": "80"
                       },
                       "valueB": {
                         "type": "number",
-                        "value": 0
+                        "value": 1
                       }
                     }
                   },
                   "children": {
                     "true": [
                       {
-                        "command": "EVENT_SET_VALUE",
+                        "command": "EVENT_IF",
                         "args": {
-                          "variable": "12",
-                          "value": {
-                            "type": "number",
-                            "value": 1
+                          "condition": {
+                            "type": "lt",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "76"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 1
+                            }
                           }
                         },
-                        "id": "e8500bfb-34c4-4f98-ac44-49f2d5221565"
-                      },
-                      {
-                        "command": "EVENT_VARIABLE_MATH",
-                        "args": {
-                          "vectorX": "16",
-                          "other": "val",
-                          "operation": "add",
-                          "value": 1,
-                          "clamp": true
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "76",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "677b6128-bf1a-426d-ae4c-d55775167f1e"
+                            },
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "12",
+                                "value": {
+                                  "type": "number",
+                                  "value": 1
+                                }
+                              },
+                              "id": "fa512c74-ad1f-4392-af30-5a54fea84c2b"
+                            },
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "16",
+                                "other": "val",
+                                "operation": "add",
+                                "value": 1,
+                                "clamp": true
+                              },
+                              "id": "264c519f-d081-4bb4-a2d3-880296c2f406"
+                            },
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "0",
+                                "other": "val",
+                                "operation": "add",
+                                "value": 3,
+                                "clamp": true
+                              },
+                              "id": "74f29b56-50a6-4692-a3c6-0e419823aaf0"
+                            },
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Star $16$/4  +3 blue\nNew course!\nMango Marina",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "1bed4c13-db7a-4dfa-a91e-7cb0739a0929"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Nice replay!\nStars $16$/4\nPearls $90$/6",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "e4babc1c-6146-4b42-a6ac-d4bca13841df"
+                            }
+                          ]
                         },
-                        "id": "d0a81a7d-7908-44f1-a8e5-00e83b474b86"
-                      },
-                      {
-                        "command": "EVENT_VARIABLE_MATH",
-                        "args": {
-                          "vectorX": "0",
-                          "other": "val",
-                          "operation": "add",
-                          "value": 3,
-                          "clamp": true
-                        },
-                        "id": "bc9a1e0a-c031-4b5a-a767-1ab324b55759"
-                      },
-                      {
-                        "command": "EVENT_TEXT",
-                        "args": {
-                          "text": "Island star!\nStars: $16$ / 4\nBonus: 3 blue",
-                          "position": "top",
-                          "speedIn": -3,
-                          "speedOut": -3
-                        },
-                        "id": "5110b32e-2f55-4955-adad-b02a436cac21"
+                        "id": "bbc9e373-5977-4f83-a77a-b1a2373e33b6"
                       }
                     ],
-                    "false": [
-                      {
-                        "command": "EVENT_TEXT",
-                        "args": {
-                          "text": "Welcome back!\nStars: $16$ / 4",
-                          "position": "top",
-                          "speedIn": -3,
-                          "speedOut": -3
-                        },
-                        "id": "cf80779a-8327-4bbc-a46c-5b46c274c796"
-                      }
-                    ]
+                    "false": []
                   },
                   "id": "ba90ed17-b259-4aa8-a32c-f26188b8f8cb"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "80"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF",
+                        "args": {
+                          "condition": {
+                            "type": "lt",
+                            "valueA": {
+                              "type": "variable",
+                              "value": "76"
+                            },
+                            "valueB": {
+                              "type": "number",
+                              "value": 2
+                            }
+                          }
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_SET_VALUE",
+                              "args": {
+                                "variable": "76",
+                                "value": {
+                                  "type": "number",
+                                  "value": 2
+                                }
+                              },
+                              "id": "7d187735-fed6-4a6f-adbf-08cfcf54a56c"
+                            },
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "90",
+                                "other": "val",
+                                "operation": "add",
+                                "value": 1,
+                                "clamp": true
+                              },
+                              "id": "13ef8fc4-c3c6-4ca7-aab9-ea039710f6e4"
+                            },
+                            {
+                              "command": "EVENT_VARIABLE_MATH",
+                              "args": {
+                                "vectorX": "57",
+                                "other": "val",
+                                "operation": "add",
+                                "value": 1,
+                                "clamp": true
+                              },
+                              "id": "3ca9ce8a-1bc9-493f-a2df-93a4b9a801ad"
+                            },
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Pearls $90$/6\nGold fish +1\nIsland complete!",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "ec3e2c69-9e0d-4b03-a00b-ced7bb08cfea"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "eq",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "90"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 6
+                                  }
+                                }
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_TEXT",
+                                    "args": {
+                                      "text": "All six pearls!\nFireworks now\nhave an encore!",
+                                      "position": "top",
+                                      "speedIn": -3,
+                                      "speedOut": -3
+                                    },
+                                    "id": "13fff003-15d8-4949-ad5f-27f1712147d0"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "62b4bdbd-0470-4bfd-a74f-781748013099"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_TEXT",
+                              "args": {
+                                "text": "Nice replay!\nStars $16$/4\nPearls $90$/6",
+                                "position": "top",
+                                "speedIn": -3,
+                                "speedOut": -3
+                              },
+                              "id": "bd9d1c58-8859-460c-a32e-9225ed0dac2f"
+                            }
+                          ]
+                        },
+                        "id": "5b404fb1-32af-44f8-afaf-4db42dd9b0f5"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "53d04043-45af-44a1-aeab-e36eba33ae48"
                 },
                 {
                   "command": "EVENT_IF",
@@ -192,7 +355,7 @@
                                   "value": 1
                                 }
                               },
-                              "id": "7d187735-fed6-4a6f-adbf-08cfcf54a56c"
+                              "id": "04a05fba-e9bd-4800-a908-a0d16801412b"
                             },
                             {
                               "command": "EVENT_SWITCH_SCENE",
@@ -209,17 +372,17 @@
                                 "direction": "right",
                                 "fadeSpeed": 2
                               },
-                              "id": "0c756a83-5812-4eb1-a405-e7cfeb892f34"
+                              "id": "c1f6a738-8b58-4964-aac3-1abd8227f147"
                             }
                           ],
                           "false": []
                         },
-                        "id": "5b404fb1-32af-44f8-afaf-4db42dd9b0f5"
+                        "id": "514ec6b7-f4bd-4730-a0bd-db5821460437"
                       }
                     ],
                     "false": []
                   },
-                  "id": "53d04043-45af-44a1-aeab-e36eba33ae48"
+                  "id": "b6d66c2b-e5e4-471b-a012-88d8767ac0b0"
                 },
                 {
                   "command": "EVENT_SWITCH_SCENE",
@@ -236,7 +399,7 @@
                     "direction": "right",
                     "fadeSpeed": 2
                   },
-                  "id": "b4b75d49-7564-4aa9-a094-fefe6d8a8cbf"
+                  "id": "6738ade7-b5d9-4125-a270-e50ee7a1f14f"
                 }
               ],
               "false": [

@@ -12,7 +12,9 @@ const data = [
   ['aurora_grotto', 'grotto'],
   ['sunbeam_cove', 'cove'],
   ['festival', 'Festival', 'ending'],
-  ['seal_cottage','playhouse']
+  ['seal_cottage','playhouse'],
+  ['mango','mango','courses/mango','mango'],
+  ['comet','comet','courses/comet','comet']
 ]
 const file = name => 'project/scenes/' + name
 const scenes = data.map(([name]) => res(file(name) + '/scene'))
@@ -66,6 +68,7 @@ for (const [idx,[folder,bg,key=bg,prefix=key]] of data.entries()) {
     }
     assert.deepEqual(walls,expected)
   }
+  if(plan.walls)assert.deepEqual(walls,plan.walls)
   if (s.type==='PLATFORM') assert(walls.every(v=>v===0 || v===15), 'One-way wall in '+folder)
   const entities = fs.readdirSync(file(folder),{recursive:true})
     .filter(p=>p.endsWith('.gbsres') && p!=='scene.gbsres')
@@ -103,7 +106,7 @@ for (const [idx,[folder,bg,key=bg,prefix=key]] of data.entries()) {
   }
   console.log(s.name,s.width+'x'+s.height,actors.length+' actors')
 }
-for (const i of [2,3,4,5]) {
+for (const i of [2,3,4,5,8,9]) {
   assert(edges.get(scenes[1].id).has(scenes[i].id))
   assert(edges.get(scenes[i].id).has(scenes[1].id))
   assert(edges.get(scenes[i].id).has(scenes[6].id))
@@ -111,7 +114,7 @@ for (const i of [2,3,4,5]) {
 assert(edges.get(scenes[6].id).has(scenes[1].id))
 assert(edges.get(scenes[1].id).has(scenes[7].id))
 assert(edges.get(scenes[7].id).has(scenes[1].id))
-console.log('Four star routes and the free play cottage connect to the overworld.')
+console.log('Four star routes, two bonus platform courses and the free play cottage connect to the overworld.')
 
 assert.equal(new Set(scenes.map(s=>s.script[0].args.musicId)).size,7)
 assert.equal(heard.size,22)
@@ -136,3 +139,43 @@ for (const save of saves) {
   assert.equal(save.children.load[0].args.sceneId,map.id,'Continue must return to the islands')
 }
 console.log('Map saves and Continue use one cartridge slot.')
+
+// Check all six boards against every possible tap set. A tap is its own
+// inverse, so 2^9 sets cover all possible solutions on a 3 by 3 board.
+const {boards,initial,touched}=require('./grotto/boards.cjs')
+assert.equal(boards.length,3)
+for(const [i,board] of boards.entries()){
+  const distances = new Map()
+  for (let mask=0;mask<512;mask++) {
+    const taps=Array.from({length:9},(_,j)=>j).filter(j=>mask & (1<<j))
+    const key=initial(board,taps).join('')
+    distances.set(key,Math.min(taps.length,distances.get(key)??Infinity))
+  }
+  for (const taps of board.taps) {
+    const state=initial(board,taps)
+    assert(distances.get(state.join(''))>=i+1,'Trivial puzzle in '+board.name)
+    for (const p of taps) for (const j of touched(board,p)) state[j]^=1
+    assert(state.every(Boolean))
+  }
+}
+const actorSet=(name)=>fs.readdirSync(file(name)+'/actors').filter(p=>p.endsWith('.gbsres'))
+  .map(p=>res(file(name)+'/actors/'+p.slice(0,-7)))
+const puffer=res('assets/sprites/puffer.png')
+for(const idx of [2,3,8,9]){
+  const [folder]=data[idx],s=scenes[idx], walls=decode(s.collisions)
+  const hazards=actorSet(folder).filter(a=>a.spriteSheetId===puffer.id)
+  assert(hazards.length>=3)
+  for(const a of hazards){
+    assert.equal(a.collisionGroup,'1')
+    assert(a.updateScript.filter(e=>e.command==='EVENT_ACTOR_MOVE_TO').length>=2)
+    const warp=a.script.find(e=>e.command==='EVENT_ACTOR_SET_POSITION'&&e.args.actorId==='player')
+    const x=warp.args.x.value,y=warp.args.y.value
+    for(let u=x;u<x+2;u++)for(let v=y-2;v<=y;v++)assert.equal(walls[u+v*s.width],0,folder+' blocked landing at '+u+','+v)
+  }
+}
+assert(actorSet('festival').some(a=>a.updateScript.filter(e=>e.command==='EVENT_ACTOR_SET_FRAME').length>150))
+for(const key of ['mint','berry','sora']){
+  const pal=res('assets/sprites/pal_'+key+'.png')
+  assert(pal.states[0].animations[0].frames.length>=10)
+}
+console.log('Verified six crystal boards, four puffer routes, dress-up frames and festival cues.')

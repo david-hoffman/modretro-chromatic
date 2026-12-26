@@ -1,0 +1,95 @@
+{
+  "_resourceType": "actor",
+  "id": "aa119259-d7c2-4ca1-a09f-01efae624b71",
+  "_index": 11,
+  "symbol": "actor_mango_mark_2",
+  "prefabId": "",
+  "name": "Sun star 3",
+  "coordinateType": "tiles",
+  "x": 56,
+  "y": 5,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "170c9b1e-b924-5fd5-a154-477a8d0fd5a0",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "e8812a57-e534-4b9b-a7e9-8b898d643607"
+    },
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "5f59b6f8-d3d3-4839-a571-08b668f8ebf3"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "c3bd78f3-6c83-4e40-a7e0-9edda0620769",
+        "priority": "high"
+      },
+      "id": "1c527fbf-a34a-4061-a975-5a470943744e"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "17",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "8caed4f0-3c32-4d29-a86b-98022713f31b"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "17"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 3
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "All three!\nGo to Berry!",
+              "position": "bottom",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "de095f67-b31a-45fc-a2cc-2843b63bed20"
+          }
+        ],
+        "false": []
+      },
+      "id": "197a21af-dc81-481e-aee5-72298bb77f4a"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

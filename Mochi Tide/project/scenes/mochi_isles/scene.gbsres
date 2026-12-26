@@ -3386,12 +3386,22 @@
                 {
                   "command": "EVENT_TEXT",
                   "args": {
-                    "text": "Stars: $16$ / 4\nStar badges mark\ncleared islands.",
+                    "text": "Stars $16$/4\nPearls $90$/6\nRevisit a dock!",
                     "position": "top",
                     "speedIn": -3,
                     "speedOut": -3
                   },
                   "id": "6d58d6d0-0ffa-419e-a32f-c87aa3e11051"
+                },
+                {
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": "Courses cleared\nPier $76$/2  Bay $79$/3\nMoon $77$/2  Gem $78$/3",
+                    "position": "top",
+                    "speedIn": -3,
+                    "speedOut": -3
+                  },
+                  "id": "1065c06f-e7c2-4f01-a0c5-a9d20f3b00e3"
                 }
               ],
               "false": []

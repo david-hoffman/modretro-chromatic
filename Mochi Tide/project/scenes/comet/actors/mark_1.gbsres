@@ -1,0 +1,99 @@
+{
+  "_resourceType": "actor",
+  "id": "b3ff3d92-2885-4387-ae83-981ee5a7fb43",
+  "_index": 9,
+  "symbol": "actor_comet_mark_1",
+  "prefabId": "",
+  "name": "Lamp 2",
+  "coordinateType": "tiles",
+  "x": 24,
+  "y": 14,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "05255a1c-9e3a-5271-b235-6eed828025e0",
+  "paletteId": "",
+  "direction": "right",
+  "moveSpeed": 1,
+  "animSpeed": 255,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      },
+      "id": "40e72bb3-35c8-4795-ab0d-876347d5259f"
+    },
+    {
+      "command": "EVENT_ACTOR_SET_FRAME",
+      "args": {
+        "actorId": "$self$",
+        "frame": {
+          "type": "number",
+          "value": 1
+        }
+      },
+      "id": "2c75be32-af25-46b8-a513-3fe39177dd83"
+    },
+    {
+      "command": "EVENT_SOUND_PLAY_EFFECT",
+      "args": {
+        "type": "86281506-4e1c-458d-a547-c6c4403f2eae",
+        "priority": "medium"
+      },
+      "id": "9278b6bd-ccc2-4ae8-a0be-05bba3123f4f"
+    },
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "17",
+        "other": "val",
+        "operation": "add",
+        "value": 1,
+        "clamp": true
+      },
+      "id": "3dd0cdca-6ca3-453d-a40b-0892f33b102f"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "17"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 4
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": "Lights aglow!\nGo to Sora!",
+              "position": "bottom",
+              "speedIn": -3,
+              "speedOut": -3
+            },
+            "id": "08a7adf8-d404-4fbf-a8f0-3ee64ae2e7c8"
+          }
+        ],
+        "false": []
+      },
+      "id": "4a02df06-90b1-49cd-a437-97872cd30ed4"
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}
