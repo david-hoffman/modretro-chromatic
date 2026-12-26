@@ -1,6 +1,6 @@
 """Cold-boot a cartridge twice and check its battery-backed RAM in memory.
 
-python art/save-test.py ROM --route playtest/islands-v2.4.json
+python art/save-test.py ROM --route playtest/islands-v2.5.json
 
 Inputs follow art/audio-test.py. Inspect before.png and after.png to confirm
 the game actually restores the expected progress after the second boot.

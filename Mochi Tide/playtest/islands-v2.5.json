@@ -1,0 +1,26 @@
+{
+  "build": "Mochi Tide v2.5.gbc",
+  "sha256": "e1c347c97ca872c1c2fd853210ad65314186d490174d7bd0c9cc7d85facf1f0e",
+  "emulator": "PyBoy 2.7.0, Game Boy Color",
+  "controls": "Each entry gives buttons followed by a frame count. A plus sign holds two buttons together. A dash releases all buttons. A leading dot taps a button for 3 frames and then releases all buttons for the indicated count.",
+  "boot": "- 160, start 174, .a 145, .a 50",
+  "route": {
+    "Night": "up+right 76, .a 175, .a 135, .a 29, right+a 54, - 20, right+a 51, - 108, .a 36, left 15, left+a 39, - 45, left 12, left+a 49, - 127, .a 28, right 22, right+a 39, - 40, right 13, right+a 45, - 34, left 14, left+a 49, - 35, left 13, left+a 47, - 125, .a 28, right 17, right+a 50, - 125, .a 22, right 116, - 146, .a 129, .a 88",
+    "Comet": "up+right 76, .down 15, .a 175, .a 32, right+a 35, - 41, right+a 39, - 43, right 70, - 40, left 26, - 59, a 18, right+a 25, - 35, right 20, right+a 26, - 46, right 23, right+a 29, - 40, right 15, right+a 26, - 48, right+a 42, - 115, .a 34, right 22, right+a 32, - 32, a 18, right+a 22, - 42, right 15, right+a 33, - 41, right 89, - 125, .a 159, .a 91",
+    "Pier": "up+left 86, .a 172, .a 27, right+a 54, - 28, right+a 52, - 95, .a 24, right 42, - 31, right+a 43, - 41, right 44, - 16, right+a 46, - 106",
+    "Pup": ".a 33, right 17, right+a 34, - 28, right+a 47, - 33, - 73, right+a 45, - 127, .a 30, right+b 113, - 125, .a 159, .a 101",
+    "Mango": "up+left 90, .down 18, .a 165, .a 30, right+a 52, - 28, right+a 52, - 70, right+a 45, - 53, right+a 43, - 47, right 58, - 30, right+a 49, - 55, right 29, right+a 48, - 62, right+a 40, - 120, .a 52, right+b 134, - 155, .a 142, .a 94",
+    "Cottage": "up 76, .a 172, .a 154, .a 52, .select 50, .left 15, .down 15, .left 15, .left 15, .down 15, .left 15, .left 15, .left 30, .a 35, .select 40, .right 40, .b 34, .up 18, .select 35, .down 20",
+    "Wishes": ".a 18, .start 105, .a 112, .a 24, .up 18, .a 116, .a 24, .down 15, .down 15, .right 15, .a 15, .right 15, .up 15, .up 15, .a 116, .a 25, .down 15, .a 15, .right 15, .up 15, .a 108, .a 25, .down 15, .down 15, .select 14, - 35, .a 15, .left 15, .left 15, .up 15, .up 15, .a 115, .a 145, .a 35, .b 140",
+    "Grotto": "down+left 65, - 35, .a 185, .a 150, .a 27, .a 170, .a 21, .left 12, .up 12, .a 21, .down 10, .right 10, .a 23, .right 12, .down 12, .a 132, .a 145, .a 72",
+    "Snowflakes": "down+left 65, - 35, .down 16, .a 180, .a 150, .a 27, .up 13, .a 22, .left 13, .down 13, .down 13, .a 22, .right 13, .right 13, .a 170, .a 30, .left 13, .up 13, .a 22, .right 13, .right 13, .a 22, .left 13, .left 13, .down 13, .a 22, .right 13, .right 13, .a 170, .a 155, .a 115",
+    "Moonbeams": "down+left 65, - 35, .down 16, .down 16, .a 180, .a 150, .a 27, .left 13, .up 13, .a 22, .right 13, .down 13, .a 22, .left 13, .down 13, .a 22, .right 13, .right 13, .a 170, .a 30, .right 13, .up 13, .a 22, .left 13, .left 13, .down 13, .a 22, .right 13, .a 22, .left 13, .down 13, .a 22, .right 13, .right 13, .a 170, .a 155, .a 115",
+    "Cove": "down+right 85, .a 170, .a 140, .a 14, right 74, - 15, a 20, - 121, .a 14, left 161, - 12, a 20, - 122, .a 14, right 144, - 12, a 20, - 122, .a 130, .a 145, .a 100",
+    "Fireworks": "- 530, .start 136",
+    "Twin Tides": "down+right 85, - 36, .down 15, .a 170, .a 140, .a 14, down+right 60, - 9, a 20, - 122, .a 14, up+left 118, - 4, a 20, - 122, .a 14, down+right 92, - 5, a 20, - 122, .a 130, .a 145, .a 100",
+    "Zigzag Reef": "down+right 85, - 36, .down 15, .down 15, .a 170, .a 140, .a 14, down+right 13, right 48, - 6, a 20, - 122, .a 14, down+left 22, left 119, - 4, a 20, - 122, .a 14, up+right 45, right 68, - 8, a 20, - 122, .a 130, .a 145, .a 100",
+    "Encore": ".a 137, .start 65, .right 18, .a 90, - 405, - 140, - 124",
+    "End": ".start 126, .select 48, .a 42, .a 50, .a 42, .a 48, .a 40, .b 44, .b 40, .select 52, .a 42, .a 52, .a 42, .a 126, .a 36, .select 42, .a 42, .down 12, .a 45, .a 45, .a 126, .a 34, .select 42, .a 42, .down 12, .down 12, .a 45, .a 42, .a 124, .a 32, .select 42, .a 65, .b 44, .start 65, .a 59, .a 48"
+  },
+  "coldBoot": "- 160, .start 160, .a 180, .start 65, .a 59, .a 48"
+}

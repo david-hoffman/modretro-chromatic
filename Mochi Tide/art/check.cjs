@@ -179,3 +179,17 @@ for(const key of ['mint','berry','sora']){
   assert(pal.states[0].animations[0].frames.length>=10)
 }
 console.log('Verified six crystal boards, four puffer routes, dress-up frames and festival cues.')
+
+if (process.argv.includes('--final')) {
+  const {createHash} = require('node:crypto')
+  const replay = require('../playtest/islands-v2.5.json')
+  assert.equal(replay.build, 'Mochi Tide v2.5.gbc')
+  const rom = fs.readFileSync('build/' + replay.build)
+  assert.equal(createHash('sha256').update(rom).digest('hex'), replay.sha256, 'The cartridge differs from the tested build')
+  for (const section of ['Night', 'Comet', 'Pier', 'Pup', 'Mango', 'Cottage', 'Wishes',
+    'Grotto', 'Snowflakes', 'Moonbeams', 'Cove', 'Twin Tides', 'Zigzag Reef', 'Fireworks', 'Encore', 'End']) {
+    assert(replay.route[section]?.length, 'Missing replay section ' + section)
+  }
+  assert(replay.boot && replay.coldBoot)
+  console.log('The v2.5 cartridge matches the ten-course playtest recording.')
+}

@@ -1,7 +1,7 @@
 """Headless audio smoke test. Uses the ModRetro PyBoy environment (includes NumPy).
 
 py="$HOME/Library/Application Support/modretro-chromatic/toolchain/.local/pyboy-venv/bin/python"
-"$py" art/audio-test.py "build/Mochi Tide v2.4.gbc" --route --sample
+"$py" art/audio-test.py "build/Mochi Tide v2.5.gbc" --route --sample
 """
 import argparse
 import io
@@ -13,7 +13,7 @@ import numpy as np
 from pyboy import PyBoy
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTE = ROOT / "playtest/islands-v2.4.json"
+ROUTE = ROOT / "playtest/islands-v2.5.json"
 RATE = 24000
 
 
@@ -96,7 +96,9 @@ def main():
         print(f"{name:12} frames {first+1:5}-{last:<5}  active {active}/{len(segment)}")
         if active < len(segment) // 3:
             failed.append(name)
-    for name in ("Start", "Night", "Pier", "Cottage", "Grotto", "Cove", "End"):
+    for name in ("Start", "Night", "Comet", "Pier", "Pup", "Mango", "Cottage", "Wishes",
+                 "Grotto", "Snowflakes", "Moonbeams", "Cove", "Fireworks", "Twin Tides",
+                 "Zigzag Reef", "Encore", "End"):
         if name in sections:
             first, last = sections[name]
             hits = sum(effects[first:last])
